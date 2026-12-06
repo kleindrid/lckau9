@@ -1,0 +1,40 @@
+# WhatsApp Script — Chapter 9 Morning Dormitory Watch (08:37, after closing Inspector Kang's email)
+# Hyunjun texts Sanghyeok unsettled about police guards patrolling the college dorms.
+
+id: hyunjun
+chapter: 9
+order: 1
+trigger: ch9_kang_mail_read
+name: Hyunjun
+subtitle: Dorm 304 · Private conversation
+number: +82 10-8812-3041
+avatar: hyunjun
+unread: 1
+
+---
+sender: them
+time: 08:37
+initial: true
+text: Did you see?
+
+---
+sender: me
+time: 08:37
+text: What?
+
+---
+sender: them
+time: 08:38
+delay: 2800
+text: Apparently the police sent guards to watch over the college dorms. They're patrolling all the blocks, especially ours... these guys creep me out.
+
+---
+sender: me
+time: 08:38
+text: You should feel safer now.
+
+---
+sender: them
+time: 08:39
+delay: 2600
+text: Honestly, I feel like I'm being watched all day.

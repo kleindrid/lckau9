@@ -1,0 +1,210 @@
+# Kiin — X (Twitter) Posts
+# Add new posts separated by ---
+# Drop images in this folder and set Image: filename.jpg (or Image: none)
+
+Chapter: 12
+Time: 8m
+Likes: 38
+Reposts: 22
+Image: none
+Text: BREAKING UPDATE: Central Precinct now admits the suspect may NOT be acting alone after two more victims were recovered from separate sectors of the woods this morning—one killed by a steep terrain fall, another student fatally wounded. Different profiles, different methods, zero arrests.
+Comments:
+ghost | Press Watch | @press_watch_kr | 6m | So after days of calling it one lone killer, they wait until two more victims turn up in the woods to admit there might be accomplices?!
+ghost | GGU Student | @ggu_anon_24 | 4m | Classes suspended indefinitely and armed checkpoints everywhere near campus... how are we supposed to feel safe here?
+
+---
+Chapter: 12
+Time: 18m
+Likes: 24
+Reposts: 15
+Image: none
+Text: Leaving the city is the best option for now. How much longer are we going to live with more tragedies? The police can't find any clues—the best move to make is to leave. If you have the chance to get out, that's my advice.
+Comments:
+ghost | Press Watch | @press_watch_kr | 12m | When even a local crime reporter is telling residents to evacuate Gyeong-gwan, you know Central Precinct has completely lost control.
+ghost | GGU Student | @ggu_anon_24 | 8m | My parents already booked a bus ticket for me this morning. Nobody is staying here another week.
+
+---
+Chapter: 12
+Time: 26m
+Likes: 29
+Reposts: 14
+Image: none
+Text: Between yesterday's ambushed police transport leaving three officers shot dead across two cruisers, a detainee vanishing, a treeline break-in, and two more victims discovered at dawn—Gyeong-gwan is under armed checkpoints with zero answers from command. Keep every door deadbolted today.
+Comments:
+ghost | Civic Desk | @civic_reporter_k | 20m | Every access road bordering the woods is sealed off right now. City bus terminal is packed with students heading home.
+ghost | Night Shift | @gg_nightshift | 15m | Two completely different causes of death in the same woods in one night. Nobody believes officials have a handle on this.
+
+---
+Chapter: 10
+Time: 5m
+Likes: 12
+Reposts: 8
+Image: none
+Text: BREAKING: A heavy pool of blood was discovered inside Gyeong-gwan University Dormitory Block 304 late last night after uniformed guards stationed at the entrance mysteriously vanished. Resident Moon Hyeonjun is unaccounted for, and three dorm mates were questioned in Room 02 at 03:42 AM as CCTV cameras are installed inside the block.
+Comments:
+ghost | Press Watch | @press_watch_kr | 3m | The guards vanished RIGHT before someone bled out in 304?? How is nobody inside the precinct suspended yet?
+ghost | GGU Student | @ggu_anon_24 | 2m | They put cameras up AFTER another student went missing from his own living room...
+
+---
+Chapter: 10
+Time: 28m
+Likes: 9
+Reposts: 5
+Image: none
+Text: Three things Central Precinct still refuses to answer this morning: who ordered the guards away from Block 304 last night, what Moon Hyeonjun told officers before he disappeared, and why a search of a suspect's dorm room came up completely empty.
+Comments:
+ghost | Civic Desk | @civic_reporter_k | 19m | Asking the exact questions Inspector Kang dodged at the dawn press doorstop.
+
+---
+Chapter: 9, 10
+Time: 16m
+Likes: 8
+Reposts: 4
+Image: none
+Text: Uniformed officers have been stationed outside Gyeong-gwan University dormitories since early morning, yet Central Precinct still hasn't issued a public statement on why Block 304 is under silent watch.
+Comments:
+ghost | Campus Dispatch | @ggu_dispatch | 11m | Guards are checking student IDs at the stairs while refusing to say who or what they're watching for.
+
+---
+Chapter: 7, 8, 9, 10
+Time: 1h
+Likes: 7
+Reposts: 4
+Image: none
+Text: Another name added to Gyeong-gwan's missing board: Kim Kwanghee has had zero phone or bank activity since last night, hours after police questioned witnesses close to the Minhyung case. Calling it a coincidence is no longer serious journalism.
+Comments:
+ghost | Night Shift | @gg_nightshift | 45m | Minhyung, the lieutenant, and now Kwanghee—everyone connected to that night is disappearing.
+
+---
+Chapter: 6, 7, 8, 9, 10
+Time: 3h
+Likes: 6
+Reposts: 3
+Image: none
+Text: Spent the morning cross-checking a 2008 Gyeong-gwan clinic and infant disappearance clipping that keeps turning up in the margins of old police transfers. Funny how certain case numbers still trigger instant silence at City Hall.
+Comments:
+ghost | Archival Ink | @archival_ink | 2h | Wait—you think the 2008 infant abduction report connects to the rabbit mask fires?!
+
+---
+Chapter: 5, 6, 7, 8, 9, 10
+Time: 2h
+Likes: 7
+Reposts: 4
+Image: none
+Text: Inspector Kang has officially assumed command of the Gyeong-gwan homicide task force after the lieutenant's murder, yet encrypted tips and stolen evidence drives point to a leak far closer to the precinct than officials want to admit.
+Comments:
+ghost | Legal Watch KR | @legalwatch_kr | 1h | Until they audit who had keycard access to the evidence vault, every witness in town is at risk.
+
+---
+Chapter: 3, 4, 5, 6, 7, 8, 9, 10
+Time: 4h
+Likes: 6
+Reposts: 4
+Image: none
+Text: Precinct detectives spent all morning pulling college students in from Dohyeon's villa party after footage circulated online. Witnesses say someone in a rabbit mask stood right outside the driveway before the party music even died down.
+Comments:
+ghost | True Crime KR | @kr_casefiles | 3h | Same mask stolen from the 2008 evidence locker. Stay indoors after midnight.
+
+---
+Chapter: 2, 3, 4, 5, 6, 7, 8, 9, 10
+Time: 3h
+Likes: 7
+Reposts: 5
+Image: none
+Text: UPDATE: Campus sources confirm Dorm 304 resident Lee Minhyung has been found dead hours after leaving a crowded villa party. Central Precinct is treating the killing as linked to the AllStar arson and the stolen 2008 rabbit mask.
+Comments:
+ghost | GGU Student | @ggu_anon_24 | 2h | He was literally editing campus videos with friends two days ago... this can't be real.
+
+---
+Chapter: 8
+Time: 2m
+Likes: 5
+Reposts: 5
+Image: none
+Text: BREAKING: TwinSkulls hosts found brutally stabbed inside a tent in the woods behind Gyeong-gwan University after a live broadcast captured the Bunny Killer entering off-camera. Platform terminated the stream minutes later; both victims died at the scene.
+Comments:
+ghost | Press Watch | @press_watch_kr | 2m | Right behind the university campus while a livestream was still rolling?? The Bunny Killer isn't even hiding anymore.
+ghost | Civic Desk | @civic_reporter_k | 1m | Police have every trail behind the stadium taped off. Everyone on campus needs to stay indoors right now.
+ghost | Night Shift | @gg_nightshift | 1m | Three nights ago it was the woods near Dohyeon's villa, now behind campus itself. Nobody in this city is safe.
+
+---
+Chapter: 2, 3, 4
+Time: 12h
+Likes: 5
+Reposts: 3
+Image: /assets/aistudio/kiinpost2_ec64e2cc.jpg
+Text: Patrol units sweeping Gyeong-gwan alleyways at dusk as witnesses continue refusing on-record interviews.
+Comments:
+ghost | Old District Watch | @old_district_watch | 11h | Maybe witnesses would talk if the police actually caught whoever broke into their own station.
+ghost | Press Guild | @seoul_press_desk | 9h | Keep pressing the Chief Inspector's office, Kiin. Someone inside knows more.
+ghost | Local Storefront | @commercial_st_shop | 7h | Closed our shutters at 6 PM tonight. Precinct cars have been circling nonstop.
+
+---
+Chapter: 1, 2, 3, 4
+Time: 14d
+Likes: 5
+Reposts: 3
+Image: /assets/aistudio/kiinpost1_db432ed1.jpg
+Text: Pulling old regional print archives from the 2008 case file before filing tonight's column.
+Comments:
+ghost | Investigative Desk | @archival_ink | 14d | Always appreciate real legwork through physical print records instead of rumor threads.
+ghost | Anon Tip | @anon_gg_2008 | 13d | Look closely at who transferred out of the precinct in November 2008.
+
+---
+Chapter: 1, 2, 3
+Time: 31d
+Likes: 5
+Reposts: 4
+Image: /assets/aistudio/kiinpost3_18317b9e.jpg
+Text: ERROR REIGNITED (Sep 21): Five AllStar band members dead in Sept 20 Gyeong-gwan garage fire & original 2008 rabbit costume stolen from the police vault. Police urge residents to stay indoors after dark.
+Comments:
+ghost | Gyeong-gwan Resident | @gg_citizen_08 | 31d | How does an actual piece of serial-killer evidence just disappear out of a locked police vault?!
+ghost | Minji Press | @minji_press | 31d | Kiin is the only journalist in this city willing to print what the precinct won't admit.
+ghost | True Crime KR | @kr_casefiles | 31d | The 2008 pattern is identical. Stay safe out there tonight.
+ghost | Gyeong-gwan Herald Reader | @herald_reader | 31d | Just read the full article on your site. Chilling details about the torture marks.
+ghost | Press Watch | @press_watch_kr | 31d | Police briefing refused to answer half of Kiin's questions—says everything.
+
+---
+Chapter: 5, 6, 7
+Time: 3h
+Likes: 5
+Reposts: 5
+Image: none
+Text: To the viral podcast duo turning Gyeong-gwan's murders into drinking games and suspect polls: fabrication is not reporting, and the backlash you're catching right now is long overdue.
+Comments:
+ghost | Press Watch | @press_watch_kr | 2h | Glad someone with actual press credentials finally called @TwinSkullsLive out publicly.
+ghost | Civic Desk | @civic_reporter_k | 1h | Their subscriber count has been cratering all afternoon and they earned every bit of it.
+
+---
+Chapter: 4
+Time: 14m
+Likes: 5
+Reposts: 5
+Image: none
+Text: BREAKING: Lead homicide lieutenant and his wife found murdered inside their home before dawn. Sources say every phone, computer, and evidence drive inside the residence was smashed.
+Comments:
+ghost | Legal Watch KR | @legalwatch_kr | 12m | The lead investigator killed AND all party footage destroyed in one night?? That's an inside job.
+ghost | Night Shift | @gg_nightshift | 10m | If the Bunny Killer can walk into a police lieutenant's house, nobody in Gyeong-gwan is safe.
+ghost | Civic Desk | @civic_reporter_k | 7m | Unreal reporting speed, Kiin. Please don't walk back to your office alone tonight.
+ghost | Forensic Notes | @forensic_kr | 5m | Smashing every hard drive means the Bunny Killer knew exactly which recordings the lieutenant took home.
+ghost | GGU Student | @ggu_anon_24 | 3m | Half my dorm is packing up to leave town right now. Thank you for actually telling us the truth.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 5d
+Likes: 5
+Reposts: 2
+Image: none
+Text: Still digging through 2008 municipal microfiche at 11 PM because official press summaries always skip the footnotes.
+Comments:
+ghost | Archival Ink | @archival_ink | 5d | Black coffee and dusty binders, classic Kiin night.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 22d
+Likes: 4
+Reposts: 1
+Image: none
+Text: Late train back from Seongnam City Hall after another stonewalled records request. Funny how public documents turn "misplaced" every ten years.
+Comments:
+ghost | Press Watch | @press_watch_kr | 22d | Keep filing appeals, half the city desk reads your regional briefs before morning coffee.

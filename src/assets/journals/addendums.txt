@@ -1,0 +1,95 @@
+# Atualizações e notas adicionadas ao Journal durante o decorrer da história
+# Cada bloco é separado por --- e possui id: e text:
+
+id: ch6_wangho
+text: Update (10:52): Checked Wangho's social feeds—nothing violent, only an obsession over proving someone in his neighborhood is his brother. Soon after, Wangho messaged saying a neighbor called the police to file a report on him; he insists Geumjae is his missing brother and suspects Geumjae's adoptive mother may be tied to the original killer.
+
+---
+
+id: ch6_safari
+text: Update (10:56): Searched online for the 2008 missing children records in South Korea. Archived bulletins describe a woman seen carrying a bundled toddler near the rail overpass two days after the attack. Wangho's suspicion about that resident can't be dismissed anymore.
+
+---
+
+id: ch6_kang_hyunjun
+text: Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the Bunny Killer. Two hours passed with still no reply from Minseok, so I asked Hyunjun where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.
+
+---
+
+id: ch6_kyu
+text: Update (17:45): Reached the Seongnam side-street house Hyunjun gave me, only for Kim Hyukkyu (Kyu) to answer the door. He refused to take anything from a stranger at first until I explained I was Minhyung’s dormmate, posed no danger, and offered to meet elsewhere at another time. Kyu then admitted Minseok has been missing since yesterday, he suspects Minseok fled with Kwanghee after an intense fight between them, and says he has no idea where Minseok is or whether he’ll ever come back.
+
+---
+
+id: ch6_wangho_night
+text: Update (22:08): Messaged Wangho back at 22:00 to tell him neither online records nor my police contacts turned up anything more about his brother, though I promised to do everything I can to persuade Geumjae into taking a DNA test just to give everyone peace of mind. Wangho opened up more than ever—admitting he feels lost, surprised I trusted him so fast, and grateful to finally speak freely with someone his own age without pressure or judgment. Turning in for the night now; there is still far too much left to uncover tomorrow.
+
+---
+
+id: ch7_minseok_dm
+text: Update (16:10): Checked Kyu's furious posts alongside Jihoon's unsettling remarks on X, plus Jihoon's Sunday night food-stop story with Suhwan and Siwoo's 4:00 AM Monday gas station story tagging Dohyeon on Instagram, then Minseok finally replied to my Instagram DM at 16:00. Shaken and afraid to return home with police suspecting him and the others, he confirmed he still wants Minhyung's belongings. Playing along as though I hadn't heard Kang's recording, I listened as Minseok opened up about the abduction, Kwanghee's disappearance, walking over 20 km injured through the woods, and fearing the Bunny Killer inside his own home. Offered to let him stay with me if it helps, without lying that anywhere in Gyeong-gwan is safe.
+
+---
+
+id: ch7_kang_report
+text: Update (16:12): After talking with Minseok and returning to my thoughts, I emailed Inspector Kang to report what I found—Jihoon allegedly being at McDonald's with Suhwan on Sunday night, and Son Siwoo being out with Park Dohyeon at 4:00 AM Monday. I asked Kang to check whether Kyu was at the hospital even though Minseok said he had just returned from his shift, and to pull the McDonald's security camera footage to verify when Jihoon arrived and left.
+
+---
+
+id: ch7_wangho_urgent
+text: Update (16:19): Right after I emailed Inspector Kang, Wangho sent an urgent message—Geumjae unexpectedly showed up at his house and agreed to take the DNA test, on the condition that it stays completely secret from his mother. Wangho was anxious about her finding out and causing a scene, so I told him I'd meet him at the hospital and wait with him. Even though he thanked me and worried about wasting my time, I made sure he knew I want to help however I can—finding the truth behind 2008 has become personal to me too, and if the woman shows up, I can try talking her down quietly without making a scene.
+
+---
+
+id: ch7_hospital
+text: Update (19:10): Met Wangho outside the blood draw room at Gyeong-gwan General Hospital at 19:00 while Geumjae went inside for the DNA test. Keeping watch near the glass doors, I caught Wooje lurking behind an outpatient brochure pillar with his hood up in a limited-edition embroidered designer jacket—either tailing Wangho or acting as a lookout. Moving casually toward the water dispenser to avoid tipping him off, I also spotted Son Siwoo at the ER pharmacy desperately trying to push through an unsigned controlled-medication prescription with crumpled bills and loose change before bolting past me prior to security arriving. Stayed calm to reassure Wangho while logging both sightings into a pocket note as Wooje slipped out the automatic doors.
+
+---
+
+id: ch7_wangho_night
+text: Update (19:51): Returned to Dorm 304 after the hospital. Wangho texted thanking me for coming and worried over not knowing when Geumjae's DNA results would come out; I told him lab matches can take a few days and urged him not to stress tonight. For a few moments that quiet closeness between us crept back in again before he said he was heading out to game with Wooje and we promised to talk tomorrow. Still—I can't shake what Wooje was actually doing lurking in that hospital hallway earlier, even if Wangho told me not to suspect him.
+
+---
+
+id: ch7_kang_night
+text: Update (19:56): Inspector Kang just sent a confidential email ordering me to meet him at precinct headquarters tonight—sending an unmarked unit to escort me quietly so nobody catches us together. They pulled the McDonald's security cameras along with CCTV from several nearby establishments and caught clear suspect movement. Heavy work ahead before dawn.
+
+---
+
+id: ch8_minseok_dm
+text: Update (08:18): Minseok messaged me on Instagram asking if I could bring Minhyung's belongings to university campus today since he feels safer meeting there than at his house. Told him I can bring some of Minhyung's things over and warned him to stay in busy public areas until I arrive.
+
+---
+
+id: ch8_twinskulls
+text: Update (12:04): At noon, Hyunjun messaged me in a panic with a breaking news link—the TwinSkulls influencers were brutally murdered inside a tent in the woods right behind campus while livestreaming. The Bunny Killer appeared suddenly and killed them inside the tent off-camera, and the stream stayed live for a few minutes before the platform took it completely down. Police found their bodies with precise stab wounds this morning; both died on the scene. Hyunjun is terrified the Bunny Killer isn't even hiding anymore and will destroy this city—told him I'm heading back to Dorm 304 in a few minutes and to lock the door and calm down.
+
+---
+
+id: ch8_dorm_moon
+text: Update (15:10): Got back to Dorm 304 exhausted and collapsed onto the living room sofa while Hyunjun worked on his laptop—until Moon stormed through the front door around 3 PM in complete paranoia. He accused one of us of killing Minhyung and revealed he went to the police station to report seeing a red car pull up outside the dorm last night before driving off once the driver spotted him inside. Moon insisted the Bunny Killer only uses Dorm 304 to change clothes, pointed straight at our skipped classes and late absences, and declared he already found a new place and is heading to the university to transfer out today. Hyunjun broke down crying in panic; I kept my face cold and brushed Moon off as rattled, though what he told the precinct makes keeping my cover tight twice as urgent.
+
+---
+
+id: ch8_kang_keys_mail
+text: Update (22:02): Woke up around 10 PM in my bedroom at Dorm 304 thinking back to what Moon said—claiming the Bunny Killer has been visiting our dorm. I emailed Inspector Kang right away to ask whether police recovered Minhyung's dorm keys at the site where his body was found. If the keys weren't there, the Bunny Killer could have stolen them straight off Minhyung to enter Dorm 304 freely.
+
+---
+
+id: ch8_wangho_final
+text: Update (22:12): Needing someone to talk to after sending that email, I messaged Wangho on WhatsApp. Geumjae's DNA results aren't out yet, and Wangho admitted he was mugged earlier today walking back from the market by a young guy with a kitchen knife who only took his watch and accessories—leaving his phone and ID, though Wangho swears he recognized those eyes from campus. He's too afraid of drawing police attention right now and just wants peace until the test returns, terrified the Bunny Killer might break into his house. I promised to do everything I can so things work out, got a quick photo from him confirming he's safe at home, blamed my own tension on campus stress, and wished him good night before turning in.
+
+---
+
+id: ch9_hyunjun_guards
+text: Update (08:39): As soon as I closed Kang's email, Hyunjun messaged me on WhatsApp asking if I saw the police guards stationed around the college dorms—especially patrolling our block. Told him he should feel safer now, though he admitted they creep him out and make him feel like he's being watched all day.
+
+---
+
+id: ch9_minseok_dm
+text: Update (08:44): Right after talking with Hyunjun, Minseok DMed me on Instagram asking if I'd left Dorm 304 yet and if I could grab some of Minhyung's clothes too—claiming Minhyung's mom called to say his family can't collect his things during the quarantine and worried police will confiscate everything soon. Told him I'll see what I can bring to campus and set our meeting spot at the Technology Center library.
+
+---
+
+id: ch9_library_ride
+text: Update (12:24): Drove to campus at noon with Minhyung's belongings. Inside the central library, I spotted Jaehyuk hurrying away from a research terminal still displaying a medical article before Minseok called out to me. I handed over Minhyung's bag at the car and agreed to drive Minseok home. On the way, his flat composure struck a nerve—he brushed off Kwanghee's death, called himself dissociated on autopilot, and claimed he trusts me because he's the only survivor who saw the Bunny Killer face-to-face and knows Kwanghee is dead even without a body. When he ran into a corner minimarket near his place, he left his unlocked phone right on the passenger seat. With Kyu I already have leads, but on Jihoon—caught at McDonald's during the crime window—I have almost nothing. I picked up Minseok's phone and rolled up the windows.

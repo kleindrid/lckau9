@@ -1,0 +1,13 @@
+chapter: 9
+
+---
+title: Day 9 Morning — Minhyung Crime Scene Log & Dorm Watch
+updatedAt: Oct 29 · 08:39
+trigger: ch9_kang_mail_read
+body: **Day 9 Morning — Inspector Kang Property Log Reply (08:35)**
+
+- Only item found on Lee Minhyung's body: his locked cell phone, well hidden inside an inner coat pocket (suggesting he anticipated an attack).
+
+- Zero mention of Dorm 304 keys or any other belongings on the scene/forensics reports—reinforcing the possibility that the Bunny Killer took his dorm keys.
+
+- Police are already aware of Moon Hyeonjun's report regarding Dorm 304 and the red car sighting, and stationed guards around the college dormitories.
