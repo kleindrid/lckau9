@@ -6,6 +6,7 @@ title: The Clearing — The Grandmother & The Fire
 location: Campus Woods · Moonlit Clearing
 dateTime: Mon, Nov 2 · 02:08
 summary: Jaehyuk breaks down confessing how his grandmother's obsession, forced antidepressants, nightmares, and the diary drove him to steal the station keys from Dohyeon, set fire to the band's garage, and silence the woman who saw him—while Wangho realizes Suhwan is truly his lost brother Yunho.
+image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: dialogue

@@ -6,6 +6,7 @@ title: The Clearing — The Call & The Plan
 location: Campus Woods · Moonlit Clearing
 dateTime: Mon, Nov 2 · 02:22
 summary: Forced to answer his grandmother's call under Sanghyeok's watch, Jaehyuk reveals Kyu is held at an abandoned brick kiln wired with explosives—triggering Minseok's gunpoint confrontation before Siwoo leaves for the authorities and Wangho insists on walking into the trap beside Jaehyuk to buy time to rescue Kyu.
+image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: dialogue

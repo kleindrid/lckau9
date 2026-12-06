@@ -2,6 +2,15 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 13
+Time: 18m
+Likes: 19
+Reposts: 2
+Image: none
+Text: i haven't moved off the floor since getting back. you think you actually know someone and then everything you thought was normal just shatters overnight. none of this feels real and i don't know how anyone is supposed to just wake up and live with this.
+
+---
+
 Chapter: 11, 12, 13
 Time: 6m
 Likes: 9

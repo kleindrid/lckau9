@@ -39,6 +39,26 @@ interface NarrationsAppProps {
   soundMuted?: boolean;
 }
 
+const BLURRED_SCENE_BACKDROP_FILENAMES = [
+  'image_8546b89e.png',
+  'Doorstepconfrontation_cc5c19a3.jpg',
+  'HospitalHallway_4867ffdc.jpg',
+  'moonsacusation_98d47330.jpg',
+  'tecnologycenter_42bb148d.jpg',
+  'onemorechance_91dbc1ae.jpg',
+  'Chapter10eveningStreets_88bdc7e2.jpg',
+  'Precintchap11_1bb5c10a.jpg',
+  'ch7kyushouse_a35d76ac.jpg',
+  'therelization_3de36d12.jpg',
+  'whereareyou_ffb68388.jpg',
+  'woodscallandplansplitridgepath_71bc2dd8.jpg',
+];
+
+export function isBlurredSceneBackdrop(image?: string): boolean {
+  if (!image) return false;
+  return BLURRED_SCENE_BACKDROP_FILENAMES.some((name) => image.includes(name));
+}
+
 export const NarrationBackdropImage: React.FC<{ image?: string }> = ({
   image,
 }) => {
@@ -46,6 +66,7 @@ export const NarrationBackdropImage: React.FC<{ image?: string }> = ({
   const isTentPhoto = Boolean(
     image?.includes('_Those_YouTubers..._I_don_t_regret_them_20e0df41._')
   );
+  const isBlurredBackdrop = isBlurredSceneBackdrop(image);
   return (
     <AnimatePresence mode="sync">
       {resolved && (
@@ -58,25 +79,37 @@ export const NarrationBackdropImage: React.FC<{ image?: string }> = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
         >
-          <div className="relative flex aspect-square w-full max-w-[440px] items-center justify-center">
-            <img
-              src={resolved}
-              alt=""
-              className={`h-full w-full object-contain select-none ${
-                isTentPhoto
-                  ? 'opacity-[0.09] brightness-[0.3]'
-                  : 'opacity-[0.38]'
-              }`}
-            />
-            {isTentPhoto && (
-              <div className="pointer-events-none absolute inset-0 bg-black/55" />
-            )}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_36%,rgba(0,0,0,0.58)_68%,#000000_94%)]" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black to-transparent" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-black to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black to-transparent" />
-          </div>
+          {isBlurredBackdrop ? (
+            <div className="relative h-full w-full">
+              <img
+                src={resolved}
+                alt=""
+                className="h-full w-full scale-105 object-cover opacity-95 blur-[4px] brightness-[0.82] select-none"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-black/25" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.18)_25%,rgba(0,0,0,0.58)_95%)]" />
+            </div>
+          ) : (
+            <div className="relative flex aspect-square w-full max-w-[440px] items-center justify-center">
+              <img
+                src={resolved}
+                alt=""
+                className={`h-full w-full object-contain select-none ${
+                  isTentPhoto
+                    ? 'opacity-[0.09] brightness-[0.3]'
+                    : 'opacity-[0.38]'
+                }`}
+              />
+              {isTentPhoto && (
+                <div className="pointer-events-none absolute inset-0 bg-black/55" />
+              )}
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_36%,rgba(0,0,0,0.58)_68%,#000000_94%)]" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-black to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black to-transparent" />
+            </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
@@ -151,7 +184,8 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
     const isSuburbanReplay =
       replayIndex !== null &&
       (selected?.id === 'narration-ch6-kyu-doorstep' ||
-        selected?.id === 'narration-ch10-suhwan-arrest') &&
+        selected?.id === 'narration-ch10-suhwan-arrest' ||
+        selected?.id === 'narration-ch14-park-bench') &&
       !soundMuted;
 
     if (!isSuburbanReplay) {
@@ -453,6 +487,7 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
 
   if (selected && replayIndex !== null) {
     const beat = selected.beats[replayIndex];
+    const hasBlurredBackdrop = isBlurredSceneBackdrop(beat?.image);
     return (
       <div
         onClick={() => {
@@ -466,8 +501,18 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
       >
         <NarrationBackdropImage image={beat?.image} />
 
-        <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-500">
-          <span className="font-mono tracking-[0.16em] uppercase tabular-nums">
+        <div
+          className={`relative z-10 flex items-center justify-between text-[11px] ${
+            hasBlurredBackdrop ? 'text-zinc-200/90' : 'text-zinc-500'
+          }`}
+        >
+          <span
+            className={`font-mono tracking-[0.16em] uppercase tabular-nums ${
+              hasBlurredBackdrop
+                ? 'rounded-md bg-black/40 px-2 py-0.5 backdrop-blur-xs'
+                : ''
+            }`}
+          >
             Ch. {String(selected.chapter).padStart(2, '0')} · {replayIndex + 1} /{' '}
             {selected.beats.length}
           </span>
@@ -481,7 +526,11 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                   prev === null ? 0 : Math.max(0, prev - 1)
                 );
               }}
-              className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+              className={`inline-flex items-center gap-0.5 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-30 ${
+                hasBlurredBackdrop
+                  ? 'border-white/25 bg-black/45 text-zinc-100 backdrop-blur-sm hover:bg-black/65 hover:text-white'
+                  : 'border-white/15 bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white'
+              }`}
             >
               <ChevronLeft className="h-3 w-3" />
               <span>Back</span>
@@ -492,7 +541,11 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                 e.stopPropagation();
                 setReplayIndex(null);
               }}
-              className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                hasBlurredBackdrop
+                  ? 'border-white/25 bg-black/45 text-zinc-100 backdrop-blur-sm hover:bg-black/65 hover:text-white'
+                  : 'border-white/15 bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white'
+              }`}
             >
               <X className="h-3 w-3" />
               <span>Close</span>
@@ -508,13 +561,20 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.32, ease: 'easeOut' }}
-              className="relative z-10 my-auto flex flex-col items-center px-1"
+              className={`relative z-10 my-auto flex flex-col items-center ${
+                hasBlurredBackdrop
+                  ? 'rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]'
+                  : 'px-1'
+              }`}
             >
               {beat.kind === 'dialogue' && beat.speaker && (
                 <span
                   className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                     beat.speaker.startsWith('Lee Sanghyeok')
                       ? 'text-sky-400'
+                      : beat.speaker === 'Minseok' ||
+                        beat.speaker === 'Ryu Minseok'
+                      ? 'text-orange-300'
                       : 'text-amber-300'
                   }`}
                 >
@@ -522,9 +582,11 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                 </span>
               )}
               <p
-                className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                   beat.kind === 'narration'
-                    ? 'font-normal text-zinc-300 italic'
+                    ? hasBlurredBackdrop
+                      ? 'font-normal text-zinc-100 italic'
+                      : 'font-normal text-zinc-300 italic'
                     : 'font-medium text-white'
                 }`}
               >
@@ -541,15 +603,27 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                 key={item.id}
                 className={`h-1 rounded-full transition-all ${
                   idx === replayIndex
-                    ? 'w-4 bg-white/80'
+                    ? hasBlurredBackdrop
+                      ? 'w-4 bg-white/90'
+                      : 'w-4 bg-white/80'
                     : idx < replayIndex
-                    ? 'w-1 bg-white/35'
+                    ? hasBlurredBackdrop
+                      ? 'w-1 bg-white/45'
+                      : 'w-1 bg-white/35'
+                    : hasBlurredBackdrop
+                    ? 'w-1 bg-white/20'
                     : 'w-1 bg-white/15'
                 }`}
               />
             ))}
           </div>
-          <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+          <span
+            className={`text-[11px] tracking-[0.16em] uppercase ${
+              hasBlurredBackdrop
+                ? 'text-zinc-300/80 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]'
+                : 'text-zinc-500'
+            }`}
+          >
             {replayIndex < selected.beats.length - 1
               ? 'Tap anywhere to continue'
               : 'Tap anywhere to exit'}
@@ -617,6 +691,9 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                       beat.kind === 'dialogue'
                         ? beat.speaker?.startsWith('Lee Sanghyeok')
                           ? 'font-special-elite text-[11.5px] text-sky-400'
+                          : beat.speaker === 'Minseok' ||
+                            beat.speaker === 'Ryu Minseok'
+                          ? 'font-special-elite text-[11.5px] text-orange-300'
                           : 'font-special-elite text-[11.5px] text-amber-300'
                         : 'font-semibold text-indigo-300/80'
                     }`}

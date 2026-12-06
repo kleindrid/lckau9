@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { BookOpen, ChevronRight, MoreHorizontal, Search, Sparkles } from 'lucide-react';
+import { BookOpen, ChevronRight, Minus, MoreHorizontal, Search, Sparkles } from 'lucide-react';
 import {
   AppId,
   JournalEntry,
@@ -26,6 +26,7 @@ interface HomeScreenProps {
   dossiersUnlocked?: boolean;
   savedPdfDownloaded?: boolean;
   spyAppInstalled?: boolean;
+  deletingSpyAppPhase?: 'jiggle' | 'removing' | null;
   onOpenApp: (app: AppId) => void;
   onOpenGame?: (gameTitle: string) => void;
   onOpenSearch: () => void;
@@ -82,6 +83,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   dossiersUnlocked = false,
   savedPdfDownloaded = false,
   spyAppInstalled = false,
+  deletingSpyAppPhase = null,
   onOpenApp,
   onOpenGame,
   onOpenSearch,
@@ -89,6 +91,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const [page, setPage] = useState<0 | 1>(0);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const blockNextClickRef = useRef(false);
+
+  useEffect(() => {
+    if (deletingSpyAppPhase && page !== 0) {
+      setPage(0);
+    }
+  }, [deletingSpyAppPhase, page]);
 
   const isMinseokPhone = phoneOwner === 'minseok';
   const latestJournal = journalEntries[0];
@@ -129,10 +137,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         : app.id === 'spy'
         ? unreadSpyCount
         : 0;
+    const isSpyDeleting = app.id === 'spy' && Boolean(deletingSpyAppPhase);
     return (
-      <button
+      <motion.button
         key={app.id}
         type="button"
+        disabled={isSpyDeleting}
+        animate={
+          isSpyDeleting
+            ? deletingSpyAppPhase === 'removing'
+              ? { scale: 0, opacity: 0, filter: 'blur(4px)' }
+              : { rotate: [-2.4, 2.4, -2.4, 2.4, 0] }
+            : { scale: 1, opacity: 1, rotate: 0, filter: 'blur(0px)' }
+        }
+        transition={
+          isSpyDeleting && deletingSpyAppPhase === 'jiggle'
+            ? { repeat: Infinity, duration: 0.28, ease: 'easeInOut' }
+            : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+        }
         onClick={() => safeOpenApp(app.id)}
         className="group relative flex flex-col items-center transition-transform active:scale-90"
       >
@@ -143,10 +165,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             weekdayLabel={weekdayLabel}
             dayNumber={dayNumber}
           />
-          {badge > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#ff3b30] px-1 text-[11px] font-bold text-white shadow">
-              {badge}
+          {isSpyDeleting && deletingSpyAppPhase === 'jiggle' ? (
+            <span className="absolute -top-1.5 -left-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-white/25 bg-zinc-200/95 text-zinc-900 shadow-md">
+              <Minus className="h-3 w-3 stroke-[3]" />
             </span>
+          ) : (
+            badge > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#ff3b30] px-1 text-[11px] font-bold text-white shadow">
+                {badge}
+              </span>
+            )
           )}
         </div>
         <span
@@ -158,7 +186,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         >
           {app.label}
         </span>
-      </button>
+      </motion.button>
     );
   };
 

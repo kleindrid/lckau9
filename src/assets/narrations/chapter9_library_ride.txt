@@ -6,6 +6,7 @@ title: Technology Center — The Unlocked Phone
 location: GGU Library & Minseok's Neighborhood
 dateTime: Thu, Oct 29 · 12:00
 summary: At noon, Sanghyeok brings Minhyung's bag to the university library, glimpses Jaehyuk hurrying away from a terminal displaying a medical article, and drives Minseok home—only for Minseok to rush into a corner minimarket and leave his unlocked phone on the passenger seat.
+image: /assets/aistudio/tecnologycenter_42bb148d.jpg
 
 ---
 kind: narration

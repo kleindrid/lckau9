@@ -6,6 +6,7 @@ title: Central Precinct — Request
 location: Central Precinct
 dateTime: Sat, Oct 31 · 11:35
 summary: Sitting at his precinct desk, Sanghyeok hears someone in the lobby.
+image: /assets/aistudio/Precintchap11_1bb5c10a.jpg
 
 ---
 kind: narration

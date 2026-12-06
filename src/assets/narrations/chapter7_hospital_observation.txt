@@ -6,6 +6,7 @@ title: Hospital Hallway
 location: Gyeong-gwan General Hospital
 dateTime: Tue, Oct 27 · 19:00
 summary: Waiting outside Geumjae's blood draw room with Wangho, Sanghyeok spots known suspects.
+image: /assets/aistudio/HospitalHallway_4867ffdc.jpg
 
 ---
 kind: narration

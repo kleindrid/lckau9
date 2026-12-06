@@ -316,7 +316,7 @@ const EXPLICIT_CALENDAR_DATE_RE =
 function getChapterDayUtcMs(chapter: number): number {
   const normalized = Math.max(1, Math.floor(chapter));
   // Ch 1 = Oct 22, 2026; Ch 2 = Oct 23; Ch 3 = Oct 24; Ch 4 & Ch 5 = Oct 25;
-  // Ch 6 = Oct 26; Ch 7 = Oct 27; ... Ch 11 = Oct 31; Ch 12 = Nov 1; Ch 13 = Nov 2
+  // Ch 6 = Oct 26; Ch 7 = Oct 27; ... Ch 11 = Oct 31; Ch 12 = Nov 1; Ch 13 = Nov 2; Ch 14 = Nov 3
   const dayOffset = normalized <= 4 ? normalized - 1 : normalized - 2;
   return Date.UTC(2026, 9, 22 + dayOffset);
 }
@@ -1675,6 +1675,10 @@ export function loadNarrationMemo(idKey: string): NarrationMemoItem | null {
     const dateTime = (header.datetime ?? header.date ?? header.data ?? '').trim();
     const summary = (header.summary ?? header.resumo ?? '').trim();
 
+    const headerImage =
+      (header.image ?? header.imagem ?? header.background ?? '').trim() ||
+      undefined;
+
     const beats: BlackScreenSubtitleBeat[] = [];
     parsed.slice(1).forEach((fields) => {
       const rawKind = (fields.kind ?? fields.tipo ?? 'narration').trim().toLowerCase();
@@ -1684,9 +1688,17 @@ export function loadNarrationMemo(idKey: string): NarrationMemoItem | null {
           : 'narration';
       const speaker = (fields.speaker ?? fields.falante ?? '').trim() || undefined;
       const text = (fields.text ?? fields.texto ?? '').trim();
+      const beatImageRaw = (
+        fields.image ??
+        fields.imagem ??
+        fields.background ??
+        ''
+      ).trim();
+      const beatLower = beatImageRaw.toLowerCase();
       const image =
-        (fields.image ?? fields.imagem ?? fields.background ?? '').trim() ||
-        undefined;
+        beatLower === 'none' || beatLower === 'nenhuma'
+          ? undefined
+          : beatImageRaw || headerImage;
       if (!text) return;
 
       const splitParts = splitLongNarrationText(text);

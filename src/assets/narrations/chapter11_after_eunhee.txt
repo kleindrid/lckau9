@@ -6,6 +6,7 @@ title: Central Precinct
 location: Central Precinct
 dateTime: Sat, Oct 31 · 11:48
 summary: After Shin Eunhee storms out of the precinct, Sanghyeok steps out from behind the two-way mirror to share his theory about Eunhee's past.
+image: /assets/aistudio/Precintchap11_1bb5c10a.jpg
 
 ---
 kind: narration

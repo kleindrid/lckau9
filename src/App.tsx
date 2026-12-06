@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, PanInfo } from 'motion/react';
-import { AlertTriangle, ChevronLeft, Eye, Globe, Heart, Home, Instagram, Mail, MessageCircle, Mic, Newspaper, Phone, RotateCcw, Search, Smartphone, X } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronLeft, Eye, Globe, Heart, Home, Instagram, Mail, MessageCircle, Mic, Newspaper, Phone, RotateCcw, Search, Smartphone, Trash2, X } from 'lucide-react';
 import {
   ActiveCall,
   AlarmItem,
@@ -203,7 +203,6 @@ import {
   CH12_WOOJE_HOUSE_SUBTITLES,
   CH13_MINSEOK_DORM_OPENING,
   CH13_MINSEOK_DORM_SCRIPT,
-  CH13_MINSEOK_HOSPITAL_SCRIPT,
   CH13_MINSEOK_JIHOON_EXPLAIN_OPENING,
   CH13_MINSEOK_JIHOON_EXPLAIN_SCRIPT,
   CH13_MINSEOK_JIHOON_PANIC_OPENING,
@@ -217,6 +216,12 @@ import {
   CH13_MINSEOK_SUHWAN_SCRIPT,
   CH13_MINSEOK_SUHWAN_WOODS_OPENING,
   CH13_MINSEOK_SUHWAN_WOODS_SCRIPT,
+  CH14_MINSEOK_HOSPITAL_SCRIPT,
+  CH14_PARK_BACKGROUND_IMAGE,
+  CH14_PARK_NARRATION_MEMO,
+  CH14_PARK_SUBTITLES,
+  CH14_SUHWAN_OPENING,
+  CH14_SUHWAN_SCRIPT,
   CH13_WOODS_KILLER_NARRATION_MEMO,
   CH13_WOODS_KILLER_SUBTITLES,
   CH13_WOODS_STANDOFF_NARRATION_MEMO,
@@ -282,6 +287,7 @@ import {
 import { SavedPdfsApp } from './components/apps/SavedPdfsApp';
 import { FilesApp } from './components/apps/FilesApp';
 import {
+  isBlurredSceneBackdrop,
   NarrationBackdropImage,
   NarrationsApp,
 } from './components/apps/NarrationsApp';
@@ -998,6 +1004,16 @@ const CH13_NOV2_BREAKING_NOTIFICATION: PushNotification = {
   targetArticleId: 'nov2-killer-captured',
 };
 
+const CH14_SUHWAN_NOTIFICATION: PushNotification = {
+  id: 'notif-ch14-unknown-suhwan',
+  app: 'whatsapp',
+  title: 'Unknown Number',
+  body: 'Um, hi... is this Detective Lee Sanghyeok?',
+  time: '18:00',
+  targetApp: 'whatsapp',
+  targetChatId: 'suhwan',
+};
+
 const INITIAL_SAFARI_TABS: SafariTab[] = [
   {
     id: 'tab-allstar',
@@ -1158,6 +1174,7 @@ export default function App() {
   const ch11TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const ch12TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const ch13TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const ch14TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const dmReplyTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>[]>>(
     new Map()
   );
@@ -1209,6 +1226,11 @@ export default function App() {
     ch13TimersRef.current = [];
   };
 
+  const clearCh14Timers = () => {
+    ch14TimersRef.current.forEach((id) => clearTimeout(id));
+    ch14TimersRef.current = [];
+  };
+
   const clearDmReplyTimers = (key?: string) => {
     if (key) {
       const list = dmReplyTimersRef.current.get(key);
@@ -1240,6 +1262,7 @@ export default function App() {
       clearCh11Timers();
       clearCh12Timers();
       clearCh13Timers();
+      clearCh14Timers();
       clearDmReplyTimers();
     };
   }, []);
@@ -1793,11 +1816,23 @@ export default function App() {
   const [ch13MorningDispatched, setCh13MorningDispatched] = useState(false);
   const [ch13NewsPopupOpen, setCh13NewsPopupOpen] = useState(false);
   const [ch13ReadNov2News, setCh13ReadNov2News] = useState(false);
-  const [ch13HospitalFadeTransition, setCh13HospitalFadeTransition] =
+  const [ch13EndOverlayOpen, setCh13EndOverlayOpen] = useState(false);
+  const [ch14HospitalThoughtOpen, setCh14HospitalThoughtOpen] = useState(false);
+  const [ch14HospitalThoughtDone, setCh14HospitalThoughtDone] = useState(false);
+  const [ch14OverPopupOpen, setCh14OverPopupOpen] = useState(false);
+  const [ch14OverPopupDone, setCh14OverPopupDone] = useState(false);
+  const [ch14SpyDeletingPhase, setCh14SpyDeletingPhase] = useState<
+    'jiggle' | 'removing' | null
+  >(null);
+  const [ch14SpyDeleted, setCh14SpyDeleted] = useState(false);
+  const [ch14ParkScenePhase, setCh14ParkScenePhase] = useState<
+    'intro' | 'subtitles' | null
+  >(null);
+  const [ch14ParkSceneStep, setCh14ParkSceneStep] = useState(0);
+  const [ch14ParkSceneCompleted, setCh14ParkSceneCompleted] = useState(false);
+  const [ch14SuhwanFadeTransition, setCh14SuhwanFadeTransition] =
     useState(false);
-  const [ch13HospitalDispatched, setCh13HospitalDispatched] = useState(false);
-  const [ch13HospitalThoughtOpen, setCh13HospitalThoughtOpen] = useState(false);
-  const [ch13HospitalThoughtDone, setCh13HospitalThoughtDone] = useState(false);
+  const [ch14SuhwanDispatched, setCh14SuhwanDispatched] = useState(false);
   const [mapsInitialPinId, setMapsInitialPinId] = useState<string | null>(null);
   const [xActiveProfileId, setXActiveProfileId] = useState<string | null>(null);
   const [xTweetAnimating, setXTweetAnimating] = useState(false);
@@ -1859,7 +1894,12 @@ export default function App() {
   const ch13SpyJihoonExplainTriggeredRef = useRef(false);
   const ch13WoodsSplitSceneTriggeredRef = useRef(false);
   const ch13MorningFadeTriggeredRef = useRef(false);
-  const ch13HospitalFadeTriggeredRef = useRef(false);
+  const ch13EndTriggeredRef = useRef(false);
+  const ch14HospitalThoughtShownRef = useRef(false);
+  const ch14OverPopupShownRef = useRef(false);
+  const ch14SpyDeletingTriggeredRef = useRef(false);
+  const ch14ParkSceneTriggeredRef = useRef(false);
+  const ch14SuhwanFadeTriggeredRef = useRef(false);
 
   const activeIgDmAccountIdRef = useRef<string | null>(null);
   activeIgDmAccountIdRef.current = activeIgDmAccountId;
@@ -2180,7 +2220,9 @@ export default function App() {
 
   const timeStr = phoneTime;
   const dateLabel =
-    selectedChapter === 13
+    selectedChapter === 14
+      ? 'Tuesday, November 3'
+      : selectedChapter === 13
       ? 'Monday, November 2'
       : selectedChapter === 12
       ? 'Sunday, November 1'
@@ -2204,7 +2246,9 @@ export default function App() {
       ? 'Sunday, October 25'
       : 'Thursday, October 22';
   const weekdayLabel =
-    selectedChapter === 13
+    selectedChapter === 14
+      ? 'Tuesday'
+      : selectedChapter === 13
       ? 'Monday'
       : selectedChapter === 12
       ? 'Sunday'
@@ -2228,7 +2272,9 @@ export default function App() {
       ? 'Sunday'
       : 'Thursday';
   const dayNumber =
-    selectedChapter === 13
+    selectedChapter === 14
+      ? 3
+      : selectedChapter === 13
       ? 2
       : selectedChapter === 12
       ? 1
@@ -4670,14 +4716,15 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [ch6KyuDoorstepPhase, ch6KyuDoorstepStep]);
 
-  // Ambient suburban neighborhood audio for Chapter 6 (doorstep) & Chapter 10 (outside Suhwan's house)
+  // Ambient suburban neighborhood audio for Chapter 6 (doorstep), Chapter 10 (outside Suhwan's house) & Chapter 14 (park bench)
   useEffect(() => {
     const isSuburbanSceneActive =
       !isLocked &&
       !chapterTransition &&
       !soundMuted &&
       ((selectedChapter === 6 && Boolean(ch6KyuDoorstepPhase)) ||
-        (selectedChapter === 10 && Boolean(ch10SearchScenePhase)));
+        (selectedChapter === 10 && Boolean(ch10SearchScenePhase)) ||
+        (selectedChapter === 14 && Boolean(ch14ParkScenePhase)));
 
     if (!isSuburbanSceneActive) {
       suburbanAmbienceRef.current?.stop();
@@ -4692,6 +4739,7 @@ export default function App() {
     selectedChapter,
     ch6KyuDoorstepPhase,
     ch10SearchScenePhase,
+    ch14ParkScenePhase,
     isLocked,
     chapterTransition,
     soundMuted,
@@ -15427,19 +15475,18 @@ export default function App() {
     if (selectedChapter !== 13 || !ch13ReadNov2News) return;
     setChapters((prev) =>
       prev.map((ch) =>
-        ch.id === 13 && !ch13HospitalDispatched
+        ch.id === 13 && !ch13EndTriggeredRef.current
           ? { ...ch, subtitle: 'Monday, November 2 · 08:30 · Case Closed' }
           : ch
       )
     );
-  }, [selectedChapter, ch13ReadNov2News, ch13HospitalDispatched]);
+  }, [selectedChapter, ch13ReadNov2News]);
 
-  // Chapter 13 Step 18: After reading the Nov 2 morning news and returning Home, advance to 13:00 and let Sanghyeok check in on Minseok at the hospital
+  // Chapter 13 End: Once the Nov 2 morning news report is read and player returns to Home Screen -> End of Chapter 13
   useEffect(() => {
     if (
       selectedChapter !== 13 ||
       !ch13ReadNov2News ||
-      ch13HospitalDispatched ||
       activeApp !== null ||
       isLocked ||
       searchOpen ||
@@ -15448,78 +15495,35 @@ export default function App() {
       activeCall ||
       ch13MorningFadeTransition ||
       ch13NewsPopupOpen ||
-      ch13HospitalFadeTriggeredRef.current
+      ch13EndTriggeredRef.current
     ) {
       return;
     }
 
-    const waitTimer = setTimeout(() => {
-      if (ch13HospitalFadeTriggeredRef.current) return;
-      ch13HospitalFadeTriggeredRef.current = true;
-      setCh13HospitalFadeTransition(true);
+    const timer = setTimeout(() => {
+      if (ch13EndTriggeredRef.current) return;
+      ch13EndTriggeredRef.current = true;
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 13
+            ? { ...ch, subtitle: 'Monday, November 2 · Completed' }
+            : ch.id === 14
+            ? {
+                ...ch,
+                unlocked: true,
+                subtitle: 'Tuesday, November 3 · 13:00 · Unlocked',
+              }
+            : ch
+        )
+      );
+      setCh13EndOverlayOpen(true);
+    }, 850);
 
-      const applyTimer = setTimeout(() => {
-        setActiveApp(null);
-        advancePhoneTime('13:00', true);
-        const minseokAvatar = CHARACTER_ACCOUNTS.find(
-          (a) => a.id === 'minseok'
-        )?.avatarUrl;
-
-        setChats((prev) => {
-          const existing = prev.find((c) => c.id === 'minseok');
-          if (!existing) {
-            return [
-              {
-                id: 'minseok',
-                name: 'Minseok',
-                subtitle: 'Online',
-                number: '+82 10-6821-4900',
-                avatarUrl: minseokAvatar,
-                lastTime: 'Monday, 13:00',
-                unread: 0,
-                isTyping: false,
-                messages: [],
-                script: CH13_MINSEOK_HOSPITAL_SCRIPT,
-                scriptIndex: 0,
-              },
-              ...prev,
-            ];
-          }
-          const updated: WhatsAppChat = {
-            ...existing,
-            name: 'Minseok',
-            subtitle: 'Online',
-            avatarUrl: minseokAvatar ?? existing.avatarUrl,
-            isTyping: false,
-            script: CH13_MINSEOK_HOSPITAL_SCRIPT,
-            scriptIndex: 0,
-          };
-          return [updated, ...prev.filter((c) => c.id !== 'minseok')];
-        });
-
-        setChapters((prev) =>
-          prev.map((ch) =>
-            ch.id === 13
-              ? { ...ch, subtitle: 'Monday, November 2 · 13:00' }
-              : ch
-          )
-        );
-        setCh13HospitalDispatched(true);
-      }, 1100);
-
-      const revealTimer = setTimeout(() => {
-        setCh13HospitalFadeTransition(false);
-        setCh13HospitalThoughtOpen(true);
-      }, 2250);
-
-      ch13TimersRef.current.push(applyTimer, revealTimer);
-    }, 900);
-
-    return () => clearTimeout(waitTimer);
+    ch13TimersRef.current.push(timer);
+    return () => clearTimeout(timer);
   }, [
     selectedChapter,
     ch13ReadNov2News,
-    ch13HospitalDispatched,
     activeApp,
     isLocked,
     searchOpen,
@@ -15530,35 +15534,427 @@ export default function App() {
     ch13NewsPopupOpen,
   ]);
 
-  const ch13HospitalCompleted = Boolean(
-    selectedChapter === 13 &&
-      ch13HospitalDispatched &&
+  // Chapter 14 Step 1: On Tuesday, Nov 3 at 13:00, Sanghyeok checks in on Minseok at the hospital
+  useEffect(() => {
+    if (
+      selectedChapter !== 14 ||
+      ch14HospitalThoughtDone ||
+      ch14HospitalThoughtOpen ||
+      isLocked ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch14HospitalThoughtShownRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch14HospitalThoughtShownRef.current) return;
+      ch14HospitalThoughtShownRef.current = true;
+      setCh14HospitalThoughtOpen(true);
+    }, 700);
+
+    ch14TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch14HospitalThoughtDone,
+    ch14HospitalThoughtOpen,
+    isLocked,
+    controlCenterOpen,
+    chapterTransition,
+  ]);
+
+  const ch14HospitalCompleted = Boolean(
+    selectedChapter === 14 &&
       ch10MinseokWaChat &&
       ch10MinseokWaChat.script?.[0]?.id ===
-        CH13_MINSEOK_HOSPITAL_SCRIPT[0].id &&
+        CH14_MINSEOK_HOSPITAL_SCRIPT[0].id &&
       !ch10MinseokWaChat.isTyping &&
       (ch10MinseokWaChat.scriptIndex ?? 0) >=
-        CH13_MINSEOK_HOSPITAL_SCRIPT.length
+        CH14_MINSEOK_HOSPITAL_SCRIPT.length
   );
 
   useEffect(() => {
-    if (selectedChapter !== 13 || !ch13HospitalCompleted) return;
+    if (selectedChapter !== 14 || !ch14HospitalCompleted) return;
     setActiveTriggers((prev) =>
-      prev.includes('ch13_hospital_minseok')
+      prev.includes('ch14_hospital_minseok')
         ? prev
-        : [...prev, 'ch13_hospital_minseok']
+        : [...prev, 'ch14_hospital_minseok']
     );
     setChapters((prev) =>
       prev.map((ch) =>
-        ch.id === 13
-          ? { ...ch, subtitle: 'Monday, November 2 · 13:13' }
+        ch.id === 14
+          ? { ...ch, subtitle: 'Tuesday, November 3 · 13:13' }
           : ch
       )
     );
-  }, [selectedChapter, ch13HospitalCompleted]);
+  }, [selectedChapter, ch14HospitalCompleted]);
+
+  // Chapter 14 Step 2a: After Minseok's hospital chat finishes, show the "Everything is over now" popup
+  useEffect(() => {
+    if (
+      selectedChapter !== 14 ||
+      !ch14HospitalCompleted ||
+      ch14OverPopupDone ||
+      ch14OverPopupOpen ||
+      ch14SpyDeleted ||
+      ch14ParkSceneCompleted ||
+      (activeApp !== null && activeApp !== 'whatsapp') ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch14HospitalThoughtOpen ||
+      ch14OverPopupShownRef.current
+    ) {
+      return;
+    }
+
+    const delayMs = activeApp === 'whatsapp' ? 1300 : 650;
+    const waitTimer = setTimeout(() => {
+      if (ch14OverPopupShownRef.current) return;
+      ch14OverPopupShownRef.current = true;
+      setCh14OverPopupOpen(true);
+    }, delayMs);
+
+    ch14TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch14HospitalCompleted,
+    ch14OverPopupDone,
+    ch14OverPopupOpen,
+    ch14SpyDeleted,
+    ch14ParkSceneCompleted,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+    ch14HospitalThoughtOpen,
+  ]);
+
+  // Chapter 14 Step 2b: Animate deleting the Spy app from Sanghyeok's Home Screen
+  const handleStartCh14SpyDeleteAnimation = () => {
+    if (ch14SpyDeletingTriggeredRef.current) return;
+    ch14SpyDeletingTriggeredRef.current = true;
+    setCh14OverPopupOpen(false);
+    setCh14OverPopupDone(true);
+    setActiveApp(null);
+    setActiveChatId(null);
+
+    const jiggleTimer = setTimeout(() => {
+      setCh14SpyDeletingPhase('jiggle');
+    }, 450);
+
+    const removeTimer = setTimeout(() => {
+      setCh14SpyDeletingPhase('removing');
+    }, 1500);
+
+    const finishTimer = setTimeout(() => {
+      setSpyAppInstalled(false);
+      setCh14SpyDeletingPhase(null);
+      setCh14SpyDeleted(true);
+    }, 2150);
+
+    ch14TimersRef.current.push(jiggleTimer, removeTimer, finishTimer);
+  };
+
+  // Chapter 14 Step 2c: After deleting the Spy app, fade into the blurred park bench narration with suburban ambience
+  const handleStartCh14ParkScene = () => {
+    if (ch14ParkSceneTriggeredRef.current) return;
+    ch14ParkSceneTriggeredRef.current = true;
+    setActiveApp(null);
+    setCh14ParkScenePhase('intro');
+    setCh14ParkSceneStep(0);
+
+    const timeTimer = setTimeout(() => {
+      advancePhoneTime('13:45', true);
+    }, 650);
+
+    const subtitlesTimer = setTimeout(() => {
+      setCh14ParkScenePhase('subtitles');
+    }, 2200);
+
+    ch14TimersRef.current.push(timeTimer, subtitlesTimer);
+  };
+
+  useEffect(() => {
+    if (
+      selectedChapter !== 14 ||
+      !ch14SpyDeleted ||
+      ch14ParkSceneCompleted ||
+      ch14ParkScenePhase ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch14OverPopupOpen ||
+      ch14SpyDeletingPhase ||
+      ch14ParkSceneTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      handleStartCh14ParkScene();
+    }, 850);
+
+    ch14TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch14SpyDeleted,
+    ch14ParkSceneCompleted,
+    ch14ParkScenePhase,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+    ch14OverPopupOpen,
+    ch14SpyDeletingPhase,
+  ]);
+
+  useEffect(() => {
+    if (ch14ParkScenePhase !== 'subtitles') return;
+    if (ch14ParkSceneStep >= CH14_PARK_SUBTITLES.length - 1) return;
+
+    const currentBeat = CH14_PARK_SUBTITLES[ch14ParkSceneStep];
+    const timer = setTimeout(() => {
+      setCh14ParkSceneStep((prev) =>
+        Math.min(prev + 1, CH14_PARK_SUBTITLES.length - 1)
+      );
+    }, getNarrationBeatDurationMs(currentBeat?.text));
+
+    return () => clearTimeout(timer);
+  }, [ch14ParkScenePhase, ch14ParkSceneStep]);
+
+  const handleFinishCh14ParkScene = () => {
+    setCh14ParkScenePhase(null);
+    setCh14ParkSceneCompleted(true);
+    setActiveApp(null);
+    advancePhoneTime('14:20', true);
+    setActiveTriggers((prev) =>
+      prev.includes('ch14_park_minseok') ? prev : [...prev, 'ch14_park_minseok']
+    );
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 14
+          ? { ...ch, subtitle: 'Tuesday, November 3 · 14:20' }
+          : ch
+      )
+    );
+  };
+
+  const ch14SuhwanChat = chats.find((c) => c.id === 'suhwan');
+
+  // Chapter 14 Step 3: Later at 18:00, fade to black and receive a WhatsApp message from an Unknown Number (Suhwan)
+  useEffect(() => {
+    if (
+      selectedChapter !== 14 ||
+      !ch14ParkSceneCompleted ||
+      ch14SuhwanDispatched ||
+      (activeApp !== null && activeApp !== 'whatsapp') ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch14HospitalThoughtOpen ||
+      ch14OverPopupOpen ||
+      ch14SpyDeletingPhase ||
+      ch14ParkScenePhase ||
+      ch14SuhwanFadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch14SuhwanFadeTriggeredRef.current) return;
+      ch14SuhwanFadeTriggeredRef.current = true;
+      setCh14SuhwanFadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        advancePhoneTime('18:00');
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 14
+              ? { ...ch, subtitle: 'Tuesday, November 3 · 18:00' }
+              : ch
+          )
+        );
+        const isViewingSuhwan =
+          activeAppRef.current === 'whatsapp' &&
+          activeChatIdRef.current === 'suhwan';
+        setChats((prev) => {
+          const existing = prev.find((c) => c.id === 'suhwan');
+          if (!existing) {
+            const created: WhatsAppChat = {
+              id: 'suhwan',
+              name: 'Unknown Number',
+              subtitle: 'Unknown',
+              number: '+82 10-4489-1120',
+              lastTime: '18:00',
+              unread: isViewingSuhwan ? 0 : 1,
+              isTyping: false,
+              messages: CH14_SUHWAN_OPENING,
+              script: CH14_SUHWAN_SCRIPT,
+              scriptIndex: 0,
+            };
+            return [created, ...prev];
+          }
+          const existingIds = new Set(existing.messages.map((m) => m.id));
+          const appended = CH14_SUHWAN_OPENING.filter(
+            (m) => !existingIds.has(m.id)
+          );
+          const updated: WhatsAppChat = {
+            ...existing,
+            name: 'Unknown Number',
+            subtitle: 'Unknown',
+            number: '+82 10-4489-1120',
+            avatarUrl: undefined,
+            lastTime: '18:00',
+            unread: isViewingSuhwan ? 0 : existing.unread + appended.length,
+            isTyping: false,
+            messages: [...existing.messages, ...appended],
+            script: CH14_SUHWAN_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [updated, ...prev.filter((c) => c.id !== 'suhwan')];
+        });
+        setCh14SuhwanDispatched(true);
+        if (!isViewingSuhwan) {
+          setLockNotifications((prev) =>
+            prev.some((n) => n.id === CH14_SUHWAN_NOTIFICATION.id)
+              ? prev
+              : [CH14_SUHWAN_NOTIFICATION, ...prev]
+          );
+          setBannerNotifications((prev) =>
+            prev.some((n) => n.id === CH14_SUHWAN_NOTIFICATION.id)
+              ? prev
+              : [CH14_SUHWAN_NOTIFICATION, ...prev].slice(0, 2)
+          );
+        }
+      }, 1100);
+
+      const revealTimer = setTimeout(() => {
+        setCh14SuhwanFadeTransition(false);
+      }, 2200);
+
+      ch14TimersRef.current.push(applyTimer, revealTimer);
+    }, 900);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch14ParkSceneCompleted,
+    ch14SuhwanDispatched,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+    ch14HospitalThoughtOpen,
+    ch14OverPopupOpen,
+    ch14SpyDeletingPhase,
+    ch14ParkScenePhase,
+  ]);
+
+  // Chapter 14: Clear Unknown Number notification as soon as Sanghyeok opens the thread
+  useEffect(() => {
+    if (
+      selectedChapter !== 14 ||
+      activeApp !== 'whatsapp' ||
+      activeChatId !== 'suhwan'
+    ) {
+      return;
+    }
+    setLockNotifications((prev) =>
+      prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+    );
+    setBannerNotifications((prev) =>
+      prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+    );
+  }, [selectedChapter, activeApp, activeChatId]);
+
+  // Chapter 14: Once Suhwan reveals who he is ("It's me, Suhwan."), update the contact name and avatar from Unknown Number to Suhwan
+  useEffect(() => {
+    if (selectedChapter !== 14 || !ch14SuhwanDispatched) return;
+    const sChat = chats.find((c) => c.id === 'suhwan');
+    if (!sChat) return;
+    const confirmedName = sChat.messages.some(
+      (m) => m.sender === 'them' && m.text.includes("It's me, Suhwan.")
+    );
+    if (!confirmedName || sChat.name === 'Suhwan') return;
+
+    const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+      (a) => a.id === 'suhwan'
+    )?.avatarUrl;
+    setChats((prev) =>
+      prev.map((c) =>
+        c.id === 'suhwan'
+          ? {
+              ...c,
+              name: 'Suhwan',
+              subtitle: 'Online',
+              avatarUrl: suhwanAvatar ?? c.avatarUrl,
+            }
+          : c
+      )
+    );
+    setLockNotifications((prev) =>
+      prev.map((n) =>
+        n.id === CH14_SUHWAN_NOTIFICATION.id ? { ...n, title: 'Suhwan' } : n
+      )
+    );
+    setBannerNotifications((prev) =>
+      prev.map((n) =>
+        n.id === CH14_SUHWAN_NOTIFICATION.id ? { ...n, title: 'Suhwan' } : n
+      )
+    );
+  }, [selectedChapter, ch14SuhwanDispatched, chats]);
+
+  const ch14SuhwanCompleted = Boolean(
+    selectedChapter === 14 &&
+      ch14SuhwanDispatched &&
+      ch14SuhwanChat &&
+      ch14SuhwanChat.script?.[0]?.id === CH14_SUHWAN_SCRIPT[0].id &&
+      !ch14SuhwanChat.isTyping &&
+      (ch14SuhwanChat.scriptIndex ?? 0) >= CH14_SUHWAN_SCRIPT.length
+  );
+
+  useEffect(() => {
+    if (selectedChapter !== 14 || !ch14SuhwanCompleted) return;
+    setActiveTriggers((prev) =>
+      prev.includes('ch14_suhwan_evening')
+        ? prev
+        : [...prev, 'ch14_suhwan_evening']
+    );
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 14
+          ? { ...ch, subtitle: 'Tuesday, November 3 · 18:12' }
+          : ch
+      )
+    );
+  }, [selectedChapter, ch14SuhwanCompleted]);
 
   const narrationMemos = useMemo<NarrationMemoItem[]>(() => {
     const list: NarrationMemoItem[] = [];
+    if (
+      (selectedChapter !== null && selectedChapter > 14) ||
+      (selectedChapter === 14 && ch14ParkSceneCompleted)
+    ) {
+      list.push(CH14_PARK_NARRATION_MEMO);
+    }
     if (
       (selectedChapter !== null && selectedChapter >= 14) ||
       (selectedChapter === 13 && ch13WoodsSplitSceneCompleted)
@@ -16328,7 +16724,8 @@ export default function App() {
             completed: ch12WanghoFlatSceneCompleted,
           },
         ]
-      : [
+      : selectedChapter === 13
+      ? [
           {
             id: 't13-minseok-opening',
             label:
@@ -16431,11 +16828,25 @@ export default function App() {
               'Read the morning breaking news about the killer’s capture, Kim Hyukkyu’s rescue, and the closure of the Gyeong-gwan murder mystery (08:30)',
             completed: ch13ReadNov2News,
           },
+        ]
+      : [
           {
-            id: 't13-hospital-minseok',
+            id: 't14-hospital-minseok',
             label:
               'Check in on Minseok and Kyu at the hospital in WhatsApp (13:00)',
-            completed: ch13HospitalCompleted,
+            completed: ch14HospitalCompleted,
+          },
+          {
+            id: 't14-park-minseok',
+            label:
+              'Delete the Spy app and take Minseok somewhere quiet (13:45)',
+            completed: ch14SpyDeleted && ch14ParkSceneCompleted,
+          },
+          {
+            id: 't14-suhwan-evening',
+            label:
+              'Answer the unknown number that turns out to be Suhwan in WhatsApp (18:00)',
+            completed: ch14SuhwanCompleted,
           },
         ];
 
@@ -16652,19 +17063,12 @@ export default function App() {
     const wanghoAvatar = CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')?.avatarUrl;
     const minseokAvatar = CHARACTER_ACCOUNTS.find((a) => a.id === 'minseok')?.avatarUrl;
 
-    if (taskId.startsWith('t13-') && taskId !== 't13-hospital-minseok') {
-      ch13HospitalFadeTriggeredRef.current = false;
-      setCh13HospitalFadeTransition(false);
-      setCh13HospitalDispatched(false);
-      setCh13HospitalThoughtOpen(false);
-      setCh13HospitalThoughtDone(false);
+    if (taskId.startsWith('t13-')) {
+      ch13EndTriggeredRef.current = false;
+      setCh13EndOverlayOpen(false);
     }
 
-    if (
-      taskId.startsWith('t13-') &&
-      taskId !== 't13-nov2-news' &&
-      taskId !== 't13-hospital-minseok'
-    ) {
+    if (taskId.startsWith('t13-') && taskId !== 't13-nov2-news') {
       ch13MorningFadeTriggeredRef.current = false;
       setCh13MorningFadeTransition(false);
       setCh13MorningDispatched(false);
@@ -21163,200 +21567,159 @@ export default function App() {
         setCh13ReadNov2News(true);
         setActiveApp(null);
         break;
-      case 't13-hospital-minseok':
-        clearCh13Timers();
-        ch13MinseokThoughtShownRef.current = true;
-        ch13SuhwanFadeTriggeredRef.current = true;
-        ch13MinseokNightTriggeredRef.current = true;
-        ch13DormGunFadeTriggeredRef.current = true;
-        ch13WoodsKillerSceneTriggeredRef.current = true;
-        ch13SpySuhwanWoodsTriggeredRef.current = true;
-        ch13WoodsStandoffSceneTriggeredRef.current = true;
-        ch13SpySuhwanCrowdTriggeredRef.current = true;
-        ch13WoodsUnmaskSceneTriggeredRef.current = true;
-        ch13SpyJihoonPanicTriggeredRef.current = true;
-        ch13WoodsConfessionSceneTriggeredRef.current = true;
-        ch13WoodsBackstorySceneTriggeredRef.current = true;
-        ch13WoodsBackstoryPart2SceneTriggeredRef.current = true;
-        ch13WoodsBackstoryPart3SceneTriggeredRef.current = true;
-        ch13SpyJihoonExplainTriggeredRef.current = true;
-        ch13WoodsSplitSceneTriggeredRef.current = true;
-        ch13MorningFadeTriggeredRef.current = true;
-        ch13HospitalFadeTriggeredRef.current = true;
-        setCh13MinseokThoughtOpen(false);
-        setCh13MinseokThoughtDone(true);
-        setCh13SuhwanFadeTransition(false);
-        setCh13DormGunFadeTransition(false);
-        setCh13WoodsKillerScenePhase(null);
-        setCh13WoodsKillerSceneStep(0);
-        setCh13WoodsKillerSceneCompleted(true);
-        setCh13WoodsStandoffScenePhase(null);
-        setCh13WoodsStandoffSceneStep(0);
-        setCh13WoodsStandoffSceneCompleted(true);
-        setCh13WoodsUnmaskScenePhase(null);
-        setCh13WoodsUnmaskSceneStep(0);
-        setCh13WoodsUnmaskSceneCompleted(true);
-        setCh13WoodsConfessionScenePhase(null);
-        setCh13WoodsConfessionSceneStep(0);
-        setCh13WoodsConfessionSceneCompleted(true);
-        setCh13WoodsBackstoryScenePhase(null);
-        setCh13WoodsBackstorySceneStep(0);
-        setCh13WoodsBackstorySceneCompleted(true);
-        setCh13WoodsBackstoryPart2ScenePhase(null);
-        setCh13WoodsBackstoryPart2SceneStep(0);
-        setCh13WoodsBackstoryPart2SceneCompleted(true);
-        setCh13WoodsBackstoryPart3ScenePhase(null);
-        setCh13WoodsBackstoryPart3SceneStep(0);
-        setCh13WoodsBackstoryPart3SceneCompleted(true);
-        setCh13WoodsSplitScenePhase(null);
-        setCh13WoodsSplitSceneStep(0);
-        setCh13WoodsSplitSceneCompleted(true);
-        setCh13MorningFadeTransition(false);
-        setCh13MorningDispatched(true);
-        setCh13NewsPopupOpen(false);
-        setCh13ReadNov2News(true);
-        setCh13HospitalFadeTransition(false);
-        setCh13HospitalDispatched(true);
-        setCh13HospitalThoughtOpen(false);
-        setCh13HospitalThoughtDone(true);
-        if (!ch13MinseokOpeningCompleted) {
-          completeScriptedChatNow('minseok', CH13_MINSEOK_OPENING_SCRIPT, [], {
-            name: 'Minseok',
-            subtitle: 'Online',
-            avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'minseok')
-              ?.avatarUrl,
-            fallbackTime: '00:20',
-          });
-        }
-        completeSpyChatNow(
-          'minseok-suhwan',
-          CH13_MINSEOK_SUHWAN_OPENING,
-          CH13_MINSEOK_SUHWAN_SCRIPT
-        );
-        setCh13SpySuhwanDispatched(true);
-        if (!ch13MinseokNightCompleted) {
-          completeScriptedChatNow(
-            'minseok',
-            CH13_MINSEOK_NIGHT_SCRIPT,
-            CH13_MINSEOK_NIGHT_OPENING,
-            {
-              name: 'Minseok',
-              subtitle: 'Online',
-              avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'minseok')
-                ?.avatarUrl,
-              fallbackTime: '00:35',
-            }
-          );
-        }
-        setCh13MinseokNightDispatched(true);
-        completeScriptedChatNow(
-          'minseok',
-          CH13_MINSEOK_DORM_SCRIPT,
-          CH13_MINSEOK_DORM_OPENING,
-          {
-            name: 'Minseok',
-            subtitle: 'Online',
-            avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'minseok')
-              ?.avatarUrl,
-            fallbackTime: '01:34',
-          }
-        );
-        setCh13DormGunDispatched(true);
-        completeSpyChatNow(
-          'minseok-suhwan',
-          CH13_MINSEOK_SUHWAN_WOODS_OPENING,
-          CH13_MINSEOK_SUHWAN_WOODS_SCRIPT
-        );
-        setCh13SpySuhwanWoodsDispatched(true);
-        completeSpyChatNow(
-          'minseok-suhwan',
-          CH13_MINSEOK_SUHWAN_CROWD_OPENING,
-          CH13_MINSEOK_SUHWAN_CROWD_SCRIPT
-        );
-        setCh13SpySuhwanCrowdDispatched(true);
-        completeSpyChatNow(
-          'minseok-jihoon',
-          CH13_MINSEOK_JIHOON_PANIC_OPENING,
-          CH13_MINSEOK_JIHOON_PANIC_SCRIPT
-        );
-        setCh13SpyJihoonPanicDispatched(true);
-        completeSpyChatNow(
-          'minseok-jihoon',
-          CH13_MINSEOK_JIHOON_EXPLAIN_OPENING,
-          CH13_MINSEOK_JIHOON_EXPLAIN_SCRIPT
-        );
-        setCh13SpyJihoonExplainDispatched(true);
-        completeScriptedChatNow('minseok', CH13_MINSEOK_HOSPITAL_SCRIPT, [], {
+      case 't14-hospital-minseok':
+        clearCh14Timers();
+        ch14HospitalThoughtShownRef.current = true;
+        ch14OverPopupShownRef.current = false;
+        ch14SpyDeletingTriggeredRef.current = false;
+        ch14ParkSceneTriggeredRef.current = false;
+        ch14SuhwanFadeTriggeredRef.current = false;
+        setCh14HospitalThoughtOpen(false);
+        setCh14HospitalThoughtDone(true);
+        setCh14OverPopupOpen(false);
+        setCh14OverPopupDone(false);
+        setCh14SpyDeletingPhase(null);
+        setCh14SpyDeleted(false);
+        setCh14ParkScenePhase(null);
+        setCh14ParkSceneStep(0);
+        setCh14ParkSceneCompleted(false);
+        setCh14SuhwanFadeTransition(false);
+        setCh14SuhwanDispatched(false);
+        completeScriptedChatNow('minseok', CH14_MINSEOK_HOSPITAL_SCRIPT, [], {
           name: 'Minseok',
           subtitle: 'Online',
-          avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'minseok')
-            ?.avatarUrl,
+          avatarUrl: minseokAvatar,
           fallbackTime: '13:13',
         });
-        [
-          'ch13_woods_killer',
-          'ch13_spy_suhwan_woods',
-          'ch13_woods_standoff',
-          'ch13_spy_suhwan_crowd',
-          'ch13_woods_unmask',
-          'ch13_spy_jihoon_panic',
-          'ch13_woods_confession',
-          'ch13_woods_backstory',
-          'ch13_woods_backstory_part2',
-          'ch13_woods_backstory_part3',
-          'ch13_spy_jihoon_explain',
-          'ch13_woods_split',
-          'ch13_nov2_news',
-          'ch13_hospital_minseok',
-        ].forEach((trig) => {
-          setActiveTriggers((prev) =>
-            prev.includes(trig) ? prev : [...prev, trig]
-          );
-        });
-        advancePhoneTime('13:13');
-        dispatchedNewsIdsRef.current.add('nov2-killer-captured');
-        setPostedNewsIds((prev) =>
-          prev.includes('nov2-killer-captured')
+        setActiveTriggers((prev) =>
+          prev.includes('ch14_hospital_minseok')
             ? prev
-            : [...prev, 'nov2-killer-captured']
+            : [...prev, 'ch14_hospital_minseok']
         );
+        advancePhoneTime('13:13');
         setChapters((prev) =>
           prev.map((ch) =>
-            ch.id === 13
-              ? { ...ch, subtitle: 'Monday, November 2 · 13:13' }
+            ch.id === 14
+              ? { ...ch, subtitle: 'Tuesday, November 3 · 13:13' }
               : ch
-          )
-        );
-        setLockNotifications((prev) =>
-          prev.filter(
-            (n) =>
-              n.id !== CH13_SPY_SUHWAN_NOTIFICATION.id &&
-              n.id !== CH13_MINSEOK_NIGHT_NOTIFICATION.id &&
-              n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id &&
-              n.id !== CH13_SPY_SUHWAN_WOODS_NOTIFICATION.id &&
-              n.id !== CH13_SPY_SUHWAN_CROWD_NOTIFICATION.id &&
-              n.id !== CH13_SPY_JIHOON_PANIC_NOTIFICATION.id &&
-              n.id !== CH13_SPY_JIHOON_EXPLAIN_NOTIFICATION.id &&
-              n.id !== CH13_NOV2_BREAKING_NOTIFICATION.id &&
-              n.id !== 'notif-emergency-nov2-killer-captured'
-          )
-        );
-        setBannerNotifications((prev) =>
-          prev.filter(
-            (n) =>
-              n.id !== CH13_SPY_SUHWAN_NOTIFICATION.id &&
-              n.id !== CH13_MINSEOK_NIGHT_NOTIFICATION.id &&
-              n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id &&
-              n.id !== CH13_SPY_SUHWAN_WOODS_NOTIFICATION.id &&
-              n.id !== CH13_SPY_SUHWAN_CROWD_NOTIFICATION.id &&
-              n.id !== CH13_SPY_JIHOON_PANIC_NOTIFICATION.id &&
-              n.id !== CH13_SPY_JIHOON_EXPLAIN_NOTIFICATION.id &&
-              n.id !== CH13_NOV2_BREAKING_NOTIFICATION.id &&
-              n.id !== 'notif-emergency-nov2-killer-captured'
           )
         );
         setActiveApp(null);
         break;
+      case 't14-park-minseok':
+        clearCh14Timers();
+        ch14HospitalThoughtShownRef.current = true;
+        ch14OverPopupShownRef.current = true;
+        ch14SpyDeletingTriggeredRef.current = true;
+        ch14ParkSceneTriggeredRef.current = true;
+        ch14SuhwanFadeTriggeredRef.current = false;
+        setCh14HospitalThoughtOpen(false);
+        setCh14HospitalThoughtDone(true);
+        setCh14OverPopupOpen(false);
+        setCh14OverPopupDone(true);
+        setCh14SpyDeletingPhase(null);
+        setCh14SpyDeleted(true);
+        setSpyAppInstalled(false);
+        setCh14ParkScenePhase(null);
+        setCh14ParkSceneStep(CH14_PARK_SUBTITLES.length - 1);
+        setCh14ParkSceneCompleted(true);
+        setCh14SuhwanFadeTransition(false);
+        setCh14SuhwanDispatched(false);
+        if (!ch14HospitalCompleted) {
+          completeScriptedChatNow('minseok', CH14_MINSEOK_HOSPITAL_SCRIPT, [], {
+            name: 'Minseok',
+            subtitle: 'Online',
+            avatarUrl: minseokAvatar,
+            fallbackTime: '13:13',
+          });
+        }
+        setActiveTriggers((prev) => {
+          let next = prev;
+          if (!next.includes('ch14_hospital_minseok')) {
+            next = [...next, 'ch14_hospital_minseok'];
+          }
+          if (!next.includes('ch14_park_minseok')) {
+            next = [...next, 'ch14_park_minseok'];
+          }
+          return next;
+        });
+        advancePhoneTime('14:20', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 14
+              ? { ...ch, subtitle: 'Tuesday, November 3 · 14:20' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      case 't14-suhwan-evening': {
+        clearCh14Timers();
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        ch14HospitalThoughtShownRef.current = true;
+        ch14OverPopupShownRef.current = true;
+        ch14SpyDeletingTriggeredRef.current = true;
+        ch14ParkSceneTriggeredRef.current = true;
+        ch14SuhwanFadeTriggeredRef.current = true;
+        setCh14HospitalThoughtOpen(false);
+        setCh14HospitalThoughtDone(true);
+        setCh14OverPopupOpen(false);
+        setCh14OverPopupDone(true);
+        setCh14SpyDeletingPhase(null);
+        setCh14SpyDeleted(true);
+        setSpyAppInstalled(false);
+        setCh14ParkScenePhase(null);
+        setCh14ParkSceneStep(CH14_PARK_SUBTITLES.length - 1);
+        setCh14ParkSceneCompleted(true);
+        setCh14SuhwanFadeTransition(false);
+        setCh14SuhwanDispatched(true);
+        if (!ch14HospitalCompleted) {
+          completeScriptedChatNow('minseok', CH14_MINSEOK_HOSPITAL_SCRIPT, [], {
+            name: 'Minseok',
+            subtitle: 'Online',
+            avatarUrl: minseokAvatar,
+            fallbackTime: '13:13',
+          });
+        }
+        completeScriptedChatNow('suhwan', CH14_SUHWAN_SCRIPT, CH14_SUHWAN_OPENING, {
+          name: 'Suhwan',
+          subtitle: 'Online',
+          number: '+82 10-4489-1120',
+          avatarUrl: suhwanAvatar,
+          fallbackTime: '18:12',
+        });
+        setActiveTriggers((prev) => {
+          let next = prev;
+          if (!next.includes('ch14_hospital_minseok')) {
+            next = [...next, 'ch14_hospital_minseok'];
+          }
+          if (!next.includes('ch14_park_minseok')) {
+            next = [...next, 'ch14_park_minseok'];
+          }
+          if (!next.includes('ch14_suhwan_evening')) {
+            next = [...next, 'ch14_suhwan_evening'];
+          }
+          return next;
+        });
+        setLockNotifications((prev) =>
+          prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+        );
+        setBannerNotifications((prev) =>
+          prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+        );
+        advancePhoneTime('18:12');
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 14
+              ? { ...ch, subtitle: 'Tuesday, November 3 · 18:12' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
       default:
         break;
     }
@@ -21910,6 +22273,14 @@ export default function App() {
           )
         );
       }
+      if (targetId === 'suhwan') {
+        setLockNotifications((prev) =>
+          prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+        );
+        setBannerNotifications((prev) =>
+          prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+        );
+      }
     };
 
     clearChatNotifications(chatId);
@@ -22115,6 +22486,15 @@ export default function App() {
             n.id !== CH11_WANGHO_NIGHT_NOTIFICATION.id &&
             n.id !== CH12_WANGHO_NIGHT_NOTIFICATION.id
         )
+      );
+    }
+
+    if (chatId === 'suhwan') {
+      setLockNotifications((prev) =>
+        prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+      );
+      setBannerNotifications((prev) =>
+        prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
       );
     }
   };
@@ -22649,6 +23029,7 @@ export default function App() {
     clearCh11Timers();
     clearCh12Timers();
     clearCh13Timers();
+    clearCh14Timers();
     clearDmReplyTimers();
     setIsLocked(
       chapterId !== 5 &&
@@ -22658,7 +23039,8 @@ export default function App() {
         chapterId !== 9 &&
         chapterId !== 10 &&
         chapterId !== 11 &&
-        chapterId !== 13
+        chapterId !== 13 &&
+        chapterId !== 14
     );
     setActiveApp(
       chapterId === 5 || chapterId === 8
@@ -22706,7 +23088,78 @@ export default function App() {
     setDeadCharacters(initialDead);
     setMissingCharacters(chapterId >= 9 ? ['kwanghee'] : []);
     const initialTriggers =
-      chapterId >= 13
+      chapterId >= 14
+        ? [
+            'ch5_wangho_mail',
+            'ch5_bistro_recorded',
+            'ch5_wooje_explained',
+            'ch6_morning_call',
+            'ch6_hyunjun_morning',
+            'ch6_wangho_geumjae',
+            'ch6_missing_baby_archive',
+            'ch6_hyunjun_minseok_address',
+            'ch6_kyu_doorstep',
+            'ch6_wangho_night',
+            'ch7_minseok_statement',
+            'ch7_hospital_scene',
+            'ch8_minseok_dm',
+            'ch8_twinskulls',
+            'ch8_dorm_moon',
+            'ch8_wangho_final',
+            'ch9_kang_mail_read',
+            'ch9_hyunjun_guards',
+            'ch9_minseok_dm',
+            'ch9_library_ride',
+            'ch9_minseok_return',
+            'ch9_wangho_dna',
+            'ch9_wangho_house_journal',
+            'ch9_dorm_body',
+            'ch11_spy_wooje_suhwan',
+            'ch11_suhwan_birth_cert',
+            'ch11_precinct_eunhee',
+            'ch11_eunhee_recording',
+            'ch11_after_eunhee',
+            'ch11_wangho_afternoon',
+            'ch11_minseok_investigate',
+            'ch11_kang_father_mail',
+            'ch11_spy_jihoon',
+            'ch11_spy_kyu',
+            'ch11_minseok_kyu_alert',
+            'ch11_kyu_rescue',
+            'ch11_night_minseok',
+            'ch11_wangho_night',
+            'ch12_spy_suhwan',
+            'ch12_spy_jihoon',
+            'ch12_nov1_news',
+            'ch12_checked_x',
+            'ch12_minseok_call',
+            'ch12_wooje_house',
+            'ch12_spy_hyunjun',
+            'ch12_spy_suhwan_evening',
+            'ch12_spy_kyu',
+            'ch12_wangho_night',
+            'ch12_spy_suhwan_late',
+            'ch12_wangho_call',
+            'ch12_wangho_flat',
+            'ch13_minseok_opening',
+            'ch13_spy_suhwan',
+            'ch13_minseok_night',
+            'ch13_minseok_dorm',
+            'ch13_woods_killer',
+            'ch13_spy_suhwan_woods',
+            'ch13_woods_standoff',
+            'ch13_spy_suhwan_crowd',
+            'ch13_woods_unmask',
+            'ch13_spy_jihoon_panic',
+            'ch13_woods_confession',
+            'ch13_woods_backstory',
+            'ch13_woods_backstory_part2',
+            'ch13_woods_backstory_part3',
+            'ch13_spy_jihoon_explain',
+            'ch13_woods_split',
+            'ch13_nov2_news',
+          ]
+        : chapterId >= 13
         ? [
             'ch5_wangho_mail',
             'ch5_bistro_recorded',
@@ -23102,6 +23555,25 @@ export default function App() {
           text: step.text,
           time: step.time,
           ...(step.sender === 'me' ? { read: true } : {}),
+          ...(step.imageUrl ? { imageUrl: step.imageUrl } : {}),
+          ...(step.articleAttachment
+            ? { articleAttachment: step.articleAttachment }
+            : {}),
+          ...(step.pdfAttachment
+            ? { pdfAttachment: step.pdfAttachment }
+            : {}),
+          ...(step.media
+            ? {
+                media:
+                  chapterId >= 14 && step.media.type === 'live-location'
+                    ? {
+                        ...step.media,
+                        durationLabel: 'Live location · Ended',
+                        statusLabel: 'Expired',
+                      }
+                    : step.media,
+              }
+            : {}),
         }));
       return MINSEOK_PHONE_CHATS.map((chat) => {
         if (chat.id === 'minseok-wooje') {
@@ -23125,11 +23597,21 @@ export default function App() {
                   ...mapScript(CH12_MINSEOK_JIHOON_SCRIPT),
                 ]
               : [];
+          const ch13Jihoon =
+            chapterId >= 14
+              ? [
+                  ...CH13_MINSEOK_JIHOON_PANIC_OPENING,
+                  ...mapScript(CH13_MINSEOK_JIHOON_PANIC_SCRIPT),
+                  ...CH13_MINSEOK_JIHOON_EXPLAIN_OPENING,
+                  ...mapScript(CH13_MINSEOK_JIHOON_EXPLAIN_SCRIPT),
+                ]
+              : [];
           const allMsgs = [
             ...chat.messages,
             ...CH11_MINSEOK_JIHOON_OPENING,
             ...mapScript(CH11_MINSEOK_JIHOON_SCRIPT),
             ...ch12Jihoon,
+            ...ch13Jihoon,
           ];
           return {
             ...chat,
@@ -23169,6 +23651,17 @@ export default function App() {
           };
         }
         if (chat.id === 'minseok-suhwan' && chapterId >= 13) {
+          const ch13Suhwan =
+            chapterId >= 14
+              ? [
+                  ...CH13_MINSEOK_SUHWAN_OPENING,
+                  ...mapScript(CH13_MINSEOK_SUHWAN_SCRIPT),
+                  ...CH13_MINSEOK_SUHWAN_WOODS_OPENING,
+                  ...mapScript(CH13_MINSEOK_SUHWAN_WOODS_SCRIPT),
+                  ...CH13_MINSEOK_SUHWAN_CROWD_OPENING,
+                  ...mapScript(CH13_MINSEOK_SUHWAN_CROWD_SCRIPT),
+                ]
+              : [];
           const allMsgs = [
             ...chat.messages,
             ...CH12_MINSEOK_SUHWAN_OPENING,
@@ -23177,6 +23670,7 @@ export default function App() {
             ...mapScript(CH12_MINSEOK_SUHWAN_EVENING_SCRIPT),
             ...CH12_MINSEOK_SUHWAN_LATE_OPENING,
             ...mapScript(CH12_MINSEOK_SUHWAN_LATE_SCRIPT),
+            ...ch13Suhwan,
           ];
           return {
             ...chat,
@@ -23351,10 +23845,18 @@ export default function App() {
     setCh13MorningDispatched(false);
     setCh13NewsPopupOpen(false);
     setCh13ReadNov2News(false);
-    setCh13HospitalFadeTransition(false);
-    setCh13HospitalDispatched(false);
-    setCh13HospitalThoughtOpen(false);
-    setCh13HospitalThoughtDone(false);
+    setCh13EndOverlayOpen(false);
+    setCh14HospitalThoughtOpen(false);
+    setCh14HospitalThoughtDone(false);
+    setCh14OverPopupOpen(false);
+    setCh14OverPopupDone(false);
+    setCh14SpyDeletingPhase(null);
+    setCh14SpyDeleted(false);
+    setCh14ParkScenePhase(null);
+    setCh14ParkSceneStep(0);
+    setCh14ParkSceneCompleted(false);
+    setCh14SuhwanFadeTransition(false);
+    setCh14SuhwanDispatched(false);
     setXActiveProfileId(null);
     setXTweetAnimating(false);
     ch10MorningFadeTriggeredRef.current = false;
@@ -23415,7 +23917,12 @@ export default function App() {
     ch13SpyJihoonExplainTriggeredRef.current = false;
     ch13WoodsSplitSceneTriggeredRef.current = false;
     ch13MorningFadeTriggeredRef.current = false;
-    ch13HospitalFadeTriggeredRef.current = false;
+    ch13EndTriggeredRef.current = false;
+    ch14HospitalThoughtShownRef.current = false;
+    ch14OverPopupShownRef.current = false;
+    ch14SpyDeletingTriggeredRef.current = false;
+    ch14ParkSceneTriggeredRef.current = false;
+    ch14SuhwanFadeTriggeredRef.current = false;
     if (chapterId === 10) {
       setRecorderInitialRecordingId(CH10_INTERROGATION_RECORDING.id);
       setRecorderAutoPlayInitial(true);
@@ -23429,7 +23936,7 @@ export default function App() {
               accountId: 'minseok',
               platform: 'instagram',
               unread: 0,
-              chapters: [6, 7, 8, 9, 10, 11, 12, 13],
+              chapters: [6, 7, 8, 9, 10, 11, 12, 13, 14],
               messages: [
                 ...CH6_MINSEOK_IG_DM_INTRO_SCRIPT.map((step) => ({
                   id: step.id,
@@ -23513,6 +24020,8 @@ export default function App() {
         ? '10:54'
         : chapterId === 13
         ? '00:15'
+        : chapterId === 14
+        ? '13:00'
         : '04:00'
     );
     if (chapterId >= 9) {
@@ -23704,6 +24213,44 @@ export default function App() {
             )
           : [];
 
+      const ch13MinseokWaMessages =
+        chapterId >= 14
+          ? [
+              ...flattenTriggeredChat(
+                undefined,
+                [],
+                CH13_MINSEOK_OPENING_SCRIPT,
+                'ch14-seed-ms-open',
+                '00:15'
+              ),
+              ...flattenTriggeredChat(
+                undefined,
+                CH13_MINSEOK_NIGHT_OPENING,
+                CH13_MINSEOK_NIGHT_SCRIPT,
+                'ch14-seed-ms-night',
+                '00:28'
+              ),
+              ...flattenTriggeredChat(
+                undefined,
+                CH13_MINSEOK_DORM_OPENING,
+                CH13_MINSEOK_DORM_SCRIPT,
+                'ch14-seed-ms-dorm',
+                '01:10'
+              ).map((m) =>
+                m.media?.type === 'live-location'
+                  ? {
+                      ...m,
+                      media: {
+                        ...m.media,
+                        durationLabel: 'Live location · Ended',
+                        statusLabel: 'Expired',
+                      },
+                    }
+                  : m
+              ),
+            ]
+          : [];
+
       const wanghoMessages = [
         ...seededCh8WanghoMessages,
         ...ch9WanghoDnaMessages,
@@ -23714,6 +24261,7 @@ export default function App() {
       const minseokAllMessages = [
         ...ch10MinseokWaMessages,
         ...ch11MinseokWaMessages,
+        ...ch13MinseokWaMessages,
       ];
       const hyunjunMessages = [
         ...seededCh8HyunjunMessages,
@@ -23737,6 +24285,11 @@ export default function App() {
                 ...(chapterId === 13
                   ? {
                       script: CH13_MINSEOK_OPENING_SCRIPT,
+                      scriptIndex: 0,
+                    }
+                  : chapterId === 14
+                  ? {
+                      script: CH14_MINSEOK_HOSPITAL_SCRIPT,
                       scriptIndex: 0,
                     }
                   : {}),
@@ -23891,6 +24444,29 @@ export default function App() {
       ]);
       setLockNotifications([CH4_CHIEF_NEWS_NOTIFICATION]);
       setBannerNotifications([CH4_CHIEF_NEWS_NOTIFICATION]);
+    } else if (chapterId >= 14) {
+      setPostedNewsIds([
+        'allstar-2008',
+        'burned-vehicle',
+        'minhyung-murder',
+        'chief-murder',
+        'twinskulls-influencers-murder',
+        'moon-murder',
+        'nov1-woods-murders',
+        'nov2-killer-captured',
+      ]);
+      dispatchedNewsIdsRef.current = new Set([
+        'allstar-2008',
+        'burned-vehicle',
+        'minhyung-murder',
+        'chief-murder',
+        'twinskulls-influencers-murder',
+        'moon-murder',
+        'nov1-woods-murders',
+        'nov2-killer-captured',
+      ]);
+      setLockNotifications([]);
+      setBannerNotifications([]);
     } else if (chapterId >= 13) {
       setPostedNewsIds([
         'allstar-2008',
@@ -24023,6 +24599,8 @@ export default function App() {
                   ? 'Sunday, November 1 · 04:00 AM · Unlocked'
                   : nextId === 13
                   ? 'Monday, November 2 · 00:15 · Unlocked'
+                  : nextId === 14
+                  ? 'Tuesday, November 3 · 13:00 · Unlocked'
                   : 'Sunday, October 25 · Unlocked',
             }
           : c
@@ -24291,6 +24869,7 @@ export default function App() {
                   dossiersUnlocked={dossiersUnlocked}
                   savedPdfDownloaded={savedPdfDownloaded}
                   spyAppInstalled={spyAppInstalled}
+                  deletingSpyAppPhase={ch14SpyDeletingPhase}
                   onOpenApp={handleOpenApp}
                   onOpenGame={(gameTitle) =>
                     setMinseokGameToast(
@@ -25340,7 +25919,9 @@ export default function App() {
                               body,
                               mood,
                               date:
-                                selectedChapter === 13
+                                selectedChapter === 14
+                                  ? 'Tuesday, Nov 3'
+                                  : selectedChapter === 13
                                   ? 'Monday, Nov 2'
                                   : selectedChapter === 12
                                   ? 'Sunday, Nov 1'
@@ -26202,7 +26783,8 @@ export default function App() {
                         Killer captured &amp; Kim Hyukkyu freed in operation led by Detective Sanghyeok
                       </h3>
                       <p className="mt-2 text-[12.5px] leading-relaxed text-zinc-300">
-                        <span className="font-semibold text-white">Jaehyuk</span>{' '}
+                        Suspect{' '}
+                        <span className="font-semibold text-white">Park</span>{' '}
                         killed his grandmother before sustaining gunshot wounds and now awaits trial under guard.{' '}
                         <span className="font-semibold text-white">Hyukkyu</span>{' '}
                         is safe under hospital observation, the child lost in 2008 is home, and Gyeong-gwan&apos;s murder mystery is closed.
@@ -26731,7 +27313,7 @@ export default function App() {
                     handleFinishCh6KyuDoorstep();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch6KyuDoorstepPhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -26753,8 +27335,14 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH6_KYU_DOORSTEP_SUBTITLES[ch6KyuDoorstepStep]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         17:40 · {ch6KyuDoorstepStep + 1} /{' '}
                         {CH6_KYU_DOORSTEP_SUBTITLES.length}
                       </span>
@@ -26768,7 +27356,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -26779,7 +27367,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh6KyuDoorstep();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -26798,11 +27386,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : 'text-amber-300'
@@ -26812,9 +27400,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[295px] text-[15px] leading-[1.7] ${
+                              className={`max-w-[295px] text-[15px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -26825,22 +27413,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH6_KYU_DOORSTEP_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch6KyuDoorstepStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch6KyuDoorstepStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch6KyuDoorstepStep <
                         CH6_KYU_DOORSTEP_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -26899,7 +27487,7 @@ export default function App() {
                     handleFinishCh7HospitalScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch7HospitalScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -26921,8 +27509,14 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH7_HOSPITAL_SUBTITLES[ch7HospitalSceneStep]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         19:00 · {ch7HospitalSceneStep + 1} /{' '}
                         {CH7_HOSPITAL_SUBTITLES.length}
                       </span>
@@ -26936,7 +27530,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -26947,7 +27541,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh7HospitalScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -26966,11 +27560,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : 'text-amber-300'
@@ -26980,9 +27574,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -26993,22 +27587,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH7_HOSPITAL_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch7HospitalSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch7HospitalSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch7HospitalSceneStep <
                         CH7_HOSPITAL_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -27267,7 +27861,7 @@ export default function App() {
                     handleFinishCh12WoojeHouseScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch12WoojeHouseScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -27289,8 +27883,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH12_WOOJE_HOUSE_SUBTITLES[ch12WoojeHouseSceneStep]
+                          ?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         10:15 · {ch12WoojeHouseSceneStep + 1} /{' '}
                         {CH12_WOOJE_HOUSE_SUBTITLES.length}
                       </span>
@@ -27304,7 +27905,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -27315,7 +27916,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh12WoojeHouseScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -27334,11 +27935,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker === 'Wangho'
@@ -27350,9 +27951,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -27363,22 +27964,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH12_WOOJE_HOUSE_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch12WoojeHouseSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch12WoojeHouseSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch12WoojeHouseSceneStep <
                         CH12_WOOJE_HOUSE_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -27547,11 +28148,11 @@ export default function App() {
             )}
           </AnimatePresence>
 
-          {/* Chapter 13 Fade-to-Black Transition -> Early Afternoon (13:00) Hospital Check-In */}
+          {/* Chapter 14 Fade-to-Black Transition -> Tuesday Evening (18:00) Unknown Number (Suhwan) */}
           <AnimatePresence>
-            {ch13HospitalFadeTransition && (
+            {ch14SuhwanFadeTransition && (
               <motion.div
-                key="ch13-hospital-fade-transition"
+                key="ch14-suhwan-fade-transition"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -27559,16 +28160,193 @@ export default function App() {
                 className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
               >
                 <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
-                  Early Afternoon · Nov 2
+                  Later That Evening · Nov 3
                 </span>
                 <AnimatedTransitionClock
-                  targetTime="13:00"
+                  targetTime="18:00"
                   currentPhoneTime={phoneTime}
-                  fallbackDeltaMinutes={270}
+                  fallbackDeltaMinutes={287}
                 />
                 <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
-                  Hours pass as the city exhales and Minseok waits beside Kyu at the hospital...
+                  Evening settles over Gyeong-gwan as an unfamiliar number reaches out to Sanghyeok...
                 </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 14 Spy App Deletion Banner during Home Screen Uninstall Animation */}
+          <AnimatePresence>
+            {ch14SpyDeletingPhase && !isLocked && (
+              <motion.div
+                key="ch14-spy-deleting-status"
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="pointer-events-none absolute right-5 bottom-24 left-5 z-[58] flex items-center justify-center gap-2 rounded-2xl border border-red-400/30 bg-[#1a1316]/95 px-4 py-2.5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+              >
+                <Trash2 className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                <span className="text-[12px] font-medium text-red-100">
+                  {ch14SpyDeletingPhase === 'removing'
+                    ? 'Removing Spy from iPhone...'
+                    : 'Uninstalling Spy...'}
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 14 Blurred-Backdrop Narration Overlay — Quiet Park Bench with Minseok (13:45) */}
+          <AnimatePresence>
+            {ch14ParkScenePhase && (
+              <motion.div
+                key="ch14-park-scene-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                onClick={() => {
+                  if (ch14ParkScenePhase !== 'subtitles') return;
+                  if (ch14ParkSceneStep < CH14_PARK_SUBTITLES.length - 1) {
+                    setCh14ParkSceneStep((prev) => prev + 1);
+                  } else {
+                    handleFinishCh14ParkScene();
+                  }
+                }}
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
+                  ch14ParkScenePhase === 'subtitles'
+                    ? 'cursor-pointer justify-between pt-14 pb-11'
+                    : 'items-center justify-center'
+                }`}
+              >
+                {ch14ParkScenePhase === 'intro' ? (
+                  <>
+                    <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                      Tuesday Afternoon · Neighboring Town
+                    </span>
+                    <AnimatedTransitionClock
+                      targetTime="13:45"
+                      currentPhoneTime={phoneTime}
+                      fallbackDeltaMinutes={32}
+                    />
+                    <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                      After Jihoon arrives at the ward, Sanghyeok drives Minseok somewhere quiet...
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.75, ease: 'easeOut' }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                    >
+                      <img
+                        src={resolveAssetUrl(CH14_PARK_BACKGROUND_IMAGE)}
+                        alt=""
+                        className="h-full w-full scale-105 object-cover opacity-95 blur-[4px] brightness-[0.82] select-none"
+                      />
+                      <div className="absolute inset-0 bg-black/25" />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.18)_25%,rgba(0,0,0,0.58)_95%)]" />
+                    </motion.div>
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
+                        13:45 · {ch14ParkSceneStep + 1} /{' '}
+                        {CH14_PARK_SUBTITLES.length}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={ch14ParkSceneStep === 0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCh14ParkSceneStep((prev) =>
+                              Math.max(0, prev - 1)
+                            );
+                          }}
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                        >
+                          <ChevronLeft className="h-3 w-3" />
+                          <span>Back</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleFinishCh14ParkScene();
+                          }}
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
+                        >
+                          Skip
+                        </button>
+                      </div>
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                      {(() => {
+                        const beat = CH14_PARK_SUBTITLES[ch14ParkSceneStep];
+                        if (!beat) return null;
+                        return (
+                          <motion.div
+                            key={beat.id}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.35, ease: 'easeOut' }}
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
+                          >
+                            {beat.kind === 'dialogue' && beat.speaker && (
+                              <span
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                                  beat.speaker.startsWith('Lee Sanghyeok')
+                                    ? 'text-sky-400'
+                                    : beat.speaker === 'Minseok' ||
+                                      beat.speaker === 'Ryu Minseok'
+                                    ? 'text-orange-300'
+                                    : 'text-amber-300'
+                                }`}
+                              >
+                                {beat.speaker}
+                              </span>
+                            )}
+                            <p
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
+                                beat.kind === 'narration'
+                                  ? 'font-normal text-zinc-100 italic'
+                                  : 'font-medium text-white'
+                              }`}
+                            >
+                              {beat.text}
+                            </p>
+                          </motion.div>
+                        );
+                      })()}
+                    </AnimatePresence>
+
+                    <div className="relative z-10 flex flex-col items-center gap-3">
+                      <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
+                        {CH14_PARK_SUBTITLES.map((item, idx) => (
+                          <span
+                            key={item.id}
+                            className={`h-1 rounded-full transition-all ${
+                              idx === ch14ParkSceneStep
+                                ? 'w-4 bg-white/90'
+                                : idx < ch14ParkSceneStep
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                        {ch14ParkSceneStep < CH14_PARK_SUBTITLES.length - 1
+                          ? 'Tap anywhere to continue'
+                          : 'Tap anywhere to finish'}
+                      </span>
+                    </div>
+                  </>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
@@ -27615,8 +28393,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH13_WOODS_SPLIT_SUBTITLES[ch13WoodsSplitSceneStep]
+                          ?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         02:33 · {ch13WoodsSplitSceneStep + 1} /{' '}
                         {CH13_WOODS_SPLIT_SUBTITLES.length}
                       </span>
@@ -27630,7 +28415,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -27641,7 +28426,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh13WoodsSplitScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -27660,11 +28445,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker === 'Jaehyuk'
@@ -27685,9 +28470,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -27705,15 +28490,15 @@ export default function App() {
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch13WoodsSplitSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch13WoodsSplitSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch13WoodsSplitSceneStep <
                         CH13_WOODS_SPLIT_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -27768,8 +28553,16 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH13_WOODS_BACKSTORY_PART3_SUBTITLES[
+                          ch13WoodsBackstoryPart3SceneStep
+                        ]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         02:22 · {ch13WoodsBackstoryPart3SceneStep + 1} /{' '}
                         {CH13_WOODS_BACKSTORY_PART3_SUBTITLES.length}
                       </span>
@@ -27783,7 +28576,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -27794,7 +28587,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh13WoodsBackstoryPart3Scene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -27815,11 +28608,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker === 'Jaehyuk'
@@ -27839,9 +28632,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -27859,15 +28652,15 @@ export default function App() {
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch13WoodsBackstoryPart3SceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch13WoodsBackstoryPart3SceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch13WoodsBackstoryPart3SceneStep <
                         CH13_WOODS_BACKSTORY_PART3_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -27970,6 +28763,9 @@ export default function App() {
                             ch13WoodsBackstoryPart2SceneStep
                           ];
                         if (!beat) return null;
+                        const hasBlurredBackdrop = isBlurredSceneBackdrop(
+                          beat.image
+                        );
                         return (
                           <motion.div
                             key={beat.id}
@@ -27977,7 +28773,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center px-1"
+                            className={`relative z-10 my-auto flex flex-col items-center ${
+                              hasBlurredBackdrop
+                                ? 'rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]'
+                                : 'px-1'
+                            }`}
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
@@ -27999,9 +28799,11 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? hasBlurredBackdrop
+                                    ? 'font-normal text-zinc-100 italic'
+                                    : 'font-normal text-zinc-300 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -28130,6 +28932,9 @@ export default function App() {
                             ch13WoodsBackstorySceneStep
                           ];
                         if (!beat) return null;
+                        const hasBlurredBackdrop = isBlurredSceneBackdrop(
+                          beat.image
+                        );
                         return (
                           <motion.div
                             key={beat.id}
@@ -28137,7 +28942,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center px-1"
+                            className={`relative z-10 my-auto flex flex-col items-center ${
+                              hasBlurredBackdrop
+                                ? 'rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]'
+                                : 'px-1'
+                            }`}
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
@@ -28159,9 +28968,11 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? hasBlurredBackdrop
+                                    ? 'font-normal text-zinc-100 italic'
+                                    : 'font-normal text-zinc-300 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -28220,7 +29031,7 @@ export default function App() {
                     handleFinishCh13WoodsConfessionScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch13WoodsConfessionScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -28242,8 +29053,16 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH13_WOODS_CONFESSION_SUBTITLES[
+                          ch13WoodsConfessionSceneStep
+                        ]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         02:02 · {ch13WoodsConfessionSceneStep + 1} /{' '}
                         {CH13_WOODS_CONFESSION_SUBTITLES.length}
                       </span>
@@ -28257,7 +29076,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -28268,7 +29087,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh13WoodsConfessionScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -28289,11 +29108,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker === 'Jaehyuk'
@@ -28311,9 +29130,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -28324,22 +29143,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH13_WOODS_CONFESSION_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch13WoodsConfessionSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch13WoodsConfessionSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch13WoodsConfessionSceneStep <
                         CH13_WOODS_CONFESSION_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -28372,7 +29191,7 @@ export default function App() {
                     handleFinishCh13WoodsUnmaskScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch13WoodsUnmaskScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -28394,8 +29213,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH13_WOODS_UNMASK_SUBTITLES[ch13WoodsUnmaskSceneStep]
+                          ?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         01:55 · {ch13WoodsUnmaskSceneStep + 1} /{' '}
                         {CH13_WOODS_UNMASK_SUBTITLES.length}
                       </span>
@@ -28409,7 +29235,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -28420,7 +29246,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh13WoodsUnmaskScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -28441,11 +29267,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker === 'Mingyu'
                                     ? 'text-emerald-300'
                                     : beat.speaker === 'Siwoo'
@@ -28459,9 +29285,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -28472,22 +29298,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH13_WOODS_UNMASK_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch13WoodsUnmaskSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch13WoodsUnmaskSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch13WoodsUnmaskSceneStep <
                         CH13_WOODS_UNMASK_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -28520,7 +29346,7 @@ export default function App() {
                     handleFinishCh13WoodsStandoffScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch13WoodsStandoffScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -28542,8 +29368,16 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH13_WOODS_STANDOFF_SUBTITLES[
+                          ch13WoodsStandoffSceneStep
+                        ]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         01:46 · {ch13WoodsStandoffSceneStep + 1} /{' '}
                         {CH13_WOODS_STANDOFF_SUBTITLES.length}
                       </span>
@@ -28557,7 +29391,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -28568,7 +29402,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh13WoodsStandoffScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -28589,11 +29423,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker === 'Bunny Killer'
@@ -28607,9 +29441,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -28620,22 +29454,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH13_WOODS_STANDOFF_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch13WoodsStandoffSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch13WoodsStandoffSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch13WoodsStandoffSceneStep <
                         CH13_WOODS_STANDOFF_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -28668,7 +29502,7 @@ export default function App() {
                     handleFinishCh13WoodsKillerScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch13WoodsKillerScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -28690,8 +29524,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH13_WOODS_KILLER_SUBTITLES[ch13WoodsKillerSceneStep]
+                          ?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         01:36 · {ch13WoodsKillerSceneStep + 1} /{' '}
                         {CH13_WOODS_KILLER_SUBTITLES.length}
                       </span>
@@ -28705,7 +29546,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -28716,7 +29557,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh13WoodsKillerScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -28737,17 +29578,17 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
-                              <span className="font-special-elite mb-3 text-[12px] tracking-[0.16em] text-sky-400 uppercase">
+                              <span className="font-special-elite mb-2.5 text-[12px] tracking-[0.16em] text-sky-400 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
                                 {beat.speaker}
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -28758,22 +29599,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH13_WOODS_KILLER_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch13WoodsKillerSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch13WoodsKillerSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch13WoodsKillerSceneStep <
                         CH13_WOODS_KILLER_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -28806,7 +29647,7 @@ export default function App() {
                     handleFinishCh12WanghoFlatScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch12WanghoFlatScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -28828,8 +29669,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH12_WANGHO_FLAT_SUBTITLES[ch12WanghoFlatSceneStep]
+                          ?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         22:10 · {ch12WanghoFlatSceneStep + 1} /{' '}
                         {CH12_WANGHO_FLAT_SUBTITLES.length}
                       </span>
@@ -28843,7 +29691,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -28854,7 +29702,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh12WanghoFlatScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -28873,11 +29721,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker === 'Wangho'
@@ -28889,9 +29737,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -28902,22 +29750,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH12_WANGHO_FLAT_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch12WanghoFlatSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch12WanghoFlatSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch12WanghoFlatSceneStep <
                         CH12_WANGHO_FLAT_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -29004,7 +29852,7 @@ export default function App() {
                     handleFinishCh8DormMoonScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch8DormMoonScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -29026,8 +29874,14 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH8_DORM_MOON_SUBTITLES[ch8DormMoonSceneStep]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         15:00 · {ch8DormMoonSceneStep + 1} /{' '}
                         {CH8_DORM_MOON_SUBTITLES.length}
                       </span>
@@ -29041,7 +29895,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -29052,7 +29906,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh8DormMoonScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -29071,11 +29925,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker.startsWith('Moon')
@@ -29087,9 +29941,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -29100,22 +29954,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH8_DORM_MOON_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch8DormMoonSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch8DormMoonSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch8DormMoonSceneStep <
                         CH8_DORM_MOON_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -29401,7 +30255,7 @@ export default function App() {
                     handleFinishCh9LibraryScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch9LibraryScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -29423,8 +30277,14 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH9_LIBRARY_RIDE_SUBTITLES[ch9LibrarySceneStep]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         12:00 · {ch9LibrarySceneStep + 1} /{' '}
                         {CH9_LIBRARY_RIDE_SUBTITLES.length}
                       </span>
@@ -29438,7 +30298,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -29449,7 +30309,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh9LibraryScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -29468,11 +30328,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : 'text-amber-300'
@@ -29482,9 +30342,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -29495,22 +30355,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH9_LIBRARY_RIDE_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch9LibrarySceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch9LibrarySceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch9LibrarySceneStep <
                         CH9_LIBRARY_RIDE_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -29600,10 +30460,17 @@ export default function App() {
                     handleFinishCh9MinseokReturnScene();
                   }
                 }}
-                className="absolute inset-0 z-[59] flex cursor-pointer flex-col justify-between bg-black px-7 pt-14 pb-11 text-center select-none"
+                className="absolute inset-0 z-[59] flex cursor-pointer flex-col justify-between overflow-hidden bg-black px-7 pt-14 pb-11 text-center select-none"
               >
-                <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                  <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                <NarrationBackdropImage
+                  image={
+                    CH9_MINSEOK_RETURN_SUBTITLES[ch9MinseokReturnSceneStep]
+                      ?.image
+                  }
+                />
+
+                <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                  <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                     12:34 · {ch9MinseokReturnSceneStep + 1} /{' '}
                     {CH9_MINSEOK_RETURN_SUBTITLES.length}
                   </span>
@@ -29617,7 +30484,7 @@ export default function App() {
                           Math.max(0, prev - 1)
                         );
                       }}
-                      className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                      className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                     >
                       <ChevronLeft className="h-3 w-3" />
                       <span>Back</span>
@@ -29628,7 +30495,7 @@ export default function App() {
                         e.stopPropagation();
                         handleFinishCh9MinseokReturnScene();
                       }}
-                      className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                      className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                     >
                       Skip
                     </button>
@@ -29647,11 +30514,11 @@ export default function App() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.35, ease: 'easeOut' }}
-                        className="my-auto flex flex-col items-center px-1"
+                        className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                       >
                         {beat.kind === 'dialogue' && beat.speaker && (
                           <span
-                            className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                            className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                               beat.speaker.startsWith('Lee Sanghyeok')
                                 ? 'text-sky-400'
                                 : 'text-amber-300'
@@ -29661,9 +30528,9 @@ export default function App() {
                           </span>
                         )}
                         <p
-                          className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                          className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                             beat.kind === 'narration'
-                              ? 'font-normal text-zinc-300 italic'
+                              ? 'font-normal text-zinc-100 italic'
                               : 'font-medium text-white'
                           }`}
                         >
@@ -29674,22 +30541,22 @@ export default function App() {
                   })()}
                 </AnimatePresence>
 
-                <div className="flex flex-col items-center gap-3">
+                <div className="relative z-10 flex flex-col items-center gap-3">
                   <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                     {CH9_MINSEOK_RETURN_SUBTITLES.map((item, idx) => (
                       <span
                         key={item.id}
                         className={`h-1 rounded-full transition-all ${
                           idx === ch9MinseokReturnSceneStep
-                            ? 'w-4 bg-white/80'
+                            ? 'w-4 bg-white/90'
                             : idx < ch9MinseokReturnSceneStep
-                            ? 'w-1 bg-white/35'
-                            : 'w-1 bg-white/15'
+                            ? 'w-1 bg-white/45'
+                            : 'w-1 bg-white/20'
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                  <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                     {ch9MinseokReturnSceneStep <
                     CH9_MINSEOK_RETURN_SUBTITLES.length - 1
                       ? 'Tap anywhere to continue'
@@ -30057,6 +30924,62 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setCh12EndOverlayOpen(false)}
+                    className="min-h-[40px] w-full rounded-xl border border-white/10 bg-transparent px-4 text-[12.5px] font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    Keep Exploring Phone
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* End of Chapter 13 Overlay */}
+          <AnimatePresence>
+            {ch13EndOverlayOpen && (
+              <motion.div
+                key="ch13-end-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.75, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[60] flex flex-col items-center justify-center bg-black px-7 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.28em] text-zinc-500 uppercase">
+                  End of Chapter 13
+                </span>
+                <h2 className="font-special-elite mt-3 text-[24px] tracking-tight text-white">
+                  Case Closed
+                </h2>
+                <p className="mt-1 text-[12px] font-medium tracking-[0.14em] text-zinc-500 uppercase">
+                  November 2 · 08:30
+                </p>
+                <p className="font-special-elite mt-5 max-w-[265px] text-[13.5px] leading-relaxed text-zinc-300">
+                  In the cold woods above Gyeong-gwan, Park is unmasked and taken into custody by the special task force before the night claims another life, and Kim Hyukkyu is rescued at dawn—bringing the long nightmare to an end.
+                </p>
+                <div className="mt-8 flex w-full max-w-[235px] flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCh13EndOverlayOpen(false);
+                      handleAdvanceWithTransition(14);
+                    }}
+                    className="min-h-[44px] w-full rounded-xl bg-white px-4 text-[13px] font-semibold text-black transition-colors hover:bg-zinc-200"
+                  >
+                    Advance to Chapter 14
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCh13EndOverlayOpen(false);
+                      setSelectedChapter(null);
+                    }}
+                    className="min-h-[42px] w-full rounded-xl border border-white/15 bg-white/10 px-4 text-[13px] font-medium text-white transition-colors hover:bg-white/15"
+                  >
+                    Return to Chapter Select
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCh13EndOverlayOpen(false)}
                     className="min-h-[40px] w-full rounded-xl border border-white/10 bg-transparent px-4 text-[12.5px] font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
                   >
                     Keep Exploring Phone
@@ -30571,7 +31494,7 @@ export default function App() {
                     handleFinishCh10SearchScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch10SearchScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -30593,8 +31516,14 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH10_SUHWAN_ARREST_SUBTITLES[ch10SearchSceneStep]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         18:22 · {ch10SearchSceneStep + 1} /{' '}
                         {CH10_SUHWAN_ARREST_SUBTITLES.length}
                       </span>
@@ -30608,7 +31537,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -30619,7 +31548,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh10SearchScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -30638,11 +31567,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : 'text-amber-300'
@@ -30652,9 +31581,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -30665,22 +31594,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH10_SUHWAN_ARREST_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch10SearchSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch10SearchSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch10SearchSceneStep <
                         CH10_SUHWAN_ARREST_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -30947,7 +31876,7 @@ export default function App() {
                     handleFinishCh11PrecinctScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch11PrecinctScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -30969,8 +31898,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH11_PRECINCT_EUNHEE_SUBTITLES[ch11PrecinctSceneStep]
+                          ?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         11:35 · {ch11PrecinctSceneStep + 1} /{' '}
                         {CH11_PRECINCT_EUNHEE_SUBTITLES.length}
                       </span>
@@ -30984,7 +31920,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -30995,7 +31931,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh11PrecinctScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -31014,11 +31950,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : 'text-amber-300'
@@ -31028,9 +31964,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -31041,22 +31977,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH11_PRECINCT_EUNHEE_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch11PrecinctSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch11PrecinctSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch11PrecinctSceneStep <
                         CH11_PRECINCT_EUNHEE_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -31089,7 +32025,7 @@ export default function App() {
                     handleFinishCh11AfterEunheeScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch11AfterEunheeScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -31111,8 +32047,15 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH11_AFTER_EUNHEE_SUBTITLES[ch11AfterEunheeSceneStep]
+                          ?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         11:48 · {ch11AfterEunheeSceneStep + 1} /{' '}
                         {CH11_AFTER_EUNHEE_SUBTITLES.length}
                       </span>
@@ -31126,7 +32069,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -31137,7 +32080,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh11AfterEunheeScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -31156,11 +32099,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : 'text-amber-300'
@@ -31170,9 +32113,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -31183,22 +32126,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH11_AFTER_EUNHEE_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch11AfterEunheeSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch11AfterEunheeSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch11AfterEunheeSceneStep <
                         CH11_AFTER_EUNHEE_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -31523,7 +32466,7 @@ export default function App() {
                     handleFinishCh11KyuRescueScene();
                   }
                 }}
-                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
                   ch11KyuRescueScenePhase === 'subtitles'
                     ? 'cursor-pointer justify-between pt-14 pb-11'
                     : 'items-center justify-center'
@@ -31545,8 +32488,14 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    <NarrationBackdropImage
+                      image={
+                        CH11_KYU_RESCUE_SUBTITLES[ch11KyuRescueSceneStep]?.image
+                      }
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
                         19:30 · {ch11KyuRescueSceneStep + 1} /{' '}
                         {CH11_KYU_RESCUE_SUBTITLES.length}
                       </span>
@@ -31560,7 +32509,7 @@ export default function App() {
                               Math.max(0, prev - 1)
                             );
                           }}
-                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
                         >
                           <ChevronLeft className="h-3 w-3" />
                           <span>Back</span>
@@ -31571,7 +32520,7 @@ export default function App() {
                             e.stopPropagation();
                             handleFinishCh11KyuRescueScene();
                           }}
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
                         >
                           Skip
                         </button>
@@ -31590,11 +32539,11 @@ export default function App() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
                                   beat.speaker.startsWith('Lee Sanghyeok')
                                     ? 'text-sky-400'
                                     : beat.speaker === 'Bunny Killer'
@@ -31610,9 +32559,9 @@ export default function App() {
                               </span>
                             )}
                             <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
                                 beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
+                                  ? 'font-normal text-zinc-100 italic'
                                   : 'font-medium text-white'
                               }`}
                             >
@@ -31623,22 +32572,22 @@ export default function App() {
                       })()}
                     </AnimatePresence>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="relative z-10 flex flex-col items-center gap-3">
                       <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
                         {CH11_KYU_RESCUE_SUBTITLES.map((item, idx) => (
                           <span
                             key={item.id}
                             className={`h-1 rounded-full transition-all ${
                               idx === ch11KyuRescueSceneStep
-                                ? 'w-4 bg-white/80'
+                                ? 'w-4 bg-white/90'
                                 : idx < ch11KyuRescueSceneStep
-                                ? 'w-1 bg-white/35'
-                                : 'w-1 bg-white/15'
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                         {ch11KyuRescueSceneStep <
                         CH11_KYU_RESCUE_SUBTITLES.length - 1
                           ? 'Tap anywhere to continue'
@@ -31800,12 +32749,12 @@ export default function App() {
               )}
           </AnimatePresence>
 
-          {/* Sanghyeok Inner Thought Popup — Chapter 13 13:00 Hospital Check-In with Minseok */}
+          {/* Sanghyeok Inner Thought Popup — Chapter 14 13:00 Hospital Check-In with Minseok */}
           <AnimatePresence>
-            {ch13HospitalThoughtOpen &&
+            {ch14HospitalThoughtOpen &&
               !isLocked &&
               !chapterTransition &&
-              !ch13HospitalFadeTransition && (
+              !ch14SuhwanFadeTransition && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -31831,8 +32780,8 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => {
-                            setCh13HospitalThoughtOpen(false);
-                            setCh13HospitalThoughtDone(true);
+                            setCh14HospitalThoughtOpen(false);
+                            setCh14HospitalThoughtDone(true);
                           }}
                           aria-label="Close thought"
                           className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
@@ -31847,8 +32796,8 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => {
-                        setCh13HospitalThoughtOpen(false);
-                        setCh13HospitalThoughtDone(true);
+                        setCh14HospitalThoughtOpen(false);
+                        setCh14HospitalThoughtDone(true);
                         setActiveChatId('minseok');
                         handleOpenApp('whatsapp');
                       }}
@@ -31856,6 +32805,60 @@ export default function App() {
                     >
                       <MessageCircle className="h-4 w-4 shrink-0" />
                       <span>Message Minseok</span>
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+          </AnimatePresence>
+
+          {/* Sanghyeok Popup — Chapter 14 After Minseok Chat: Everything Is Over Now -> Delete Spy App */}
+          <AnimatePresence>
+            {ch14OverPopupOpen &&
+              !isLocked &&
+              !chapterTransition &&
+              !ch14SuhwanFadeTransition && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute inset-0 z-[57] flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full max-w-[310px] overflow-hidden rounded-[22px] border border-white/15 bg-[#15171e]/98 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)]"
+                  >
+                    <div className="px-5 pt-5 pb-4">
+                      <div className="flex items-center justify-between gap-2 text-zinc-400">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+                            Everything Is Over Now
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleStartCh14SpyDeleteAnimation}
+                          aria-label="Close popup"
+                          className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <p className="mt-2.5 text-[14.5px] leading-relaxed font-medium text-white italic">
+                        &ldquo;Everything is over now. We don&apos;t need the Spy app on my phone anymore.&rdquo;
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleStartCh14SpyDeleteAnimation}
+                      className="flex w-full min-h-[46px] items-center justify-center gap-2 border-t border-white/10 bg-red-500/18 px-4 text-[13px] font-semibold text-red-200 transition-colors hover:bg-red-500/28 hover:text-white"
+                    >
+                      <Trash2 className="h-4 w-4 shrink-0" />
+                      <span>Delete Spy App</span>
                     </button>
                   </motion.div>
                 </motion.div>

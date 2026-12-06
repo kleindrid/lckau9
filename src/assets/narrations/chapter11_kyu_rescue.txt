@@ -6,6 +6,7 @@ title: Kyu's House
 location: Kyu's House · Edge of the Woods
 dateTime: Sat, Oct 31 · 19:30
 summary: After searching fruitlessly for Suhwan's route, Sanghyeok receives a muted pocket call from Minseok inside Kyu's bathroom as the Bunny Killer breaks down the door.
+image: /assets/aistudio/ch7kyushouse_a35d76ac.jpg
 
 ---
 kind: narration

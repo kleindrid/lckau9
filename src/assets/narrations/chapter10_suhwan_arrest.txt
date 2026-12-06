@@ -6,6 +6,7 @@ title: Evening Streets
 location: Gyeong-gwan Residential Street
 dateTime: Fri, Oct 30 · 18:22
 summary: Sanghyeok walked through the city streets that late afternoon. On the way back to his own place, he passed by Suhwan's residence.
+image: /assets/aistudio/Chapter10eveningStreets_88bdc7e2.jpg
 
 ---
 kind: narration

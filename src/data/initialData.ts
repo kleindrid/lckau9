@@ -178,6 +178,13 @@ export const CHAPTERS: ChapterInfo[] = [
     subtitle: 'Monday, November 2',
     unlocked: true,
   },
+  {
+    id: 14,
+    code: 'Chapter 14',
+    title: 'Day 14',
+    subtitle: 'Tuesday, November 3',
+    unlocked: true,
+  },
 ];
 
 export const NEWS_ARTICLES: NewsArticle[] = loadNewsArticles();
@@ -649,6 +656,47 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
               mood: 'Dread · Urgent',
               body: fullCh12Body,
             };
+
+            if (chapterId >= 14) {
+              const fullCh13Body = [
+                CH13_JOURNAL_ENTRY.body,
+                CH13_JOURNAL_AFTER_MINSEOK_ADDENDUM,
+                CH13_JOURNAL_AFTER_SPY_SUHWAN_ADDENDUM,
+                CH13_JOURNAL_AFTER_MINSEOK_NIGHT_ADDENDUM,
+                CH13_JOURNAL_AFTER_MINSEOK_DORM_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_KILLER_ADDENDUM,
+                CH13_JOURNAL_AFTER_SPY_SUHWAN_WOODS_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_STANDOFF_ADDENDUM,
+                CH13_JOURNAL_AFTER_SPY_SUHWAN_CROWD_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_UNMASK_ADDENDUM,
+                CH13_JOURNAL_AFTER_SPY_JIHOON_PANIC_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_CONFESSION_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_BACKSTORY_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_BACKSTORY_PART2_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_BACKSTORY_PART3_ADDENDUM,
+                CH13_JOURNAL_AFTER_SPY_JIHOON_EXPLAIN_ADDENDUM,
+                CH13_JOURNAL_AFTER_WOODS_SPLIT_ADDENDUM,
+                CH13_JOURNAL_AFTER_NOV2_NEWS_ADDENDUM,
+              ]
+                .filter(Boolean)
+                .join('\n\n');
+
+              const j13Entry: JournalEntry = {
+                ...CH13_JOURNAL_ENTRY,
+                mood: 'Resolved · Exhausted',
+                body: fullCh13Body,
+              };
+
+              return [
+                j13Entry,
+                j12Entry,
+                j11Entry,
+                j10Entry,
+                j9Entry,
+                j8Entry,
+                ...baseEntries,
+              ];
+            }
 
             return [
               j12Entry,
@@ -6282,190 +6330,525 @@ export const CH13_JOURNAL_AFTER_WOODS_SPLIT_ADDENDUM =
 export const CH13_JOURNAL_AFTER_NOV2_NEWS_ADDENDUM =
   "08:30 Update: Morning broadcasts across Gyeong-gwan confirmed the end of the nightmare. Our predawn operation at the brick kiln succeeded—Kim Hyukkyu was freed without serious injuries and remains under routine hospital observation. Inside the compound, Jaehyuk killed his own grandmother before sustaining gunshot wounds; he is currently being treated under heavy guard before standing trial. The reports briefly traced his grandmother's 2008 obsession and confirmed that the child lost in 2008 has finally returned home. The city-wide alert has been lifted, the murder mystery is officially closed, and Gyeong-gwan can finally begin returning to normal over the next few days.";
 
-export const CH13_MINSEOK_HOSPITAL_SCRIPT: ScriptedChatStep[] = [
+export const CH14_JOURNAL_ENTRY: JournalEntry = {
+  id: 'j14',
+  title: 'Day 14 — The Weight After the Case',
+  date: 'Tuesday, Nov 3',
+  mood: 'Weary · Grounded',
+  body: '13:00 — Tuesday, November 3. The brick kiln operation ended the killings, Hyukkyu is safe under hospital observation, and the suspect is under heavy guard—yet the real cost of everything over the past two weeks is settling in. I need to check on Minseok at the hospital.',
+};
+
+export const CH14_MINSEOK_HOSPITAL_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-ms-ch13-hosp-1',
     sender: 'me',
     text: 'Minseok, how are things over at the hospital? How is Kyu doing?',
-    time: 'Monday, 13:00',
+    time: 'Tuesday, 13:00',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-2',
     sender: 'them',
     text: "he's physically okay, hyung... The doctors said nothing was severe.",
-    time: 'Monday, 13:01',
+    time: 'Tuesday, 13:01',
     delayMs: 1700,
   },
   {
     id: 'ms-sh-ch13-hosp-3',
     sender: 'them',
     text: "he's talking quite a bit already, but you can tell how traumatized he is by everything that happened.",
-    time: 'Monday, 13:01',
+    time: 'Tuesday, 13:01',
     delayMs: 2100,
   },
   {
     id: 'ms-sh-ch13-hosp-4',
     sender: 'them',
     text: 'and well... angry, too.',
-    time: 'Monday, 13:02',
+    time: 'Tuesday, 13:02',
     delayMs: 1450,
   },
   {
     id: 'sh-ms-ch13-hosp-5',
     sender: 'me',
     text: 'Angry? About what happened at the kiln?',
-    time: 'Monday, 13:02',
+    time: 'Tuesday, 13:02',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-6',
     sender: 'them',
     text: 'no... at me.',
-    time: 'Monday, 13:03',
+    time: 'Tuesday, 13:03',
     delayMs: 1350,
   },
   {
     id: 'ms-sh-ch13-hosp-7',
     sender: 'them',
     text: 'i told him now about Kwanghee... he was furious when he found out I kept his death a secret all this time.',
-    time: 'Monday, 13:03',
+    time: 'Tuesday, 13:03',
     delayMs: 2250,
   },
   {
     id: 'sh-ms-ch13-hosp-8',
     sender: 'me',
     text: 'You just wanted to protect him while he was weak, Minseok. Give him some time to process it.',
-    time: 'Monday, 13:04',
+    time: 'Tuesday, 13:04',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-9',
     sender: 'them',
     text: 'i know... but it hurts hearing him mad at me.',
-    time: 'Monday, 13:04',
+    time: 'Tuesday, 13:04',
     delayMs: 1650,
   },
   {
     id: 'ms-sh-ch13-hosp-10',
     sender: 'them',
     text: 'now that the dust settled and everything finally calmed down... reality is really setting in.',
-    time: 'Monday, 13:05',
+    time: 'Tuesday, 13:05',
     delayMs: 2050,
   },
   {
     id: 'ms-sh-ch13-hosp-11',
     sender: 'them',
     text: "and i don't know... i feel terrible. i don't want to stay here, but i can't leave him alone.",
-    time: 'Monday, 13:05',
+    time: 'Tuesday, 13:05',
     delayMs: 2000,
   },
   {
     id: 'sh-ms-ch13-hosp-12',
     sender: 'me',
     text: "Where's Jihoon?",
-    time: 'Monday, 13:06',
+    time: 'Tuesday, 13:06',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-13',
     sender: 'them',
     text: "he's on his way. he was with Wangho hyung and Suhwan.",
-    time: 'Monday, 13:06',
+    time: 'Tuesday, 13:06',
     delayMs: 1650,
   },
   {
     id: 'sh-ms-ch13-hosp-14',
     sender: 'me',
     text: 'I see. Once he gets there and takes over, where do you want to go?',
-    time: 'Monday, 13:07',
+    time: 'Tuesday, 13:07',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-15',
     sender: 'them',
     text: "i don't know... i don't want to be alone, but i don't want to stay at the hospital either.",
-    time: 'Monday, 13:07',
+    time: 'Tuesday, 13:07',
     delayMs: 1950,
   },
   {
     id: 'sh-ms-ch13-hosp-16',
     sender: 'me',
     text: 'Do you want me to take you somewhere? We can head out.',
-    time: 'Monday, 13:08',
+    time: 'Tuesday, 13:08',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-17',
     sender: 'them',
     text: "i don't know where to go...",
-    time: 'Monday, 13:08',
+    time: 'Tuesday, 13:08',
     delayMs: 1550,
   },
   {
     id: 'sh-ms-ch13-hosp-18',
     sender: 'me',
     text: 'Do you want to go to the dorm to pack things up, or would you rather leave that to their family?',
-    time: 'Monday, 13:09',
+    time: 'Tuesday, 13:09',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-19',
     sender: 'them',
     text: "i can't even think about touching their stuff right now...",
-    time: 'Monday, 13:09',
+    time: 'Tuesday, 13:09',
     delayMs: 1850,
   },
   {
     id: 'ms-sh-ch13-hosp-20',
     sender: 'them',
     text: "if i open that door and see everything left just the way they were... i think i'll completely break down.",
-    time: 'Monday, 13:10',
+    time: 'Tuesday, 13:10',
     delayMs: 2200,
   },
   {
     id: 'sh-ms-ch13-hosp-21',
     sender: 'me',
     text: "That's alright. You don't have to go to the dorm if you can't handle it.",
-    time: 'Monday, 13:10',
+    time: 'Tuesday, 13:10',
     read: true,
   },
   {
     id: 'sh-ms-ch13-hosp-22',
     sender: 'me',
     text: 'We can go somewhere quiet, just so you can get a breath of fresh air away from all this.',
-    time: 'Monday, 13:11',
+    time: 'Tuesday, 13:11',
     read: true,
   },
   {
     id: 'ms-sh-ch13-hosp-23',
     sender: 'them',
-    text: 'thank you, hyung... really. feels like everything lost its meaning today.',
-    time: 'Monday, 13:11',
+    text: 'thank you, hyung... really. feels like everything lost its meaning now.',
+    time: 'Tuesday, 13:11',
     delayMs: 1950,
   },
   {
     id: 'ms-sh-ch13-hosp-24',
     sender: 'them',
     text: 'we won, the case is over... but it feels like i lost half of myself along the way.',
-    time: 'Monday, 13:12',
+    time: 'Tuesday, 13:12',
     delayMs: 2150,
   },
   {
     id: 'sh-ms-ch13-hosp-25',
     sender: 'me',
     text: "I know it hurts immensely, Minseok. You don't have to be strong all the time.",
-    time: 'Monday, 13:12',
+    time: 'Tuesday, 13:12',
     read: true,
   },
   {
     id: 'sh-ms-ch13-hosp-26',
     sender: 'me',
     text: "As soon as Jihoon arrives, I'll come pick you up. You won't be alone.",
-    time: 'Monday, 13:13',
+    time: 'Tuesday, 13:13',
     read: true,
   },
 ];
+
+export const CH14_JOURNAL_AFTER_HOSPITAL_ADDENDUM =
+  "13:13 Update: Checked in on Minseok at the hospital. Kyu is physically out of danger and already talking, though deeply shaken and furious with Minseok for hiding Kwanghee's death. With Jihoon on the way alongside Wangho and Suhwan, Minseok admitted he can't bear facing Dorm 304 right now—feeling like the case ended only after costing half of himself. I promised to pick him up and take him somewhere quiet the moment Jihoon arrives.";
+
+export const CH14_PARK_BACKGROUND_IMAGE =
+  '/assets/aistudio/image_8546b89e.png';
+
+export const CH14_PARK_SUBTITLES: BlackScreenSubtitleBeat[] = [
+  {
+    id: 'ch14-park-1',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: 'After Jihoon arrived at the hospital to sit with Kyu, Sanghyeok picked Minseok up from the entrance, driving out of Gyeong-gwan and crossing into the neighboring town to find somewhere quiet.',
+  },
+  {
+    id: 'ch14-park-2',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: 'They stopped by a small corner café along the edge of a peaceful public park, where Sanghyeok picked up two warm coffees and something to eat before they walked over to a secluded wooden bench beneath tall, half-bare trees.',
+  },
+  {
+    id: 'ch14-park-3',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: 'The air was cold, but carrying none of the heavy metallic scent of the woods or the sterile smell of the ward. Minseok sat with the warm cup wrapped in both hands, staring down at the dark liquid without taking a sip.',
+  },
+  {
+    id: 'ch14-park-4',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: '"Eat a little, even if it\'s just a bite."',
+  },
+  {
+    id: 'ch14-park-5',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: "Minseok let out a quiet, hollow laugh that didn't quite reach his eyes, slowly taking a small bite before setting the food down beside him.",
+  },
+  {
+    id: 'ch14-park-6',
+    kind: 'dialogue',
+    speaker: 'Ryu Minseok',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: '"I don\'t even know what normal feels like anymore, hyung. Before all of this, I used to worry about stupid things..."',
+  },
+  {
+    id: 'ch14-park-7',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: '"You\'re still here. You\'re allowed to want a quiet life again, Minseok."',
+  },
+  {
+    id: 'ch14-park-8',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: "Something inside Minseok's chest finally gave way. His shoulders shook as the first hot tear spilled over, followed quickly by another until he pressed his free hand over his eyes, breathing raggedly.",
+  },
+  {
+    id: 'ch14-park-9',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: "Sanghyeok shifted closer on the bench, placing a steady, reassuring hand on Minseok's shoulder while Minseok let out every sob he had been holding back since the woods.",
+  },
+  {
+    id: 'ch14-park-10',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: "For a long while, the only sounds between them were Minseok's shaky breaths, the rustle of leaves overhead, and the distant hum of a town’s usual weekday.",
+  },
+  {
+    id: 'ch14-park-11',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: 'As the crying slowly eased into quiet sniffles, Minseok wiped his face with his sleeve, his voice raw and thin but steadier than it had been all morning.',
+  },
+  {
+    id: 'ch14-park-12',
+    kind: 'dialogue',
+    speaker: 'Ryu Minseok',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: '"Thanks for bringing me here, hyung."',
+  },
+  {
+    id: 'ch14-park-13',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: 'Minseok kept his gaze fixed on the quiet park path ahead, holding his coffee cup tightly to feel the last lingering bit of warmth against his cold palms.',
+  },
+  {
+    id: 'ch14-park-14',
+    kind: 'dialogue',
+    speaker: 'Ryu Minseok',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: '"And... thank you for trusting me, from the very beginning."',
+  },
+  {
+    id: 'ch14-park-15',
+    kind: 'dialogue',
+    speaker: 'Ryu Minseok',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: '"You didn\'t have to include me in any of this, but you let me help... you let me help save Kyu. If you hadn\'t trusted me back then, I don\'t know if I would\'ve been able to live with myself today."',
+  },
+  {
+    id: 'ch14-park-16',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: "Sanghyeok looked over at him, hugging him tightly. Minseok froze for a fraction of a second, caught off guard by the warmth, before wrapping his arms around Sanghyeok's back and clinging to him with whatever strength he had left.",
+  },
+  {
+    id: 'ch14-park-17',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: "He gave Minseok's shoulder a firm, reassuring squeeze.",
+  },
+  {
+    id: 'ch14-park-18',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: '"From here on out, we\'re friends. And whenever you need someone to lean on, I\'ll be here."',
+  },
+  {
+    id: 'ch14-park-19',
+    kind: 'narration',
+    image: CH14_PARK_BACKGROUND_IMAGE,
+    text: "A small, genuine smile finally broke through Minseok's pale, tear-stained face, and for the first time in weeks, the crushing weight on his chest began to lift.",
+  },
+];
+
+export const CH14_PARK_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch14-park-bench') ?? {
+    id: 'narration-ch14-park-bench',
+    chapter: 14,
+    title: 'Somewhere Quiet',
+    location: 'Neighboring Town · Public Park Bench',
+    dateTime: 'Tue, Nov 3 · 13:45',
+    summary:
+      'Sanghyeok drives Minseok out of Gyeong-gwan to a quiet park bench with warm coffee, where Minseok finally breaks down, thanks him for trusting him, and hears a promise of friendship.',
+    beats: CH14_PARK_SUBTITLES,
+  };
+
+export const CH14_SUHWAN_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'suh-sh-ch14-open-1',
+    sender: 'them',
+    text: 'Um, hi... is this Detective Lee Sanghyeok?',
+    time: 'Tuesday, 18:00',
+  },
+];
+
+export const CH14_SUHWAN_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-suh-ch14-1',
+    sender: 'me',
+    text: 'Yes, this is Sanghyeok. Who is this?',
+    time: 'Tuesday, 18:00',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch14-2',
+    sender: 'them',
+    text: "It's me, Suhwan.",
+    time: 'Tuesday, 18:01',
+    delayMs: 1450,
+  },
+  {
+    id: 'suh-sh-ch14-3',
+    sender: 'them',
+    text: "Hey... sorry to bother you, I know you're busy with everything right now.",
+    time: 'Tuesday, 18:01',
+    delayMs: 1650,
+  },
+  {
+    id: 'suh-sh-ch14-4',
+    sender: 'them',
+    text: "I just... do you know what's going to happen to Jaehyuk?",
+    time: 'Tuesday, 18:02',
+    delayMs: 1950,
+  },
+  {
+    id: 'sh-suh-ch14-5',
+    sender: 'me',
+    text: "Hey, Suhwan. You're not bothering me at all. Right now he's under heavy guard at the hospital while they treat his wounds.",
+    time: 'Tuesday, 18:02',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch14-6',
+    sender: 'me',
+    text: "Once he's stable enough to be moved, he'll be transferred into custody for formal prosecution and trial.",
+    time: 'Tuesday, 18:03',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch14-7',
+    sender: 'them',
+    text: 'Trial... right. Of course.',
+    time: 'Tuesday, 18:03',
+    delayMs: 1500,
+  },
+  {
+    id: 'suh-sh-ch14-8',
+    sender: 'them',
+    text: "I'm sorry, I don't mean to keep dumping this on you. I just feel so anxious I can barely breathe.",
+    time: 'Tuesday, 18:04',
+    delayMs: 2000,
+  },
+  {
+    id: 'suh-sh-ch14-9',
+    sender: 'them',
+    text: "I don't know what I'm supposed to do, or even what I'm supposed to feel. Everything feels completely upside down.",
+    time: 'Tuesday, 18:04',
+    delayMs: 2150,
+  },
+  {
+    id: 'sh-suh-ch14-10',
+    sender: 'me',
+    text: "You don't have to figure out what to feel right this second, Suhwan. You just went through something massive.",
+    time: 'Tuesday, 18:05',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch14-11',
+    sender: 'me',
+    text: 'Take things one hour at a time. You have people looking out for you now.',
+    time: 'Tuesday, 18:05',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch14-12',
+    sender: 'them',
+    text: "And... Wangho. I don't even know what to do with that information.",
+    time: 'Tuesday, 18:06',
+    delayMs: 1850,
+  },
+  {
+    id: 'suh-sh-ch14-13',
+    sender: 'them',
+    text: "I don't even know him. How are we supposed to just be siblings out of nowhere?",
+    time: 'Tuesday, 18:06',
+    delayMs: 1950,
+  },
+  {
+    id: 'sh-suh-ch14-14',
+    sender: 'me',
+    text: "You can talk to him if you're willing to talk, but you don't owe anyone instant familiarity.",
+    time: 'Tuesday, 18:07',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch14-15',
+    sender: 'them',
+    text: "It's just... a lot. My whole life was a lie, and now there's a brother I never knew existed.",
+    time: 'Tuesday, 18:07',
+    delayMs: 2050,
+  },
+  {
+    id: 'suh-sh-ch14-16',
+    sender: 'them',
+    text: "I'm scared of messing it up or saying the wrong thing.",
+    time: 'Tuesday, 18:08',
+    delayMs: 1800,
+  },
+  {
+    id: 'sh-suh-ch14-17',
+    sender: 'me',
+    text: "You won't mess anything up just by being honest about how overwhelmed you are. Nobody expects you to have it all figured out today.",
+    time: 'Tuesday, 18:08',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch14-18',
+    sender: 'me',
+    text: 'He is just as scared as you, but he missed you for such a long time, I think you should at least give it a chance.',
+    time: 'Tuesday, 18:09',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch14-19',
+    sender: 'them',
+    text: 'you know i’ve never met my mom.',
+    time: 'Tuesday, 18:09',
+    delayMs: 1650,
+  },
+  {
+    id: 'suh-sh-ch14-20',
+    sender: 'them',
+    text: 'grandma always told me she died from a sickness when I was just a baby. neither she nor Jaehyuk ever mentioned the real story.',
+    time: 'Tuesday, 18:10',
+    delayMs: 2250,
+  },
+  {
+    id: 'suh-sh-ch14-21',
+    sender: 'them',
+    text: 'Not a single word about who she really was, or where I actually came from.',
+    time: 'Tuesday, 18:10',
+    delayMs: 2000,
+  },
+  {
+    id: 'suh-sh-ch14-22',
+    sender: 'them',
+    text: "I feel like I don't even know who I am anymore. Everything I believed about my own life was built on a lie.",
+    time: 'Tuesday, 18:11',
+    delayMs: 2150,
+  },
+  {
+    id: 'sh-suh-ch14-23',
+    sender: 'me',
+    text: 'It makes total sense that you feel lost right now, Suhwan. They stole your past from you.',
+    time: 'Tuesday, 18:11',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch14-24',
+    sender: 'me',
+    text: "The story they gave you wasn't yours, but the person you are today, your heart and your kindness, that's you",
+    time: 'Tuesday, 18:12',
+    read: true,
+  },
+];
+
+export const CH14_JOURNAL_AFTER_SUHWAN_ADDENDUM =
+  "18:12 Update: An unfamiliar number texted me at 18:00—it turned out to be Suhwan. Shaken and overwhelmed, he asked whether Jaehyuk will face prosecution and admitted he doesn't know how to breathe, let alone accept Wangho as an older brother after discovering he was lied to about his own mother and past. I reminded him to take things one hour at a time and not to carry anyone else's crimes as his identity—whatever they stole from his past, his kindness and who he is today belong to him.";
+
+export const CH13_MINSEOK_HOSPITAL_SCRIPT = CH14_MINSEOK_HOSPITAL_SCRIPT;
 
 const CALL_LOGS_BY_CHAPTER: { chapter: number; log: CallLogItem }[] = [
   {

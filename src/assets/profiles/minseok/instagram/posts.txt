@@ -2,6 +2,31 @@
 # Edit Caption (or Description), Likes, and Comments below. Separate posts with ---
 # Comment format: accountId | Author Name | ig_handle | time | Comment text
 
+Chapter: 14
+Location: Gyeong-gwan
+Time: 25m
+Likes: 1184
+Saved: false
+Images: /assets/aistudio/image_c1438d7d.png, /assets/aistudio/image_02352493.png, /assets/aistudio/image_80d9e50a.png, /assets/aistudio/image_57904190.png, /assets/aistudio/image_5f7fc81a.png, /assets/aistudio/image_5b83466f.png, /assets/aistudio/image_6ee9e518.png, /assets/aistudio/image_4bae68a2.png, /assets/aistudio/image_5e3a7622.png
+Palette: #18181b, #3f3f46, #e4e4e7
+Caption: Does time heal the pain?
+
+There were still so many things we needed to do, so many places to go—we were graduating, starting our lives, launching projects, and landing our first jobs. It’s all so unfair and painful; was fate really meant to be like this?
+
+I just thought we would have more time. I never got to say goodbye, or prepare myself. It’s so unfair that I have to stay here, but I hope wherever you are is kinder than this place. All I know is that I’m going to love and remember everything for the rest of my life, yet you won’t be here.
+
+Thank you for risking yourself to save my life, thank you for always taking care of me, for always making me laugh, and for keeping me company. I hope I could be a good friend for all of you too.
+Comments:
+jihoon | Jihoon | jihoonjjjj | 21m | you were the best friend any of us could've asked for, minseok. we're not letting you carry this alone.
+kyu | Kyu | kyuhyukim | 18m | i'm still right here, min. stay by me today, okay?
+wooje | Wooje | wooje.days | 16m | crying in the hallway reading this... love you so much minseok hyung 🤍
+wangho | Wangho | wangho.han | 14m | you kept all of us standing through the worst of it. they were lucky to have you as their friend.
+hyunjun | Hyunjun | hyunjun.c00 | 11m | i remember that uno night like it was yesterday. we'll never forget them.
+suhwan | Suhwan | suhwan.p | 8m | thank you for being there for everyone, minseok. take care of yourself today.
+siwoo | Siwoo | siwoo.afterhours | 5m | you're one of the strongest people i know, minseok. always here if you need anything.
+mingyu | Mingyu | lastfmrobbott | 3m | none of us will ever forget them. hang in there.
+
+---
 Chapter: 9
 Location: 
 Time: 18 MINUTES AGO
@@ -10,6 +35,9 @@ Saved: false
 Image: /assets/aistudio/9ac0b778907103c0afe4df6f5aba9ebb_e8cb718c.jpg
 Palette: #78350f, #d6d3d1, #18181b
 Caption: Did you like my photos, detective?
+Comments:
+jihoon | Jihoon | jihoonjjjj | 14m | ??? minseok what does that caption even mean
+wooje | Wooje | wooje.days | 11m | wait hyung why does this sound creepy lol are u okay
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -24,6 +52,9 @@ Comments:
 kyu | Kyu | kyuhyukim | 102d | cute
 wooje | Wooje | wooje.days | 102d | Wait this is actually adorable hyung!!
 kwanghee | Kwanghee | kwanghee.k | 101d | rare cute post without ten paragraphs attached
+jihoon | Jihoon | jihoonjjjj | 101d | acting like he wasn't yelling at ranked five minutes earlier
+minhyung | Lee Minhyung | minhyung.lee | 101d | honestly frame-worthy
+moon | Moon | moon.002 | 100d | actually looks peaceful for once
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -38,6 +69,9 @@ Comments:
 wooje | Wooje | wooje.days | 33d | WHY DIDN'T YOU TAKE ME WITH YOU HYUNG
 jihoon | Jihoon | jihoonjjjj | 33d | you dragged me across three subway transfers for this
 minhyung | Lee Minhyung | minhyung.lee | 32d | peak cinema right here
+kwanghee | Kwanghee | kwanghee.k | 32d | grown adult acting like he just met santa claus
+kyu | Kyu | kyuhyukim | 32d | did you buy the giant plush on the way out too
+hyunjun | Hyunjun | hyunjun.c00 | 31d | okay wait i kinda want to go see it too now
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -53,6 +87,8 @@ jihoon | Jihoon | jihoonjjjj | 90d | Text when you land.
 kyu | Kyu | kyuhyukim | 90d | Don't forget your jacket at the gate again.
 wooje | Wooje | wooje.days | 90d | Bring me snacks back!!
 kwanghee | Kwanghee | kwanghee.k | 89d | safe flight, don't sleep through the pickup
+moon | Moon | moon.002 | 89d | window seat luck actually worked out
+minhyung | Lee Minhyung | minhyung.lee | 89d | save me a souvenir or don't come back
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -67,6 +103,8 @@ Comments:
 hyunjun | Hyunjun | hyunjun.c00 | 54d | Two of those are mine sorry I have a lab in twenty minutes 😭
 moon | Moon | moon.002 | 54d | Because half the CS department lives in that lounge
 minhyung | Lee Minhyung | minhyung.lee | 53d | Try editing on 4% battery next to them, pure survival horror
+jihoon | Jihoon | jihoonjjjj | 53d | bring a power strip next time, problem solved
+kyu | Kyu | kyuhyukim | 53d | pretty sure one of those cables is mine from yesterday
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -81,6 +119,8 @@ Comments:
 kwanghee | Kwanghee | kwanghee.k | 65d | did you almost fall off on the campus hill again
 wooje | Wooje | wooje.days | 65d | Hyung are your knees okay??
 hyunjun | Hyunjun | hyunjun.c00 | 64d | Please take the bus next time, the hill by 3F is way too steep
+kyu | Kyu | kyuhyukim | 64d | there's literally a warning sign by that curb and you still speed down it
+minhyung | Lee Minhyung | minhyung.lee | 64d | should've had me film the wipeout for b-roll
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -95,6 +135,8 @@ Comments:
 kyu | Kyu | kyuhyukim | 130d | Pick up your mug before you leave for lecture.
 jihoon | Jihoon | jihoonjjjj | 130d | you stood on the sofa for ten minutes just for this angle
 moon | Moon | moon.002 | 129d | Actually pretty clean shot
+wooje | Wooje | wooje.days | 129d | wait that sunlight looks so cozy!!
+kwanghee | Kwanghee | kwanghee.k | 129d | still never seen your mug actually reach the sink
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -109,3 +151,6 @@ Comments:
 minhyung | Lee Minhyung | minhyung.lee | 340d | Throwback framing goes hard honestly
 moon | Moon | moon.002 | 339d | How did you even find this photo lmao
 kwanghee | Kwanghee | kwanghee.k | 339d | no way you actually posted this
+jihoon | Jihoon | jihoonjjjj | 339d | delete this before freshmen start recognizing you
+kyu | Kyu | kyuhyukim | 338d | you haven't changed at all tbh
+wooje | Wooje | wooje.days | 338d | why are you so tiny here omg!!

@@ -6,6 +6,7 @@ title: The Clearing — The Whole Truth (Part II)
 location: Campus Woods · Moonlit Clearing
 dateTime: Mon, Nov 2 · 02:15
 summary: Jaehyuk confesses every murder and mistake—from Minhyung and the Chief Lieutenant's home to Kwanghee's shed, the YouTubers, Hyeonjun, the patrol officers, Jinseong, and Dohyeon—before a ringing phone in his pocket shatters the silence: his grandmother is calling.
+image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: dialogue
