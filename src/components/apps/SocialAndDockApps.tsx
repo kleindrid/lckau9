@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bell,
   Bookmark,
+  Calendar,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -33,6 +34,7 @@ import {
   Search,
   Send,
   Share,
+  Sparkles,
   User,
   X,
 } from 'lucide-react';
@@ -1430,7 +1432,7 @@ export const XApp: React.FC<{
                     Gyeong-gwan University
                   </h2>
                   <p className="text-[11.5px] text-[#536471]">
-                    Campus Flats A–C & Dorm 304 · 418 Students
+                    Dorms 400–600 & Dorm 304 · 418 Students
                   </p>
                 </div>
               </div>
@@ -1750,6 +1752,15 @@ export const XApp: React.FC<{
 };
 
 /* ---------------- 10. JOURNAL ---------------- */
+function getJournalMonthGroup(dateStr: string): string {
+  const lower = dateStr.toLowerCase();
+  if (lower.includes('nov')) return 'November';
+  if (lower.includes('oct')) return 'October';
+  if (lower.includes('sep')) return 'September';
+  if (lower.includes('dec')) return 'December';
+  return 'Recent';
+}
+
 export const JournalApp: React.FC<{
   entries: JournalEntry[];
   readOnly?: boolean;
@@ -1757,6 +1768,7 @@ export const JournalApp: React.FC<{
   autoStartScripted?: boolean;
   onAddEntry: (title: string, body: string, mood: string) => void;
   onCompleteScriptedIntro?: (entry: JournalEntry) => void;
+  onDetailViewChange?: (isDarkDetail: boolean) => void;
 }> = ({
   entries,
   readOnly = false,
@@ -1764,8 +1776,15 @@ export const JournalApp: React.FC<{
   autoStartScripted = false,
   onAddEntry,
   onCompleteScriptedIntro,
+  onDetailViewChange,
 }) => {
+  const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [moodFilter, setMoodFilter] = useState<string>('all');
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
+  const [detailMenuOpen, setDetailMenuOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [mood, setMood] = useState('Calm');
@@ -1775,6 +1794,23 @@ export const JournalApp: React.FC<{
   const prevScrollHeightRef = useRef<number>(0);
   const onCompleteScriptedIntroRef = useRef(onCompleteScriptedIntro);
   onCompleteScriptedIntroRef.current = onCompleteScriptedIntro;
+
+  const selectedEntry = useMemo(
+    () => entries.find((e) => e.id === selectedEntryId) ?? null,
+    [entries, selectedEntryId]
+  );
+
+  const isDarkDetail = Boolean(scriptedIntro || composing || selectedEntry);
+
+  useEffect(() => {
+    onDetailViewChange?.(isDarkDetail);
+  }, [isDarkDetail, onDetailViewChange]);
+
+  useEffect(() => {
+    return () => {
+      onDetailViewChange?.(false);
+    };
+  }, [onDetailViewChange]);
 
   useEffect(() => {
     setTypedIndex(0);
@@ -1829,22 +1865,55 @@ export const JournalApp: React.FC<{
     return () => clearTimeout(typeTimer);
   }, [scriptedIntro, autoStartScripted, typedIndex]);
 
+  const availableMoods = useMemo(() => {
+    const seen = new Set<string>();
+    entries.forEach((e) => {
+      if (e.mood) seen.add(e.mood);
+    });
+    return Array.from(seen);
+  }, [entries]);
+
+  const filteredEntries = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return entries.filter((entry) => {
+      if (moodFilter !== 'all' && entry.mood !== moodFilter) return false;
+      if (!q) return true;
+      return `${entry.title} ${entry.body} ${entry.date} ${entry.mood}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [entries, searchQuery, moodFilter]);
+
+  const groupedEntries = useMemo(() => {
+    const groups: { month: string; items: JournalEntry[] }[] = [];
+    filteredEntries.forEach((entry) => {
+      const month = getJournalMonthGroup(entry.date);
+      const last = groups[groups.length - 1];
+      if (last && last.month === month) {
+        last.items.push(entry);
+      } else {
+        groups.push({ month, items: [entry] });
+      }
+    });
+    return groups;
+  }, [filteredEntries]);
+
+  /* 1. Scripted Auto-Typing View (Dark Apple Journal Entry Surface) */
   if (scriptedIntro) {
     const isTyping = typedIndex < scriptedIntro.typedText.length;
     const isUpdatingExisting = scriptedIntro.prefilledText.trim().length > 0;
 
     return (
-      <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#162320] pt-[90px] pb-6 text-[#f5efe0]">
-        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 pb-3">
-          <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-300/80">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+      <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#1b1926] pt-[90px] pb-6 text-white select-none">
+        <div className="flex shrink-0 items-center justify-between px-4 pb-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[11.5px] font-medium text-[#c7c5ff]">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#7c7aff]" />
             {isTyping
               ? isUpdatingExisting
                 ? 'Updating entry...'
                 : 'Writing entry...'
               : 'Saving entry...'}
           </span>
-          <span className="text-[14px] font-semibold">Journal</span>
           <button
             type="button"
             onClick={() => {
@@ -1858,29 +1927,31 @@ export const JournalApp: React.FC<{
                 body: scriptedIntro.prefilledText + scriptedIntro.typedText,
               });
             }}
-            className="text-[13px] font-semibold text-emerald-300 hover:text-emerald-200"
+            className="rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1 text-[12.5px] font-semibold text-white transition-colors hover:bg-white/[0.15]"
           >
             Skip
           </button>
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden p-4">
-          <div className="flex shrink-0 items-center justify-between">
-            <span className="rounded-full bg-emerald-400/20 px-3 py-1 text-[11.5px] font-semibold text-emerald-200">
-              {scriptedIntro.date} · {scriptedIntro.mood}
-            </span>
-          </div>
-          <h2 className="shrink-0 text-[20px] font-bold text-[#f5efe0]">
+        <div className="flex items-center justify-center gap-1.5 px-4 pt-1 text-[12px] font-medium text-[#9895aa]">
+          <Calendar className="h-3.5 w-3.5" />
+          <span>{scriptedIntro.date}</span>
+          <span>·</span>
+          <span className="text-[#b8b5ff]">{scriptedIntro.mood}</span>
+        </div>
+
+        <div
+          ref={scriptScrollRef}
+          className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pt-4 pb-10"
+        >
+          <h2 className="text-[20px] font-bold leading-snug text-white">
             {scriptedIntro.title}
           </h2>
-          <div
-            ref={scriptScrollRef}
-            className="no-scrollbar min-h-0 flex-1 overflow-y-auto rounded-2xl border border-white/10 bg-[#1e2f2b] p-4 pb-8 text-[14.5px] leading-relaxed whitespace-pre-line text-[#f5efe0]/95"
-          >
+          <div className="mt-4 text-[14.5px] leading-[1.68] whitespace-pre-line text-[#eceaf4]/92">
             <span>{scriptedIntro.prefilledText}</span>
             <span>{scriptedIntro.typedText.slice(0, typedIndex)}</span>
             {isTyping && (
-              <span className="ml-0.5 inline-block h-4 w-[2px] animate-pulse bg-emerald-300 align-middle" />
+              <span className="ml-0.5 inline-block h-4 w-[2px] animate-pulse bg-[#8d8bff] align-middle" />
             )}
           </div>
         </div>
@@ -1888,99 +1959,297 @@ export const JournalApp: React.FC<{
     );
   }
 
+  /* 2. Compose New Entry View (Dark Apple Journal Editor Surface) */
   if (composing && !readOnly) {
     return (
-      <div className="flex h-full flex-col bg-[#162320] pt-[90px] pb-6 text-[#f5efe0]">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 pb-3">
+      <div className="flex h-full flex-col bg-[#1b1926] pt-[90px] pb-6 text-white select-none">
+        <div className="flex shrink-0 items-center justify-between px-4 pb-3">
           <button
             type="button"
             onClick={() => setComposing(false)}
-            className="text-[14px] text-emerald-300"
+            aria-label="Cancel new entry"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.08] text-white transition-colors hover:bg-white/[0.15]"
           >
-            Cancel
+            <ChevronLeft className="h-4.5 w-4.5" />
           </button>
-          <span className="text-[15px] font-semibold">New Entry</span>
-          <button
-            type="button"
-            onClick={() => {
-              if (!body.trim()) return;
-              onAddEntry(title.trim() || 'Untitled Reflection', body.trim(), mood);
-              setTitle('');
-              setBody('');
-              setComposing(false);
-            }}
-            className="text-[14px] font-semibold text-emerald-300"
-          >
-            Save
-          </button>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (!body.trim()) return;
+                onAddEntry(title.trim() || 'Untitled Reflection', body.trim(), mood);
+                setTitle('');
+                setBody('');
+                setComposing(false);
+              }}
+              className="rounded-full border border-white/15 bg-white/[0.12] px-4 py-1.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#5e5ce6]"
+            >
+              Done
+            </button>
+          </div>
         </div>
-        <div className="flex flex-1 flex-col gap-3 p-4">
-          <div className="flex gap-2">
+
+        <div className="flex items-center justify-center gap-1.5 px-4 pt-1 text-[12px] font-medium text-[#9895aa]">
+          <Calendar className="h-3.5 w-3.5" />
+          <span>New Entry · {mood}</span>
+        </div>
+
+        <div className="flex min-h-0 flex-1 flex-col gap-3 px-5 pt-4">
+          <div className="flex flex-wrap gap-1.5">
             {['Calm', 'Focused', 'Tense'].map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMood(m)}
-                className={`rounded-full px-3 py-1 text-[12px] ${
-                  mood === m ? 'bg-emerald-400 font-semibold text-[#10201c]' : 'bg-white/10'
+                className={`rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors ${
+                  mood === m
+                    ? 'bg-[#5e5ce6] text-white'
+                    : 'border border-white/10 bg-white/[0.06] text-[#b4b0c7] hover:bg-white/[0.1]'
                 }`}
               >
                 {m}
               </button>
             ))}
           </div>
+
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Entry title"
-            className="bg-transparent text-[20px] font-bold outline-none placeholder:text-white/40"
+            placeholder="Title"
+            className="mt-1 bg-transparent text-[20px] font-bold text-white outline-none placeholder:text-[#6f6b82]"
           />
           <textarea
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Write what happened today..."
-            className="flex-1 resize-none bg-transparent text-[14.5px] leading-relaxed outline-none placeholder:text-white/40"
+            placeholder="Start writing..."
+            className="no-scrollbar flex-1 resize-none bg-transparent text-[14.5px] leading-[1.68] text-[#eceaf4] outline-none placeholder:text-[#6f6b82]"
           />
         </div>
       </div>
     );
   }
 
-  return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#162320] px-4 pt-[90px] pb-6 text-[#f5efe0]">
-      <div className="flex shrink-0 items-center justify-between pb-3">
-        <h1 className="text-[28px] font-bold">Journal</h1>
-        {readOnly ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-emerald-200/80">
-            <Lock className="h-3 w-3" />
-            Read-only
-          </span>
-        ) : (
+  /* 3. Entry Reader View (Dark Apple Journal Detail Surface - matches screenshot 2) */
+  if (selectedEntry) {
+    const wordCount = selectedEntry.body.trim().split(/\s+/).filter(Boolean).length;
+    return (
+      <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[#1b1926] pt-[90px] pb-6 text-white select-none">
+        <div className="flex shrink-0 items-center justify-between px-4 pb-2">
           <button
             type="button"
-            onClick={() => setComposing(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300"
+            onClick={() => {
+              setSelectedEntryId(null);
+              setDetailMenuOpen(false);
+            }}
+            aria-label="Back to All Entries"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.08] text-white transition-colors hover:bg-white/[0.16]"
           >
-            <Plus className="h-5 w-5" />
+            <ChevronLeft className="h-4.5 w-4.5" />
           </button>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDetailMenuOpen((v) => !v)}
+              aria-label="Entry options"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.08] text-white transition-colors hover:bg-white/[0.16]"
+            >
+              <MoreHorizontal className="h-4 w-4" />
+            </button>
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-[#d7d4eb]">
+              {selectedEntry.mood}
+            </span>
+          </div>
+        </div>
+
+        {detailMenuOpen && (
+          <div className="mx-4 mb-2 flex items-center justify-between rounded-2xl border border-white/10 bg-[#252234] px-3.5 py-2 text-[11.5px] text-[#c5c1d8]">
+            <span>Mood: {selectedEntry.mood}</span>
+            <span className="tabular-nums">{wordCount} words</span>
+          </div>
+        )}
+
+        <div className="flex shrink-0 items-center justify-center gap-1.5 px-4 pt-1 text-[12px] font-medium text-[#9895aa]">
+          <Calendar className="h-3.5 w-3.5" />
+          <span>{selectedEntry.date}</span>
+        </div>
+
+        <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pt-4 pb-10">
+          <h2 className="text-[20px] font-bold leading-snug text-white">
+            {selectedEntry.title}
+          </h2>
+          <p className="mt-4 text-[14.5px] leading-[1.68] whitespace-pre-line text-[#eceaf4]/92">
+            {selectedEntry.body}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  /* 4. All Entries List View (Light Apple Journal Feed - matches screenshot 1) */
+  return (
+    <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[#f4f3f7] pt-[48px] pb-6 text-[#111827] select-none">
+      {/* Top Right Pill Controls (Search & Menu) aligned with < Home capsule */}
+      <div className="flex shrink-0 items-center justify-end px-3.5 pb-2">
+        <div className="flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/95 p-0.5 shadow-[0_2px_10px_rgba(0,0,0,0.06)] backdrop-blur-xl">
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen((v) => !v);
+              setFilterMenuOpen(false);
+            }}
+            aria-label="Search journal entries"
+            className={`flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
+              searchOpen
+                ? 'bg-[#5e5ce6]/12 text-[#5e5ce6]'
+                : 'text-[#1c1c1e] hover:bg-black/[0.05]'
+            }`}
+          >
+            <Search className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterMenuOpen((v) => !v)}
+            aria-label="Filter journal entries"
+            className={`flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
+              filterMenuOpen || moodFilter !== 'all'
+                ? 'bg-[#5e5ce6]/12 text-[#5e5ce6]'
+                : 'text-[#1c1c1e] hover:bg-black/[0.05]'
+            }`}
+          >
+            <MoreHorizontal className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Header */}
+      <div className="shrink-0 px-4 pt-1 pb-2.5">
+        <div className="flex items-baseline justify-between gap-2">
+          <h1 className="text-[28px] font-bold tracking-tight text-[#111827] leading-none">
+            All Entries
+          </h1>
+          {readOnly && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-2.5 py-0.5 text-[10.5px] font-medium text-[#6b7280]">
+              <Lock className="h-2.5 w-2.5" />
+              Read-only
+            </span>
+          )}
+        </div>
+        <p className="mt-1 text-[12.5px] font-medium text-[#7c7c8a] tabular-nums">
+          {filteredEntries.length} {filteredEntries.length === 1 ? 'Entry' : 'Entries'}
+          {moodFilter !== 'all' ? ` · ${moodFilter}` : ''}
+        </p>
+
+        {searchOpen && (
+          <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-black/[0.07] bg-white px-3 py-2 shadow-xs">
+            <Search className="h-3.5 w-3.5 shrink-0 text-[#8e8e93]" />
+            <input
+              autoFocus
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search entries..."
+              className="w-full bg-transparent text-[13px] text-[#111827] outline-none placeholder:text-[#8e8e93]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="text-[#8e8e93] hover:text-[#111827]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
+
+        {filterMenuOpen && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {['all', ...availableMoods].map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => {
+                  setMoodFilter(m);
+                  setFilterMenuOpen(false);
+                }}
+                className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors ${
+                  moodFilter === m
+                    ? 'bg-[#5e5ce6] text-white'
+                    : 'bg-white text-[#4b5563] shadow-2xs hover:bg-zinc-100'
+                }`}
+              >
+                {m === 'all' ? 'All Moods' : m}
+              </button>
+            ))}
+          </div>
         )}
       </div>
-      <div className="no-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto pb-4">
-        {entries.map((entry) => (
-          <div
-            key={entry.id}
-            className="rounded-2xl border border-white/10 bg-[#21332f] p-4"
-          >
-            <p className="text-[11.5px] font-medium text-emerald-300">
-              {entry.date} · {entry.mood}
+
+      {/* Entry Cards Feed */}
+      <div className="no-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pt-1 pb-20">
+        {groupedEntries.length === 0 ? (
+          <div className="rounded-[20px] bg-white p-6 text-center shadow-[0_2px_12px_rgba(17,24,39,0.05)]">
+            <p className="text-[14px] font-semibold text-[#111827]">
+              No matching entries
             </p>
-            <h2 className="mt-1 text-[16px] font-bold">{entry.title}</h2>
-            <p className="mt-1.5 text-[13.5px] leading-relaxed whitespace-pre-line text-[#f5efe0]/80">
-              {entry.body}
+            <p className="mt-1 text-[12px] text-[#7c7c8a]">
+              Try clearing your search or filter.
             </p>
           </div>
-        ))}
+        ) : (
+          groupedEntries.map((group, groupIdx) => (
+            <div key={group.month} className="space-y-3">
+              {groupIdx > 0 && (
+                <h2 className="px-0.5 pt-1 text-[18px] font-bold tracking-tight text-[#111827]">
+                  {group.month}
+                </h2>
+              )}
+              {group.items.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  onClick={() => {
+                    setDetailMenuOpen(false);
+                    setSelectedEntryId(entry.id);
+                  }}
+                  className="block w-full rounded-[20px] bg-white p-4 text-left shadow-[0_2px_14px_rgba(17,24,39,0.06)] transition-transform active:scale-[0.985]"
+                >
+                  <h3 className="text-[15.5px] font-bold leading-snug text-[#111827]">
+                    {entry.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-5 text-[13.5px] leading-[1.48] whitespace-pre-line text-[#3a3a44]">
+                    {entry.body}
+                  </p>
+                  <div className="mt-3 flex items-center justify-between border-t border-black/[0.05] pt-2.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#e9e8ff] text-[#5e5ce6]">
+                        <Sparkles className="h-2.5 w-2.5" />
+                      </span>
+                      <span className="truncate text-[11.5px] font-medium text-[#7c7c8a]">
+                        {entry.date} · {entry.mood}
+                      </span>
+                    </div>
+                    <MoreHorizontal className="h-4 w-4 shrink-0 text-[#9ca3af]" />
+                  </div>
+                </button>
+              ))}
+            </div>
+          ))
+        )}
       </div>
+
+      {/* Floating Indigo '+' Action Button (matches screenshot 1) */}
+      {!readOnly && (
+        <button
+          type="button"
+          onClick={() => setComposing(true)}
+          aria-label="New journal entry"
+          className="absolute right-4 bottom-6 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-[#5e5ce6] text-white shadow-[0_8px_22px_rgba(94,92,230,0.42)] transition-transform hover:bg-[#5250dc] active:scale-95"
+        >
+          <Plus className="h-6 w-6" />
+        </button>
+      )}
     </div>
   );
 };
@@ -2332,7 +2601,7 @@ export const InstagramApp: React.FC<{
                 <IgPostMedia
                   images={getPostImages(selectedPost)}
                   alt={selectedPost.caption}
-                  containerClassName="aspect-square max-h-64 w-full overflow-hidden bg-zinc-100"
+                  containerClassName="aspect-[4/5] w-full overflow-hidden bg-zinc-100"
                 />
                 {selectedPost.taggedHandle && (
                   <button
@@ -2357,7 +2626,7 @@ export const InstagramApp: React.FC<{
               </div>
             ) : (
               <div
-                className="flex aspect-[16/10] w-full items-end p-5"
+                className="flex aspect-[4/5] w-full items-end p-5"
                 style={{
                   background: `linear-gradient(155deg, ${selectedPost.palette[0]}, ${selectedPost.palette[1]}, ${selectedPost.palette[2]})`,
                 }}
@@ -2398,7 +2667,7 @@ export const InstagramApp: React.FC<{
                   {selectedPost.likes === 1 ? 'like' : 'likes'}
                 </p>
               )}
-              <p className="mt-0.5">
+              <p className="mt-0.5 whitespace-pre-line">
                 <span className="font-semibold">{selectedPost.user}</span>{' '}
                 {selectedPost.caption}
               </p>
@@ -2570,7 +2839,7 @@ export const InstagramApp: React.FC<{
                     key={p.id}
                     type="button"
                     onClick={() => setSelectedPostId(p.id)}
-                    className="relative aspect-square overflow-hidden bg-zinc-100"
+                    className="relative aspect-[4/5] overflow-hidden bg-zinc-100"
                   >
                     <img
                       src={imgs[0]}
@@ -2586,7 +2855,7 @@ export const InstagramApp: React.FC<{
                     key={p.id}
                     type="button"
                     onClick={() => setSelectedPostId(p.id)}
-                    className="flex aspect-square items-end p-2 text-left"
+                    className="flex aspect-[4/5] items-end p-2 text-left"
                     style={{
                       background: `linear-gradient(155deg, ${p.palette[0]}, ${p.palette[1]}, ${p.palette[2]})`,
                     }}
@@ -2972,7 +3241,7 @@ export const InstagramApp: React.FC<{
                         alt={post.caption}
                         onDoubleClick={() => onToggleLike(post.id)}
                         onClick={() => setSelectedPostId(post.id)}
-                        containerClassName="relative aspect-square w-full cursor-pointer overflow-hidden bg-zinc-100"
+                        containerClassName="relative aspect-[4/5] w-full cursor-pointer overflow-hidden bg-zinc-100"
                       />
                       {post.taggedHandle && (
                         <button
@@ -2998,7 +3267,7 @@ export const InstagramApp: React.FC<{
                     <div
                       onDoubleClick={() => onToggleLike(post.id)}
                       onClick={() => setSelectedPostId(post.id)}
-                      className="flex aspect-square w-full cursor-pointer items-end p-5"
+                      className="flex aspect-[4/5] w-full cursor-pointer items-end p-5"
                       style={{
                         background: `linear-gradient(155deg, ${post.palette[0]}, ${post.palette[1]}, ${post.palette[2]})`,
                       }}
@@ -3048,7 +3317,7 @@ export const InstagramApp: React.FC<{
                         {post.likes === 1 ? 'like' : 'likes'}
                       </p>
                     )}
-                    <p className="mt-0.5 text-[#0f1419]">
+                    <p className="mt-0.5 whitespace-pre-line text-[#0f1419]">
                       <span className="font-bold">{post.user}</span> {post.caption}
                     </p>
                     <button
@@ -3137,7 +3406,7 @@ export const InstagramApp: React.FC<{
                   key={p.id}
                   type="button"
                   onClick={() => setSelectedPostId(p.id)}
-                  className="relative aspect-square overflow-hidden bg-zinc-100"
+                  className="relative aspect-[4/5] overflow-hidden bg-zinc-100"
                 >
                   <img
                     src={imgs[0]}
@@ -3153,7 +3422,7 @@ export const InstagramApp: React.FC<{
                   key={p.id}
                   type="button"
                   onClick={() => setSelectedPostId(p.id)}
-                  className="flex aspect-square flex-col justify-between p-2 text-left"
+                  className="flex aspect-[4/5] flex-col justify-between p-2 text-left"
                   style={{
                     background: `linear-gradient(155deg, ${p.palette[0]}, ${p.palette[1]}, ${p.palette[2]})`,
                   }}

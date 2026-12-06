@@ -1,5 +1,15 @@
 # Han Seoyun — X (Twitter) Posts
 
+Chapter: 13
+Badge: GGU
+Community: university
+Time: 23m
+Likes: 36
+Reposts: 11
+Image: none
+Text: First quiet morning in Gyeong-gwan without sirens echoing past the dorms. Grateful beyond words that Kim Hyukkyu is alive and the police operation succeeded without another tragedy. Lighting a candle tonight for every student, resident, and officer we lost this month. 🕯️
+
+---
 Chapter: 12
 Badge: GGU
 Community: university
@@ -7,7 +17,7 @@ Time: 21m
 Likes: 20
 Reposts: 9
 Image: none
-Text: First three police officers killed during that transport ambush, then a break-in near the treeline, and now two more victims found in the woods by morning. Nobody in Dorm 303 or Campus Flats slept a single hour last night.
+Text: First three police officers killed during that transport ambush, then a break-in near the treeline, and now two more victims found in the woods by morning. Nobody in Dorm 303 or Dorms 400–600 slept a single hour last night.
 Comments:
 ghost | GGU Dorms | @dorm303_anon | 16m | Seeing crime tape right behind the dorms when I opened my curtains this morning made me sick.
 eunji | Choi Eunji | @eunji_nur | 12m | Please lock your hallway doors and don't leave anyone alone inside tonight.
@@ -24,7 +34,7 @@ Text: Developing 35mm rolls in the university darkroom before they close the ann
 
 ---
 Chapter: 3, 4, 5, 6
-Badge: FLATS-A
+Badge: DORM-400
 Time: 6h
 Likes: 5
 Reposts: 3
@@ -39,7 +49,7 @@ Time: 19m
 Likes: 5
 Reposts: 3
 Image: none
-Text: Morning fog over the university quad and three patrol officers outside Campus Flats A, B, and C. Please reply to your roommates when you get to class.
+Text: Morning fog over the university quad and three patrol officers outside Dorms 400, 500, and 600. Please reply to your roommates when you get to class.
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
@@ -55,7 +65,7 @@ chaewon | Baek Chaewon | @chaewon_film | 5d | Save me a drying clip!
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
-Badge: FLATS-A
+Badge: DORM-400
 Time: 11d
 Likes: 4
 Reposts: 0

@@ -2,6 +2,14 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 13
+Time: 16m
+Likes: 24
+Reposts: 5
+Image: none
+Text: Seeing Shin Jaehyuk's name on the breaking alert this morning made my hands go numb. Knowing someone we knew was capable of hurting so many innocent people makes me sick... I'm so thankful Kim Hyukkyu made it out alive, and my heart is with every family grieving across Gyeong-gwan today. 🕯️
+
+---
 Chapter: 10
 Time: 11m
 Likes: 6
@@ -63,7 +71,7 @@ Reposts: 3
 Image: none
 Text: I can't really sleep tonight...haha.... 
 Comments:
-ghost | metro rehearsal | @metro_rehearsal | 21m | dude stay safe in your apartment, everyone near campus flats is locking their doors tonight
+ghost | metro rehearsal | @metro_rehearsal | 21m | dude stay safe in your apartment, everyone near Dorms 400–600 is locking their doors tonight
 ghost | bassline hyuk | @bassline_hyuk | 14m | pack your interface and crash at my place if things feel off over there man
 
 ---

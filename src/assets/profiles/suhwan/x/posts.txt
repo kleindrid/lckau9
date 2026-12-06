@@ -2,6 +2,14 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 13
+Time: 19m
+Likes: 33
+Reposts: 5
+Image: none
+Text: Still trying to take in that the sun actually came up and nobody else is going to get hurt. I'm safe, and I'm finally where I was always supposed to be. Thank you to Detective Lee Sanghyeok for pulling us out of the dark, and rest in peace to every person who didn't survive to see this morning. 🤍
+
+---
 Chapter: 10
 Time: 4m
 Likes: 3

@@ -2,6 +2,14 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 13
+Time: 17m
+Likes: 22
+Reposts: 3
+Image: none
+Text: Finally breathing again knowing Wangho hyung, Wooje, and Hyukkyu are safe and the nightmare is over. Bringing white flowers to the memorial tonight for everyone who didn't make it home. Rest in peace 🤍
+
+---
 Chapter: 10
 Time: 10m
 Likes: 7

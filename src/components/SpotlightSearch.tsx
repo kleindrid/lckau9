@@ -21,6 +21,8 @@ const MINSEOK_EXCLUDED_APPS = new Set<AppId>([
   'dossiers',
   'recorder',
   'narrations',
+  'pdfs',
+  'files',
 ]);
 
 const ALL_APPS: { id: AppId; label: string }[] = [
@@ -36,10 +38,9 @@ const ALL_APPS: { id: AppId; label: string }[] = [
   { id: 'phone', label: 'Phone' },
   { id: 'safari', label: 'Safari' },
   { id: 'whatsapp', label: 'WhatsApp' },
-  { id: 'dossiers', label: 'Case Files' },
+  { id: 'files', label: 'Files' },
   { id: 'recorder', label: 'Voice Memos' },
   { id: 'narrations', label: 'Narrations' },
-  { id: 'pdfs', label: 'PDFs' },
   { id: 'spy', label: 'Spy' },
 ];
 

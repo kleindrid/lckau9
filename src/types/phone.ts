@@ -17,6 +17,7 @@ export type AppId =
   | 'recorder'
   | 'narrations'
   | 'pdfs'
+  | 'files'
   | 'spy';
 
 export type LanguageMode = 'en' | 'pt';
@@ -41,7 +42,7 @@ export interface ChapterInfo {
   code: string;
   title: string;
   subtitle: string;
-  summary: string;
+  summary?: string;
   unlocked: boolean;
 }
 

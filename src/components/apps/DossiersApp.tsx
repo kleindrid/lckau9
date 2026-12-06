@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { CharacterDossier, CharacterVitalStatus } from '../../types/phone';
+import { resolveAssetUrl } from '../../utils/assets';
 
 interface DossiersAppProps {
   dossiers: CharacterDossier[];
   chapterNumber: number;
   onInspectDossier?: (dossierId: string) => void;
+  onBackToFiles?: () => void;
 }
 
 type StatusFilter = 'all' | 'alive' | 'dead' | 'other';
@@ -179,10 +181,28 @@ const ConfidentialStampBlock: React.FC<{ compact?: boolean }> = ({
   </div>
 );
 
+const DossierWatermark: React.FC = () => {
+  const src = resolveAssetUrl('/assets/aistudio/TEMPLATE_JAI_b8241553.png');
+  if (!src) return null;
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden rounded-[4px] select-none"
+    >
+      <img
+        src={src}
+        alt=""
+        className="h-auto w-[108%] max-w-none object-contain opacity-[0.26] brightness-[0.55] contrast-[1.35] mix-blend-multiply select-none"
+      />
+    </div>
+  );
+};
+
 export const DossiersApp: React.FC<DossiersAppProps> = ({
   dossiers,
   chapterNumber,
   onInspectDossier,
+  onBackToFiles,
 }) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -268,8 +288,10 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
 
             {/* Crisp White Typed Report Sheet */}
             <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2px] border border-[#CEC7B4] bg-[#F8F6F0] shadow-[0_3px_12px_rgba(0,0,0,0.16)]">
+              <DossierWatermark />
+
               {/* Top Document Action Bar */}
-              <div className="flex shrink-0 items-center justify-between border-b border-[#1C1915]/15 bg-[#F2EFE7] px-2.5 py-1.5 pl-4">
+              <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-[#1C1915]/15 bg-[#F2EFE7]/95 px-2.5 py-1.5 pl-4">
                 <button
                   type="button"
                   onClick={() => setSelectedId(null)}
@@ -281,7 +303,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
               </div>
 
               {/* Scrollable Typed Interrogation Sheet */}
-              <div className="no-scrollbar flex-1 overflow-y-auto px-4 pt-4 pb-6">
+              <div className="no-scrollbar relative z-10 flex-1 overflow-y-auto px-4 pt-4 pb-6">
                 {/* Subject Header */}
                 <div className="border-b border-[#1C1915]/20 pb-4">
                   <div className="flex flex-wrap items-center gap-2">
@@ -457,8 +479,20 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
           <SilverPaperclipSvg className="absolute -top-4 left-7 z-30 h-14 w-6" />
           <BlackBinderClipSvg className="absolute top-[41%] -right-2.5 z-30 h-11 w-16" />
 
+          <DossierWatermark />
+
           {/* Manila Folder Header */}
-          <div className="shrink-0 border-b border-[#1C1915]/15 px-4 pt-5 pb-2.5 pl-5">
+          <div className="relative z-10 shrink-0 border-b border-[#1C1915]/15 px-4 pt-5 pb-2.5 pl-5">
+            {onBackToFiles && (
+              <button
+                type="button"
+                onClick={onBackToFiles}
+                className="mb-2 inline-flex items-center gap-1 rounded-full border border-[#1C1915]/15 bg-[#1C1915]/[0.06] px-2.5 py-1 text-[11px] font-semibold text-[#3C3325] transition-colors hover:bg-[#1C1915]/[0.12]"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                <span>Files</span>
+              </button>
+            )}
             <div className="flex items-baseline justify-between gap-2">
               <h1 className="font-special-elite text-[20px] leading-tight text-[#1C1915]">
                 Case Files
@@ -507,7 +541,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
           </div>
 
           {/* Typed Dossier Manifest List inside Folder */}
-          <div className="no-scrollbar flex-1 divide-y divide-[#1C1915]/12 overflow-y-auto pl-1.5">
+          <div className="no-scrollbar relative z-10 flex-1 divide-y divide-[#1C1915]/12 overflow-y-auto pl-1.5">
             {filteredDossiers.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
                 <FileText className="h-7 w-7 text-[#6E614B]" />
@@ -573,7 +607,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
           </div>
 
           {/* Bottom Folder Stamp Anchor (matching reference photo) */}
-          <div className="flex shrink-0 items-end justify-between rounded-b-[4px] border-t border-[#1C1915]/12 bg-[#DAC9A3]/80 px-4 py-2.5 pl-5">
+          <div className="relative z-10 flex shrink-0 items-end justify-between rounded-b-[4px] border-t border-[#1C1915]/12 bg-[#DAC9A3]/80 px-4 py-2.5 pl-5">
             <div className="text-[10px] leading-snug text-[#554A38] tabular-nums">
               <p className="font-special-elite text-[10.5px] tracking-[0.12em] text-[#2B251D] uppercase">
                 Folder No. 08-{String(chapterNumber).padStart(2, '0')}

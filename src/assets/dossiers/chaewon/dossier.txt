@@ -2,10 +2,10 @@ id: chaewon
 name: Baek Chaewon
 age: 21
 role: Media & Film Junior · Party Guest
-residence: Campus Flats · Riverside Annex (Bldg C)
+residence: Dorm 600 · Riverside Annex
 attendedParty: true
 status: alive
-alibi: Filmed short party clips until 00:40, then shared a cab back toward Campus Flats with Mina at 01:15.
+alibi: Filmed short party clips until 00:40, then shared a cab back toward Dorms 400–600 with Mina at 01:15.
 interrogationSummary: Told officers Lee Minhyung seemed unusually tense after 00:15 and complained twice that someone kept eyeing his phone and camera bag near the hallway table. Handed over her phone clips at the precinct.
 detectiveNotes: Clips submitted on Oct 24—check if backup copies remain on her personal cloud after the Chief Lieutenant's devices were smashed.
 

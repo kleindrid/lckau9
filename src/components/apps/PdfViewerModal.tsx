@@ -52,7 +52,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
 
   const handleDownloadClick = () => {
     onDownload?.();
-    setToastMessage('Dossier saved to your device');
+    setToastMessage('Saved to Files on your device');
     setTimeout(() => {
       setToastMessage(null);
     }, 2800);
@@ -431,7 +431,7 @@ export const ImagePdfViewerModal: React.FC<ImagePdfViewerModalProps> = ({
 
   const handleDownloadClick = () => {
     onDownload?.();
-    setToastMessage('DNA report PDFs saved to your device');
+    setToastMessage('DNA report PDFs saved to Files');
     setTimeout(() => {
       setToastMessage(null);
     }, 2800);

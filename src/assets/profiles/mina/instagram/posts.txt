@@ -11,12 +11,12 @@ Caption: Foam-core city blocks at 1 AM. Half the campus lights are still on acro
 
 ---
 Chapter: 4, 5, 6
-Location: Campus Flats · North Wing (Bldg A)
+Location: Dorm 400 · North Wing
 Time: 3 HOURS AGO
 Likes: 77
 Saved: false
 Image: none
 Palette: #334155, #1e293b, #0f172a
-Caption: Rain on the North Wing stairwell. Staying indoors with hot tea today.
+Caption: Rain on the Dorm 400 stairwell. Staying indoors with hot tea today.
 Comments:
 seoyun | Han Seoyun | seoyun.film | 2h | Knocking on 302 in five minutes, bringing pastries.

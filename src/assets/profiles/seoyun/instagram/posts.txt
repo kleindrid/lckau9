@@ -11,10 +11,10 @@ Caption: Red safelight prints drying before the 22:00 campus lockup.
 
 ---
 Chapter: 6
-Location: Campus Flats · North Wing (Bldg A)
+Location: Dorm 400 · North Wing
 Time: 1 HOUR AGO
 Likes: 72
 Saved: false
 Image: none
 Palette: #64748b, #334155, #0f172a
-Caption: Foggy Monday overlooking the university quad from Bldg A. Take care today.
+Caption: Foggy Monday overlooking the university quad from Dorm 400. Take care today.

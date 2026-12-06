@@ -9,4 +9,4 @@ Image: none
 Palette: #0ea5e9, #0369a1, #0c4a6e
 Caption: Double espresso between clinical skills labs. Don't walk home without texting someone.
 Comments:
-yuna | Park Yuna | yuna.ggu | 13h | Needed this reminder, walking back to Bldg B in a group.
+yuna | Park Yuna | yuna.ggu | 13h | Needed this reminder, walking back to Dorm 500 in a group.

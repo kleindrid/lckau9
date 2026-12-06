@@ -64,12 +64,12 @@ export const NarrationBackdropImage: React.FC<{ image?: string }> = ({
               alt=""
               className={`h-full w-full object-contain select-none ${
                 isTentPhoto
-                  ? 'opacity-[0.18] brightness-[0.5]'
+                  ? 'opacity-[0.09] brightness-[0.3]'
                   : 'opacity-[0.38]'
               }`}
             />
             {isTentPhoto && (
-              <div className="pointer-events-none absolute inset-0 bg-black/35" />
+              <div className="pointer-events-none absolute inset-0 bg-black/55" />
             )}
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_36%,rgba(0,0,0,0.58)_68%,#000000_94%)]" />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black to-transparent" />

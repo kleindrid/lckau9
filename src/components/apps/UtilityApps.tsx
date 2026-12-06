@@ -16,7 +16,6 @@ import {
   LocateFixed,
   MapPin,
   Mic,
-  Navigation,
   Pause,
   Pencil,
   Play,
@@ -1511,15 +1510,15 @@ const MAP_PINS: CityMapPin[] = [
     category: 'campus',
     x: 276,
     y: 472,
-    etaFromDorm: 'Current location',
+    etaFromDorm: 'Gyeong-gwan University · West Dorms',
     etaFromDowntown: '3.6 km · 11 min drive',
   },
 
-  // Campus Flats side by side (A, B, C)
+  // Campus Dorms 400, 500, 600 side by side
   {
-    id: 'flats-north',
-    name: 'Campus Flats A',
-    shortLabel: 'Flats A',
+    id: 'dorms-400',
+    name: 'Dorms 400',
+    shortLabel: 'Dorms 400',
     category: 'campus',
     x: 590,
     y: 472,
@@ -1527,9 +1526,9 @@ const MAP_PINS: CityMapPin[] = [
     etaFromDowntown: '3.1 km · 9 min drive',
   },
   {
-    id: 'flats-east',
-    name: 'Campus Flats B',
-    shortLabel: 'Flats B',
+    id: 'dorms-500',
+    name: 'Dorms 500',
+    shortLabel: 'Dorms 500',
     category: 'campus',
     x: 682,
     y: 472,
@@ -1537,9 +1536,9 @@ const MAP_PINS: CityMapPin[] = [
     etaFromDowntown: '3.2 km · 9 min drive',
   },
   {
-    id: 'flats-south',
-    name: 'Campus Flats C',
-    shortLabel: 'Flats C',
+    id: 'dorms-600',
+    name: 'Dorms 600',
+    shortLabel: 'Dorms 600',
     category: 'campus',
     x: 774,
     y: 472,
@@ -1730,7 +1729,7 @@ const MAP_PINS: CityMapPin[] = [
     x: 545,
     y: 155,
     etaFromDorm: '3.6 km · 11 min drive',
-    etaFromDowntown: 'Current location',
+    etaFromDowntown: 'Seongnam-ro · City Center',
   },
   {
     id: 'allstar',
@@ -1852,12 +1851,11 @@ export const MapsApp: React.FC<{
   showSanghyeokLive?: boolean;
   initialFocusPinId?: string | null;
 }> = ({
-  chapter = 1,
+  chapter: _chapter = 1,
   showSuhwanLive = false,
   showSanghyeokLive = false,
   initialFocusPinId = null,
 }) => {
-  const userLocationPinId = chapter === 2 ? 'downtown' : 'dorm';
   const allPins = useMemo(() => {
     const extra: CityMapPin[] = [];
     if (showSuhwanLive) extra.push(SUHWAN_LIVE_PIN);
@@ -1867,14 +1865,12 @@ export const MapsApp: React.FC<{
   const [selectedPinId, setSelectedPinId] = useState(
     initialFocusPinId && allPins.some((p) => p.id === initialFocusPinId)
       ? initialFocusPinId
-      : userLocationPinId
+      : 'university'
   );
-  const [pinFilter, setPinFilter] = useState<'all' | 'campus' | 'shops' | 'city'>('all');
   const [zoom, setZoom] = useState(0.75);
   const [pan, setPan] = useState({ x: -120, y: -220 });
   const [isDragging, setIsDragging] = useState(false);
   const [animateTransform, setAnimateTransform] = useState(false);
-  const [navigating, setNavigating] = useState(false);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const suppressClickRef = useRef(false);
@@ -1952,27 +1948,25 @@ export const MapsApp: React.FC<{
       : undefined;
     const startPin =
       focusPin ??
-      allPins.find((p) => p.id === userLocationPinId) ??
-      allPins[1];
+      allPins.find((p) => p.id === 'university') ??
+      allPins[0];
     const initialZoom = focusPin ? 0.65 : 0.75;
     setZoom(initialZoom);
     if (focusPin) {
       setSelectedPinId(focusPin.id);
       centerOnPoint(focusPin.x, focusPin.y, initialZoom, false);
     } else {
-      centerOnPoint(startPin.x + 120, startPin.y + 80, initialZoom, false);
+      centerOnPoint(startPin.x, startPin.y, initialZoom, false);
     }
-  }, [userLocationPinId, initialFocusPinId, allPins, centerOnPoint]);
+  }, [initialFocusPinId, allPins, centerOnPoint]);
 
   useEffect(() => {
     if (initialFocusPinId && allPins.some((p) => p.id === initialFocusPinId)) {
       setSelectedPinId(initialFocusPinId);
-      setNavigating(false);
       return;
     }
-    setSelectedPinId(chapter === 2 ? 'downtown' : 'dorm');
-    setNavigating(false);
-  }, [chapter, initialFocusPinId, allPins]);
+    setSelectedPinId('university');
+  }, [initialFocusPinId, allPins]);
 
   const applyZoomAroundCenter = useCallback(
     (nextZoomRaw: number, smooth = true) => {
@@ -2067,24 +2061,25 @@ export const MapsApp: React.FC<{
     };
   }, [applyZoomAroundCenter, clampPan]);
 
-  const userPin =
-    allPins.find((p) => p.id === userLocationPinId) ?? allPins[1];
   const selectedPin =
-    allPins.find((p) => p.id === selectedPinId) ?? userPin;
-  const isAtSelected = selectedPin.id === userLocationPinId;
-  const distanceLabel =
-    chapter === 2 ? selectedPin.etaFromDowntown : selectedPin.etaFromDorm;
-
-  const visiblePins = allPins.filter(
-    (p) => pinFilter === 'all' || p.category === pinFilter
-  );
-
-  const routeMidX = Math.round((userPin.x + selectedPin.x) / 2) + 24;
-  const routeMidY = Math.round((userPin.y + selectedPin.y) / 2) - 28;
+    allPins.find((p) => p.id === selectedPinId) ??
+    allPins.find((p) => p.id === 'university') ??
+    allPins[0];
+  const locationSubtitle =
+    selectedPin.id === 'suhwan-shed'
+      ? 'Deep Woods · Live Location'
+      : selectedPin.id === 'sanghyeok-trail'
+      ? 'Woods Trail · Live Location'
+      : selectedPin.id === 'downtown'
+      ? 'Seongnam-ro · City Center'
+      : selectedPin.category === 'campus'
+      ? 'Gyeong-gwan University Campus'
+      : selectedPin.category === 'shops'
+      ? 'Seongnam Commercial District'
+      : 'Gyeong-gwan City & Woods';
 
   const selectPinAndFocus = (pin: CityMapPin, recenter = false) => {
     setSelectedPinId(pin.id);
-    setNavigating(false);
     if (recenter) {
       centerOnPoint(pin.x, pin.y, undefined, true);
     }
@@ -2822,9 +2817,9 @@ export const MapsApp: React.FC<{
             {/* Dorm Building Footprints (100 · 200 · 300) */}
             <rect x="66" y="458" width="52" height="32" rx="5" fill="#1e3a5f" opacity="0.85" />
             <rect x="158" y="458" width="52" height="32" rx="5" fill="#1e3a5f" opacity="0.85" />
-            <rect x="250" y="458" width="52" height="32" rx="5" fill="#1d4ed8" opacity="0.55" />
+            <rect x="250" y="458" width="52" height="32" rx="5" fill="#1e3a5f" opacity="0.85" />
 
-            {/* Campus Flats Row Container (Flats A · B · C side by side) */}
+            {/* Campus Dorms Row Container (Dorms 400 · 500 · 600 side by side) */}
             <rect
               x="538"
               y="436"
@@ -2846,7 +2841,7 @@ export const MapsApp: React.FC<{
               fontWeight="700"
               letterSpacing="1.2"
             >
-              CAMPUS FLATS ROW
+              CAMPUS DORMS ROW
             </text>
             <rect x="564" y="458" width="52" height="32" rx="5" fill="#134e4a" opacity="0.85" />
             <rect x="656" y="458" width="52" height="32" rx="5" fill="#134e4a" opacity="0.85" />
@@ -2949,22 +2944,9 @@ export const MapsApp: React.FC<{
               strokeDasharray="5 5"
             />
 
-            {/* Active Route Line */}
-            {!isAtSelected && (
-              <path
-                d={`M${userPin.x} ${userPin.y} Q${routeMidX} ${routeMidY} ${selectedPin.x} ${selectedPin.y}`}
-                fill="none"
-                stroke="#3b82f6"
-                strokeWidth="5"
-                strokeDasharray={navigating ? '0' : '10 7'}
-                strokeLinecap="round"
-              />
-            )}
-
             {/* Pins */}
-            {visiblePins.map((pin) => {
+            {allPins.map((pin) => {
               const active = pin.id === selectedPin.id;
-              const isUserHere = pin.id === userLocationPinId;
               const isPolice = pin.id === 'precinct';
               const isHospital = pin.id === 'hospital';
               const isResidential =
@@ -2977,7 +2959,7 @@ export const MapsApp: React.FC<{
                 pin.id === 'east-woods-trail' ||
                 pin.id === 'far-east-woods';
               const isShop = pin.category === 'shops';
-              const isCampus = pin.category === 'campus' && !isUserHere;
+              const isCampus = pin.category === 'campus';
 
               return (
                 <g
@@ -2989,15 +2971,6 @@ export const MapsApp: React.FC<{
                   }}
                   className="cursor-pointer"
                 >
-                  {isUserHere && (
-                    <circle
-                      cx={pin.x}
-                      cy={pin.y}
-                      r="26"
-                      fill="#3b82f6"
-                      opacity="0.24"
-                    />
-                  )}
                   {isSuhwanLive && (
                     <>
                       <circle
@@ -3045,9 +3018,7 @@ export const MapsApp: React.FC<{
                         : 11.5
                     }
                     fill={
-                      isUserHere
-                        ? '#2563eb'
-                        : isSuhwanLive
+                      isSuhwanLive
                         ? '#ea580c'
                         : isSanghyeokLive
                         ? '#0284c7'
@@ -3083,9 +3054,7 @@ export const MapsApp: React.FC<{
                     y={pin.y + (active ? 28 : 24)}
                     textAnchor="middle"
                     fill={
-                      isUserHere
-                        ? '#93c5fd'
-                        : isSuhwanLive
+                      isSuhwanLive
                         ? '#fdba74'
                         : isSanghyeokLive
                         ? '#7dd3fc'
@@ -3107,7 +3076,7 @@ export const MapsApp: React.FC<{
                     strokeWidth="3"
                     paintOrder="stroke"
                   >
-                    {isUserHere ? `You · ${pin.shortLabel}` : pin.shortLabel}
+                    {pin.shortLabel}
                   </text>
                 </g>
               );
@@ -3115,7 +3084,7 @@ export const MapsApp: React.FC<{
           </svg>
         </div>
 
-        {/* Top Location Pill, Category Filter & Zoom/Center Controls */}
+        {/* Top Location Pill & Zoom/Center Controls */}
         <div className="pointer-events-none absolute top-3 right-3 left-3 flex items-start justify-between gap-2">
           <div className="pointer-events-auto flex min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex items-center gap-2 rounded-2xl bg-black/80 px-3.5 py-2 backdrop-blur-xl">
@@ -3123,29 +3092,6 @@ export const MapsApp: React.FC<{
               <span className="truncate text-[13px] font-medium">
                 {selectedPin.name}
               </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  { id: 'all', label: `All (${allPins.length})` },
-                  { id: 'campus', label: 'University' },
-                  { id: 'shops', label: 'Shops & Cafes' },
-                  { id: 'city', label: 'City & Woods' },
-                ] as const
-              ).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setPinFilter(f.id)}
-                  className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold backdrop-blur-md transition-colors ${
-                    pinFilter === f.id
-                      ? 'border-teal-400/60 bg-teal-950/90 text-teal-200'
-                      : 'border-white/15 bg-black/75 text-zinc-300 hover:bg-black/90'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
             </div>
           </div>
 
@@ -3179,54 +3125,14 @@ export const MapsApp: React.FC<{
         </div>
       </div>
 
-      {/* Bottom Sheet (Name & Distance Only) */}
+      {/* Bottom Sheet */}
       <div className="rounded-t-[24px] border-t border-white/10 bg-[#1c1c1e] px-4 pt-3 pb-4">
-        {/* Quick Jump Pin Chips */}
-        <div className="no-scrollbar mb-2.5 flex gap-1.5 overflow-x-auto pb-0.5">
-          {visiblePins.map((pin) => {
-            const active = pin.id === selectedPin.id;
-            return (
-              <button
-                key={pin.id}
-                type="button"
-                onClick={() => selectPinAndFocus(pin, true)}
-                className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                  active
-                    ? 'border-blue-400 bg-blue-500/25 text-white'
-                    : pin.id === 'hospital'
-                    ? 'border-rose-400/35 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25'
-                    : pin.id === 'residential' || pin.id === 'seongnam-flats'
-                    ? 'border-indigo-400/35 bg-indigo-500/15 text-indigo-200 hover:bg-indigo-500/25'
-                    : pin.id === 'suhwan-shed'
-                    ? 'border-orange-400/50 bg-orange-500/20 text-orange-200 hover:bg-orange-500/30'
-                    : pin.id === 'sanghyeok-trail'
-                    ? 'border-sky-400/50 bg-sky-500/20 text-sky-200 hover:bg-sky-500/30'
-                    : pin.id === 'woods' ||
-                      pin.id === 'ridge' ||
-                      pin.id === 'east-woods-trail' ||
-                      pin.id === 'far-east-woods'
-                    ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
-                    : pin.category === 'shops'
-                    ? 'border-amber-400/30 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
-                    : pin.category === 'campus'
-                    ? 'border-teal-400/25 bg-teal-500/10 text-teal-200 hover:bg-teal-500/20'
-                    : 'border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10'
-                }`}
-              >
-                {pin.shortLabel}
-              </button>
-            );
-          })}
-        </div>
-
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <MapPin
                 className={`h-4 w-4 shrink-0 ${
-                  isAtSelected
-                    ? 'text-blue-400'
-                    : selectedPin.id === 'hospital'
+                  selectedPin.id === 'hospital'
                     ? 'text-rose-400'
                     : selectedPin.id === 'residential' ||
                       selectedPin.id === 'seongnam-flats'
@@ -3247,24 +3153,10 @@ export const MapsApp: React.FC<{
                 {selectedPin.name}
               </h2>
             </div>
-            <p className="mt-1 text-[12.5px] font-semibold text-emerald-400 tabular-nums">
-              {navigating
-                ? `Route active · ${distanceLabel}`
-                : distanceLabel}
+            <p className="mt-1 text-[12.5px] font-medium text-zinc-400">
+              {locationSubtitle}
             </p>
           </div>
-          {!isAtSelected && (
-            <button
-              type="button"
-              onClick={() => setNavigating((v) => !v)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-semibold ${
-                navigating ? 'bg-red-500 text-white' : 'bg-blue-500 text-white'
-              }`}
-            >
-              <Navigation className="h-4 w-4" />
-              <span>{navigating ? 'Stop' : 'Go'}</span>
-            </button>
-          )}
         </div>
       </div>
     </div>

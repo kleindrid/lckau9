@@ -451,24 +451,47 @@ function parsePostBlocks(rawText: string): Record<string, string>[] {
   const parsed: Record<string, string>[] = [];
 
   for (const block of blocks) {
-    const lines = block
-      .split('\n')
-      .map((l) => l.trimEnd())
-      .filter((l) => l.trim().length > 0);
-    if (lines.length === 0) continue;
+    const rawLines = block.split('\n').map((l) => l.trimEnd());
+    if (rawLines.every((l) => l.trim().length === 0)) continue;
 
     const fields: Record<string, string> = {};
     let currentKey: string | null = null;
+    let pendingBlankLine = false;
+    const preserveBlankLineKeys = new Set([
+      'caption',
+      'legenda',
+      'description',
+      'descricao',
+      'descrição',
+      'text',
+      'texto',
+    ]);
 
-    for (const line of lines) {
+    for (const line of rawLines) {
+      if (line.trim().length === 0) {
+        if (currentKey && preserveBlankLineKeys.has(currentKey) && fields[currentKey]) {
+          pendingBlankLine = true;
+        }
+        continue;
+      }
+
       const match = line.match(/^([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
       const candidateKey = match ? match[1].trim().toLowerCase() : '';
       if (match && POST_KNOWN_KEYS.has(candidateKey)) {
         currentKey = candidateKey;
+        pendingBlankLine = false;
         fields[currentKey] = match[2].trim();
       } else if (currentKey) {
-        fields[currentKey] = `${fields[currentKey]}\n${line.trim()}`.trim();
+        const separator = pendingBlankLine ? '\n\n' : '\n';
+        fields[currentKey] = fields[currentKey]
+          ? `${fields[currentKey]}${separator}${line.trim()}`
+          : line.trim();
+        pendingBlankLine = false;
       }
+    }
+
+    for (const key of Object.keys(fields)) {
+      fields[key] = fields[key].trim();
     }
 
     if (Object.keys(fields).length > 0) {

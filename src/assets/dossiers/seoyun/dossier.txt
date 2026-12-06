@@ -2,7 +2,7 @@ id: seoyun
 name: Han Seoyun
 age: 22
 role: Photography Senior · Party Guest
-residence: Campus Flats · North Wing (Bldg A)
+residence: Dorm 400 · North Wing
 attendedParty: true
 status: alive
 alibi: Brought a Polaroid camera to Dohyeon's villa; left with upperclassmen at 01:30 via the main avenue.
@@ -19,4 +19,4 @@ text: Turned in four Polaroids taken between 23:30 and 00:45; edges show crowded
 chapter: 4
 time: Oct 25 · 15:00
 title: Campus Darkroom Closure
-text: Gyeong-gwan University locked the evening studio and darkroom wing in Campus Flats vicinity; Seoyun stayed in Bldg A all Sunday.
+text: Gyeong-gwan University locked the evening studio and darkroom wing in the Dorm 400 vicinity; Seoyun stayed in Dorm 400 all Sunday.

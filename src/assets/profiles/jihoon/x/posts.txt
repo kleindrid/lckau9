@@ -2,6 +2,14 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 13
+Time: 14m
+Likes: 28
+Reposts: 3
+Image: none
+Text: They actually caught him. Hyukkyu is safe and recovering, and Suhwan is finally home. Doesn't erase the last few weeks or bring back everyone we lost, but at least it's over. Rest in peace to Dohyeon, Minhyung, Moon, and every single victim. 🤍
+
+---
 Chapter: 12
 Time: 9m
 Likes: 13

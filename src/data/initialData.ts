@@ -27,7 +27,6 @@ import {
   WhatsAppChat,
   WhatsAppMessage,
 } from '../types/phone';
-import jihoonDinnerImg from '../assets/images/jihoon_suhwan_dinner_1795549583832.jpg';
 import { resolveAssetUrl } from '../utils/assets';
 import {
   loadChatsForChapter,
@@ -91,118 +90,92 @@ export const CHAPTERS: ChapterInfo[] = [
   {
     id: 1,
     code: 'Chapter 01',
-    title: 'Undercover at the Dorm',
+    title: 'Day 01',
     subtitle: 'Thursday, October 22 · Unlocked',
-    summary:
-      'Detective Lee Sanghyeok arrives in the city and goes undercover as a quiet university student in Dorm 304 to observe the residents following the September 20 AllStar band garage murders and the vault breach.',
     unlocked: true,
   },
   {
     id: 2,
     code: 'Chapter 02',
-    title: 'Day 02 — Morning After',
+    title: 'Day 02',
     subtitle: 'Friday, October 23 · Unlocked',
-    summary:
-      'Day 2 begins in Dorm 304. Hyunjun texts anxiously about a routine trip to the grocery market while precinct files tie the stolen costume to Dohyeon’s circle.',
     unlocked: true,
   },
   {
     id: 3,
     code: 'Chapter 03',
-    title: 'Day 03 — After the Party',
+    title: 'Day 03',
     subtitle: 'Saturday, October 24 · Unlocked',
-    summary:
-      'Morning breaks after Dohyeon’s party to devastating news: a young resident has been found dead in the woods nearby. Everyone at the party faces precinct questioning.',
     unlocked: true,
   },
   {
     id: 4,
     code: 'Chapter 04',
-    title: 'Day 04 — Silence at the Station',
+    title: 'Day 04',
     subtitle: 'Sunday, October 25 · Unlocked',
-    summary:
-      'Pre-dawn tragedy strikes the precinct as the Chief Lieutenant and his wife are murdered at home and every electronic device—including the party footage—is destroyed.',
     unlocked: true,
   },
   {
     id: 5,
     code: 'Chapter 05',
-    title: 'Day 05 — A Voice in the Dark',
+    title: 'Day 05',
     subtitle: 'Sunday, October 25 · Afternoon · Unlocked',
-    summary:
-      'Inside Dorm 304, Sanghyeok weighs the unknown number’s offer to meet at a safe spot while Inspector Kang reveals who his trusted protégé really is.',
     unlocked: true,
   },
   {
     id: 6,
     code: 'Chapter 06',
-    title: 'Day 06 — Precinct Breach',
-    subtitle: 'Monday, October 26 · Morning · Unlocked',
-    summary:
-      'Morning breaks to an urgent precinct call from Inspector Kang as Dohyeon storms the station using his father’s badge, followed by alarming news from Hyunjun.',
+    title: 'Day 06',
+    subtitle: 'Monday, October 26',
     unlocked: true,
   },
   {
     id: 7,
     code: 'Chapter 07',
-    title: 'Day 07 — The Survivor’s Voice',
-    subtitle: 'Tuesday, October 27 · Morning · Unlocked',
-    summary:
-      'During morning class at 10:00 AM, Inspector Kang sends an urgent email asking if Sanghyeok can listen privately—followed by a harrowing audio statement from Ryu Minseok.',
+    title: 'Day 07',
+    subtitle: 'Tuesday, October 27',
     unlocked: true,
   },
   {
     id: 8,
     code: 'Chapter 08',
-    title: 'Day 08 — Caught on Tape',
-    subtitle: 'Wednesday, October 28 · Morning · Unlocked',
-    summary:
-      'After reviewing overnight CCTV footage at the precinct until sunrise, Sanghyeok logs every timeline gap in his journal before morning messages and breaking campus news shatter the day.',
+    title: 'Day 08',
+    subtitle: 'Wednesday, October 28',
     unlocked: true,
   },
   {
     id: 9,
     code: 'Chapter 09',
-    title: 'Day 09 — Dormitory Watch',
-    subtitle: 'Thursday, October 29 · Morning · Unlocked',
-    summary:
-      "Inspector Kang replies with what forensics actually recovered from Lee Minhyung's body—while police guards begin patrolling the campus dormitories outside Dorm 304.",
+    title: 'Day 09',
+    subtitle: 'Thursday, October 29',
     unlocked: true,
   },
   {
     id: 10,
     code: 'Chapter 10',
-    title: 'Day 10 — Room 02 Interrogation',
-    subtitle: 'Friday, October 30 · 03:42 AM · Unlocked',
-    summary:
-      'At 03:42 AM inside Central Precinct Interview Room 02, Hyunjun, Sanghyeok, and Jinseong clash under questioning—until an officer returns from searching Dorm 304.',
+    title: 'Day 10',
+    subtitle: 'Friday, October 30',
     unlocked: true,
   },
   {
     id: 11,
     code: 'Chapter 11',
-    title: 'Day 11 — Stolen Signal',
-    subtitle: 'Saturday, October 31 · 10:54 AM · Unlocked',
-    summary:
-      "A morning ping from the cloned Spy app intercepts Wooje frantically messaging Minseok about Suhwan's arrest—and an ambushed two-cruiser police transport that left three officers dead.",
+    title: 'Day 11',
+    subtitle: 'Saturday, October 31',
     unlocked: true,
   },
   {
     id: 12,
     code: 'Chapter 12',
-    title: 'Day 12 — Abandoned Cabin',
-    subtitle: 'Sunday, November 1 · 04:00 AM · Unlocked',
-    summary:
-      "At 04:00 AM on November 1st, Suhwan resurfaces on Minseok's WhatsApp from an abandoned cabin—confessing what happened during the transport ambush and why he suspects Mingyu.",
+    title: 'Day 12',
+    subtitle: 'Sunday, November 1',
     unlocked: true,
   },
   {
     id: 13,
     code: 'Chapter 13',
-    title: 'Day 13 — Empty Flat',
-    subtitle: 'Monday, November 2 · 00:15 · Unlocked',
-    summary:
-      "Minutes after Wangho's phone is crushed inside Siwoo's apartment, Sanghyeok arrives at an empty flat and messages Minseok at 00:15 on Monday, November 2—telling him to keep Suhwan talking.",
+    title: 'Day 13',
+    subtitle: 'Monday, November 2',
     unlocked: true,
   },
 ];
@@ -6308,6 +6281,191 @@ export const CH13_JOURNAL_AFTER_WOODS_SPLIT_ADDENDUM =
 
 export const CH13_JOURNAL_AFTER_NOV2_NEWS_ADDENDUM =
   "08:30 Update: Morning broadcasts across Gyeong-gwan confirmed the end of the nightmare. Our predawn operation at the brick kiln succeeded—Kim Hyukkyu was freed without serious injuries and remains under routine hospital observation. Inside the compound, Jaehyuk killed his own grandmother before sustaining gunshot wounds; he is currently being treated under heavy guard before standing trial. The reports briefly traced his grandmother's 2008 obsession and confirmed that the child lost in 2008 has finally returned home. The city-wide alert has been lifted, the murder mystery is officially closed, and Gyeong-gwan can finally begin returning to normal over the next few days.";
+
+export const CH13_MINSEOK_HOSPITAL_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-ms-ch13-hosp-1',
+    sender: 'me',
+    text: 'Minseok, how are things over at the hospital? How is Kyu doing?',
+    time: 'Monday, 13:00',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-2',
+    sender: 'them',
+    text: "he's physically okay, hyung... The doctors said nothing was severe.",
+    time: 'Monday, 13:01',
+    delayMs: 1700,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-3',
+    sender: 'them',
+    text: "he's talking quite a bit already, but you can tell how traumatized he is by everything that happened.",
+    time: 'Monday, 13:01',
+    delayMs: 2100,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-4',
+    sender: 'them',
+    text: 'and well... angry, too.',
+    time: 'Monday, 13:02',
+    delayMs: 1450,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-5',
+    sender: 'me',
+    text: 'Angry? About what happened at the kiln?',
+    time: 'Monday, 13:02',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-6',
+    sender: 'them',
+    text: 'no... at me.',
+    time: 'Monday, 13:03',
+    delayMs: 1350,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-7',
+    sender: 'them',
+    text: 'i told him now about Kwanghee... he was furious when he found out I kept his death a secret all this time.',
+    time: 'Monday, 13:03',
+    delayMs: 2250,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-8',
+    sender: 'me',
+    text: 'You just wanted to protect him while he was weak, Minseok. Give him some time to process it.',
+    time: 'Monday, 13:04',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-9',
+    sender: 'them',
+    text: 'i know... but it hurts hearing him mad at me.',
+    time: 'Monday, 13:04',
+    delayMs: 1650,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-10',
+    sender: 'them',
+    text: 'now that the dust settled and everything finally calmed down... reality is really setting in.',
+    time: 'Monday, 13:05',
+    delayMs: 2050,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-11',
+    sender: 'them',
+    text: "and i don't know... i feel terrible. i don't want to stay here, but i can't leave him alone.",
+    time: 'Monday, 13:05',
+    delayMs: 2000,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-12',
+    sender: 'me',
+    text: "Where's Jihoon?",
+    time: 'Monday, 13:06',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-13',
+    sender: 'them',
+    text: "he's on his way. he was with Wangho hyung and Suhwan.",
+    time: 'Monday, 13:06',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-14',
+    sender: 'me',
+    text: 'I see. Once he gets there and takes over, where do you want to go?',
+    time: 'Monday, 13:07',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-15',
+    sender: 'them',
+    text: "i don't know... i don't want to be alone, but i don't want to stay at the hospital either.",
+    time: 'Monday, 13:07',
+    delayMs: 1950,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-16',
+    sender: 'me',
+    text: 'Do you want me to take you somewhere? We can head out.',
+    time: 'Monday, 13:08',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-17',
+    sender: 'them',
+    text: "i don't know where to go...",
+    time: 'Monday, 13:08',
+    delayMs: 1550,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-18',
+    sender: 'me',
+    text: 'Do you want to go to the dorm to pack things up, or would you rather leave that to their family?',
+    time: 'Monday, 13:09',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-19',
+    sender: 'them',
+    text: "i can't even think about touching their stuff right now...",
+    time: 'Monday, 13:09',
+    delayMs: 1850,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-20',
+    sender: 'them',
+    text: "if i open that door and see everything left just the way they were... i think i'll completely break down.",
+    time: 'Monday, 13:10',
+    delayMs: 2200,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-21',
+    sender: 'me',
+    text: "That's alright. You don't have to go to the dorm if you can't handle it.",
+    time: 'Monday, 13:10',
+    read: true,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-22',
+    sender: 'me',
+    text: 'We can go somewhere quiet, just so you can get a breath of fresh air away from all this.',
+    time: 'Monday, 13:11',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-23',
+    sender: 'them',
+    text: 'thank you, hyung... really. feels like everything lost its meaning today.',
+    time: 'Monday, 13:11',
+    delayMs: 1950,
+  },
+  {
+    id: 'ms-sh-ch13-hosp-24',
+    sender: 'them',
+    text: 'we won, the case is over... but it feels like i lost half of myself along the way.',
+    time: 'Monday, 13:12',
+    delayMs: 2150,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-25',
+    sender: 'me',
+    text: "I know it hurts immensely, Minseok. You don't have to be strong all the time.",
+    time: 'Monday, 13:12',
+    read: true,
+  },
+  {
+    id: 'sh-ms-ch13-hosp-26',
+    sender: 'me',
+    text: "As soon as Jihoon arrives, I'll come pick you up. You won't be alone.",
+    time: 'Monday, 13:13',
+    read: true,
+  },
+];
 
 const CALL_LOGS_BY_CHAPTER: { chapter: number; log: CallLogItem }[] = [
   {

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { BookOpen, ChevronRight, Search } from 'lucide-react';
+import { BookOpen, ChevronRight, MoreHorizontal, Search, Sparkles } from 'lucide-react';
 import {
   AppId,
   JournalEntry,
@@ -287,105 +287,107 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
 
             {/* Single Row of 4 Apps Underneath */}
-            <div className="mt-6 grid grid-cols-4 gap-x-3">
+            <div className="mt-5 grid grid-cols-4 gap-x-3">
               {BOTTOM_ROW_APPS.map((app) => renderGridIcon(app))}
             </div>
 
-            {/* Installed Spy App Desktop Icon */}
-            {spyAppInstalled && (
-              <div className="mt-6 grid grid-cols-4 gap-x-3">
-                {renderGridIcon({ id: 'spy', label: 'Spy' })}
-              </div>
-            )}
+            {/* Starter Page Utility Row (+ Installed Spy App) */}
+            <div className="mt-5 grid grid-cols-4 gap-x-3">
+              {renderGridIcon({ id: 'recorder', label: 'Voice Memos' })}
+              {renderGridIcon({ id: 'files', label: 'Files' })}
+              {renderGridIcon({ id: 'narrations', label: 'Narrations' })}
+              {spyAppInstalled && renderGridIcon({ id: 'spy', label: 'Spy' })}
+            </div>
 
             {/* Breathing room above Search + Dock */}
             <div className="flex-1" />
           </div>
 
-          {/* PAGE 2: Large Journal Widget */}
+          {/* PAGE 2: Apple Journal Widget */}
           <div className="flex h-full w-1/2 shrink-0 flex-col justify-between gap-3 px-5 pt-1 pb-2">
             <button
               type="button"
               onClick={() => safeOpenApp('journal')}
-              className="flex min-h-0 w-full flex-1 flex-col justify-between overflow-hidden rounded-[26px] border border-emerald-200/15 bg-[#13211e]/92 p-4 text-left shadow-2xl backdrop-blur-2xl transition-transform active:scale-[0.985]"
+              className="flex min-h-0 w-full flex-1 flex-col justify-between overflow-hidden rounded-[26px] border border-indigo-200/15 bg-[#1b1926]/95 p-3.5 text-left shadow-2xl backdrop-blur-2xl transition-transform active:scale-[0.985]"
             >
-              <div className="min-h-0">
-                {/* Header */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
-                      <BookOpen className="h-4 w-4" />
+              <div className="flex min-h-0 flex-1 flex-col">
+                {/* Widget Header */}
+                <div className="flex items-center justify-between pb-2.5">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5e5ce6]/25 text-[#a5a2ff]">
+                      <BookOpen className="h-3.5 w-3.5" />
                     </div>
                     <div>
-                      <p className="text-[12px] font-bold tracking-wider text-emerald-300 uppercase">
+                      <p className="text-[12.5px] font-bold tracking-tight text-white leading-tight">
                         Journal
                       </p>
-                      <p className="text-[11px] text-zinc-400">
-                        Lee Sanghyeok · Case Log
+                      <p className="text-[10.5px] text-[#9895aa]">
+                        All Entries · Sanghyeok
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-lg border border-emerald-300/20 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-200 tabular-nums">
-                    Ch. 0{chapterNumber}
+                  <span className="rounded-full border border-indigo-300/20 bg-[#5e5ce6]/20 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#c7c5ff] tabular-nums">
+                    Ch. {String(chapterNumber).padStart(2, '0')}
                   </span>
                 </div>
 
-                {/* Featured Latest Entry */}
+                {/* Featured Latest Entry Card (Apple Journal white card) */}
                 {latestJournal ? (
-                  <div className="mt-2.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-emerald-300/90">
-                      <span>{latestJournal.date}</span>
-                      <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10.5px] text-emerald-200">
-                        {latestJournal.mood}
-                      </span>
+                  <div className="flex min-h-0 flex-1 flex-col justify-between rounded-[18px] bg-white p-3.5 text-[#111827] shadow-[0_4px_14px_rgba(0,0,0,0.22)]">
+                    <div className="min-h-0">
+                      <h2 className="line-clamp-2 text-[15px] leading-snug font-bold text-[#111827]">
+                        {latestJournal.title}
+                      </h2>
+                      <p className="mt-1.5 line-clamp-4 text-[12.5px] leading-[1.45] text-[#3a3a44]">
+                        {latestJournal.body}
+                      </p>
                     </div>
-                    <h2 className="mt-1 text-[16px] leading-snug font-bold text-[#f5efe0]">
-                      {latestJournal.title}
-                    </h2>
-                    <p className="mt-1.5 line-clamp-4 text-[13px] leading-relaxed text-[#f5efe0]/85">
-                      {latestJournal.body}
-                    </p>
+
+                    <div className="mt-2.5 flex items-center justify-between border-t border-black/[0.06] pt-2">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#e9e8ff] text-[#5e5ce6]">
+                          <Sparkles className="h-2.5 w-2.5" />
+                        </span>
+                        <span className="truncate text-[11px] font-medium text-[#7c7c8a]">
+                          {latestJournal.date} · {latestJournal.mood}
+                        </span>
+                      </div>
+                      <MoreHorizontal className="h-3.5 w-3.5 shrink-0 text-[#9ca3af]" />
+                    </div>
                   </div>
                 ) : (
-                  <p className="mt-4 text-[13px] text-zinc-400">
-                    No journal entries yet.
-                  </p>
+                  <div className="flex flex-1 items-center justify-center rounded-[18px] bg-white/[0.06] p-4">
+                    <p className="text-[13px] text-[#9895aa]">
+                      No journal entries yet.
+                    </p>
+                  </div>
                 )}
               </div>
 
               {/* Previous Entry + Footer */}
-              <div className="mt-2.5 shrink-0 space-y-2 border-t border-white/10 pt-2.5">
+              <div className="mt-2.5 shrink-0 space-y-2 pt-0.5">
                 {earlierJournals.length > 0 && (
                   <div className="space-y-1">
                     {earlierJournals.map((entry) => (
                       <div
                         key={entry.id}
-                        className="flex items-center justify-between gap-2 rounded-xl bg-black/25 px-3 py-1.5 text-[11.5px]"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.06] px-3 py-1.5 text-[11px]"
                       >
-                        <span className="truncate font-medium text-[#f5efe0]/80">
+                        <span className="truncate font-medium text-[#eceaf4]/85">
                           {entry.title}
                         </span>
-                        <span className="shrink-0 text-zinc-400">{entry.date}</span>
+                        <span className="shrink-0 text-[#9895aa]">{entry.date}</span>
                       </div>
                     ))}
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-[11.5px] font-semibold text-emerald-300">
-                  <span>Tap to open Journal ({journalEntries.length})</span>
+                <div className="flex items-center justify-between px-0.5 text-[11.5px] font-semibold text-[#b4b1ff]">
+                  <span>All Entries ({journalEntries.length})</span>
                   <ChevronRight className="h-4 w-4" />
                 </div>
               </div>
             </button>
-
-            <div className="grid shrink-0 grid-cols-4 gap-x-3 gap-y-2.5 pt-1">
-              {renderGridIcon({ id: 'recorder', label: 'Voice Memos' })}
-              {dossiersUnlocked &&
-                renderGridIcon({ id: 'dossiers', label: 'Case Files' })}
-              {renderGridIcon({ id: 'narrations', label: 'Narrations' })}
-              {savedPdfDownloaded &&
-                renderGridIcon({ id: 'pdfs', label: 'PDFs' })}
-            </div>
           </div>
         </motion.div>
       </div>

@@ -44,6 +44,7 @@ interface WhatsAppAppProps {
   onOpenSpyApp?: () => void;
   readOnly?: boolean;
   readOnlyNotice?: string;
+  theme?: 'dark' | 'light';
 }
 
 const GROUP_SENDER_COLORS: Record<string, string> = {
@@ -78,14 +79,50 @@ const GROUP_COLOR_FALLBACKS = [
   '#a3e635',
 ];
 
-function getGroupSenderColor(senderName: string): string {
+const GROUP_SENDER_COLORS_LIGHT: Record<string, string> = {
+  hyunjun: '#0284c7',
+  moon: '#b45309',
+  'lee minhyung': '#db2777',
+  minhyung: '#db2777',
+  dohyeon: '#9333ea',
+  siwoo: '#e11d48',
+  jaehyuck: '#059669',
+  jaehyuk: '#059669',
+  wangho: '#4f46e5',
+  kyu: '#0d9488',
+  jihoon: '#7c3aed',
+  minseok: '#ca8a04',
+  mingyu: '#2563eb',
+  wooje: '#c026d3',
+  suhwan: '#16a34a',
+  kwanghee: '#ea580c',
+};
+
+const GROUP_COLOR_FALLBACKS_LIGHT = [
+  '#0284c7',
+  '#b45309',
+  '#db2777',
+  '#9333ea',
+  '#059669',
+  '#ea580c',
+  '#4f46e5',
+  '#0d9488',
+  '#e11d48',
+  '#16a34a',
+];
+
+function getGroupSenderColor(senderName: string, isLight = false): string {
   const key = senderName.trim().toLowerCase();
-  if (GROUP_SENDER_COLORS[key]) return GROUP_SENDER_COLORS[key];
+  if (isLight && GROUP_SENDER_COLORS_LIGHT[key]) {
+    return GROUP_SENDER_COLORS_LIGHT[key];
+  }
+  if (!isLight && GROUP_SENDER_COLORS[key]) return GROUP_SENDER_COLORS[key];
   let hash = 0;
   for (let i = 0; i < key.length; i += 1) {
     hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
   }
-  return GROUP_COLOR_FALLBACKS[hash % GROUP_COLOR_FALLBACKS.length];
+  const palette = isLight ? GROUP_COLOR_FALLBACKS_LIGHT : GROUP_COLOR_FALLBACKS;
+  return palette[hash % palette.length];
 }
 
 const VOICE_WAVEFORM_BARS = [
@@ -112,6 +149,7 @@ const VoiceMessageBubble: React.FC<{
   avatarUrl?: string;
   senderInitial: string;
   isMe: boolean;
+  isLight?: boolean;
 }> = ({
   durationLabel,
   durationSeconds,
@@ -119,6 +157,7 @@ const VoiceMessageBubble: React.FC<{
   avatarUrl,
   senderInitial,
   isMe,
+  isLight = false,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -154,7 +193,11 @@ const VoiceMessageBubble: React.FC<{
           type="button"
           onClick={() => setIsPlaying((prev) => !prev)}
           aria-label={isPlaying ? 'Pause voice message' : 'Play voice message'}
-          className="flex h-8 w-7 shrink-0 items-center justify-center rounded-full text-[#aebac1] transition-colors hover:text-white active:scale-95"
+          className={`flex h-8 w-7 shrink-0 items-center justify-center rounded-full transition-colors active:scale-95 ${
+            isLight
+              ? 'text-[#54656f] hover:text-[#111b21]'
+              : 'text-[#aebac1] hover:text-white'
+          }`}
         >
           {isPlaying ? (
             <Pause className="h-5 w-5 fill-current" />
@@ -182,26 +225,44 @@ const VoiceMessageBubble: React.FC<{
                 <span
                   key={idx}
                   className={`w-[2px] flex-1 rounded-full transition-colors ${
-                    isPlayed ? 'bg-[#53bdeb]' : 'bg-[#667781]'
+                    isPlayed
+                      ? isLight
+                        ? 'bg-[#34b7f1]'
+                        : 'bg-[#53bdeb]'
+                      : isLight
+                      ? 'bg-[#b3c0c7]'
+                      : 'bg-[#667781]'
                   }`}
                   style={{ height: `${height}px` }}
                 />
               );
             })}
             <span
-              className="pointer-events-none absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#53bdeb] shadow-[0_0_6px_rgba(83,189,235,0.65)] transition-[left] duration-150"
+              className={`pointer-events-none absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full transition-[left] duration-150 ${
+                isLight
+                  ? 'bg-[#34b7f1] shadow-[0_0_6px_rgba(52,183,241,0.5)]'
+                  : 'bg-[#53bdeb] shadow-[0_0_6px_rgba(83,189,235,0.65)]'
+              }`}
               style={{
                 left: `calc(${Math.min(96, progress * 100)}% - 4px)`,
               }}
             />
           </div>
-          <div className="mt-0.5 flex items-center justify-between text-[11px] leading-none text-[#8696a0] tabular-nums">
+          <div
+            className={`mt-0.5 flex items-center justify-between text-[11px] leading-none tabular-nums ${
+              isLight ? 'text-[#667781]' : 'text-[#8696a0]'
+            }`}
+          >
             <span>{displayTime}</span>
           </div>
         </div>
 
         <div className="relative h-11 w-11 shrink-0">
-          <div className="h-11 w-11 overflow-hidden rounded-full bg-[#2a3942]">
+          <div
+            className={`h-11 w-11 overflow-hidden rounded-full ${
+              isLight ? 'bg-[#dfe5e7]' : 'bg-[#2a3942]'
+            }`}
+          >
             {avatarUrl ? (
               <img
                 src={avatarUrl}
@@ -209,31 +270,51 @@ const VoiceMessageBubble: React.FC<{
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-[14px] font-semibold text-white">
+              <div
+                className={`flex h-full w-full items-center justify-center text-[14px] font-semibold ${
+                  isLight ? 'text-[#54656f]' : 'text-white'
+                }`}
+              >
                 {senderInitial}
               </div>
             )}
           </div>
           <span
             className={`absolute -bottom-0.5 -left-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 ${
-              isMe
+              isLight
+                ? isMe
+                  ? 'border-[#d9fdd3] bg-[#d9fdd3]'
+                  : 'border-white bg-white'
+                : isMe
                 ? 'border-[#005c4b] bg-[#005c4b]'
                 : 'border-[#202c33] bg-[#202c33]'
             }`}
           >
-            <Mic className="h-3.5 w-3.5 text-[#53bdeb]" />
+            <Mic className={`h-3.5 w-3.5 ${isLight ? 'text-[#34b7f1]' : 'text-[#53bdeb]'}`} />
           </span>
         </div>
       </div>
 
-      <div className="mt-2 border-t border-white/10 pt-2">
+      <div
+        className={`mt-2 border-t pt-2 ${
+          isLight ? 'border-black/[0.08]' : 'border-white/10'
+        }`}
+      >
         <button
           type="button"
           onClick={() => setTranscriptOpen((prev) => !prev)}
-          className="flex w-full items-center justify-between gap-2 text-left text-[11px] font-medium text-[#8696a0] transition-colors hover:text-zinc-200"
+          className={`flex w-full items-center justify-between gap-2 text-left text-[11px] font-medium transition-colors ${
+            isLight
+              ? 'text-[#667781] hover:text-[#111b21]'
+              : 'text-[#8696a0] hover:text-zinc-200'
+          }`}
         >
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#53bdeb]" />
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                isLight ? 'bg-[#34b7f1]' : 'bg-[#53bdeb]'
+              }`}
+            />
             <span>Voice transcript</span>
           </span>
           {transcriptOpen ? (
@@ -243,7 +324,11 @@ const VoiceMessageBubble: React.FC<{
           )}
         </button>
         {transcriptOpen && (
-          <p className="mt-1.5 select-text text-[12.8px] leading-[1.45] whitespace-pre-wrap break-words text-[#e9edef]/95">
+          <p
+            className={`mt-1.5 select-text text-[12.8px] leading-[1.45] whitespace-pre-wrap break-words ${
+              isLight ? 'text-[#111b21]' : 'text-[#e9edef]/95'
+            }`}
+          >
             {transcription}
           </p>
         )}
@@ -269,7 +354,9 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
   onOpenSpyApp,
   readOnly = false,
   readOnlyNotice,
+  theme = 'dark',
 }) => {
+  const isLight = theme === 'light';
   const [draft, setDraft] = useState('');
   const [isAutoTyping, setIsAutoTyping] = useState(false);
   const [isPressingSend, setIsPressingSend] = useState(false);
@@ -460,11 +547,23 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
 
   if (!activeChat) {
     return (
-      <div className="flex h-full flex-col bg-[#0b141a] pt-[90px] pb-6 text-white">
-        <div className="border-b border-white/10 px-4 pb-3">
+      <div
+        className={`flex h-full flex-col pt-[90px] pb-6 ${
+          isLight ? 'bg-white text-[#111b21]' : 'bg-[#0b141a] text-white'
+        }`}
+      >
+        <div
+          className={`border-b px-4 pb-3 ${
+            isLight ? 'border-black/[0.07]' : 'border-white/10'
+          }`}
+        >
           <h1 className="text-[26px] font-bold tracking-tight">Chats</h1>
         </div>
-        <div className="no-scrollbar flex-1 divide-y divide-white/5 overflow-y-auto">
+        <div
+          className={`no-scrollbar flex-1 divide-y overflow-y-auto ${
+            isLight ? 'divide-black/[0.06]' : 'divide-white/5'
+          }`}
+        >
           {chats.map((chat) => {
             const last = chat.messages[chat.messages.length - 1];
             return (
@@ -472,9 +571,17 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                 key={chat.id}
                 type="button"
                 onClick={() => onSelectChat(chat.id)}
-                className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors hover:bg-white/5"
+                className={`flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors ${
+                  isLight ? 'hover:bg-black/[0.03]' : 'hover:bg-white/5'
+                }`}
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#2a3942] text-[16px] font-semibold uppercase text-white/80">
+                <div
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full text-[16px] font-semibold uppercase ${
+                    isLight
+                      ? 'bg-[#dfe5e7] text-[#54656f]'
+                      : 'bg-[#2a3942] text-white/80'
+                  }`}
+                >
                   {chat.avatarUrl ? (
                     <img
                       src={chat.avatarUrl}
@@ -487,11 +594,19 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[15px] font-semibold text-white">
+                    <span
+                      className={`text-[15px] font-semibold ${
+                        isLight ? 'text-[#111b21]' : 'text-white'
+                      }`}
+                    >
                       {chat.name}
                     </span>
                     {chat.lastTime && (
-                      <span className="text-[11.5px] text-zinc-400">
+                      <span
+                        className={`text-[11.5px] ${
+                          isLight ? 'text-[#667781]' : 'text-zinc-400'
+                        }`}
+                      >
                         {chat.lastTime}
                       </span>
                     )}
@@ -499,7 +614,13 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                   <div className="mt-0.5 flex items-center justify-between gap-2">
                     <p
                       className={`truncate text-[13px] ${
-                        chat.isTyping ? 'font-medium text-emerald-400' : 'text-zinc-400'
+                        chat.isTyping
+                          ? isLight
+                            ? 'font-medium text-[#00a884]'
+                            : 'font-medium text-emerald-400'
+                          : isLight
+                          ? 'text-[#667781]'
+                          : 'text-zinc-400'
                       }`}
                     >
                       {chat.isTyping
@@ -508,7 +629,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                         ? last.media?.type === 'live-location'
                           ? (
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="h-3 w-3 shrink-0 text-emerald-400" />
+                              <MapPin
+                                className={`h-3 w-3 shrink-0 ${
+                                  isLight ? 'text-[#00a884]' : 'text-emerald-400'
+                                }`}
+                              />
                               <span>
                                 {last.senderName ? `${last.senderName}: ` : ''}
                                 {last.media.durationLabel}
@@ -518,7 +643,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                           : last.media?.type === 'voice-message'
                           ? (
                             <span className="inline-flex items-center gap-1">
-                              <Mic className="h-3 w-3 shrink-0 text-[#53bdeb]" />
+                              <Mic
+                                className={`h-3 w-3 shrink-0 ${
+                                  isLight ? 'text-[#34b7f1]' : 'text-[#53bdeb]'
+                                }`}
+                              />
                               <span>
                                 {last.senderName ? `${last.senderName}: ` : ''}
                                 Voice message ({last.media.durationLabel})
@@ -530,7 +659,9 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                             <>
                               <span
                                 className="font-semibold"
-                                style={{ color: getGroupSenderColor(last.senderName) }}
+                                style={{
+                                  color: getGroupSenderColor(last.senderName, isLight),
+                                }}
                               >
                                 {last.senderName}:
                               </span>{' '}
@@ -541,7 +672,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                         : chat.subtitle}
                     </p>
                     {chat.unread > 0 && (
-                      <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#25d366] px-1.5 text-[11px] font-bold text-[#0b141a]">
+                      <span
+                        className={`flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#25d366] px-1.5 text-[11px] font-bold ${
+                          isLight ? 'text-white' : 'text-[#0b141a]'
+                        }`}
+                      >
                         {chat.unread}
                       </span>
                     )}
@@ -556,9 +691,19 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
   }
 
   return (
-    <div className="relative flex h-full flex-col bg-[#0b141a] pt-[90px] pb-5 text-white">
+    <div
+      className={`relative flex h-full flex-col pt-[90px] pb-5 ${
+        isLight ? 'bg-[#efeae2] text-[#111b21]' : 'bg-[#0b141a] text-white'
+      }`}
+    >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#111b21] px-2.5 py-2.5">
+      <div
+        className={`flex items-center justify-between gap-2 border-b px-2.5 py-2.5 ${
+          isLight
+            ? 'border-black/[0.08] bg-[#f7f7f7]/95 backdrop-blur-md'
+            : 'border-white/10 bg-[#111b21]'
+        }`}
+      >
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
             type="button"
@@ -567,12 +712,20 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
               onSelectChat(null);
             }}
             aria-label="Back to chats"
-            className="flex h-9 w-8 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/10"
+            className={`flex h-9 w-8 shrink-0 items-center justify-center rounded-lg ${
+              isLight
+                ? 'text-[#111b21]/85 hover:bg-black/5'
+                : 'text-white/85 hover:bg-white/10'
+            }`}
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
 
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#2a3942] text-[13px] font-semibold">
+          <div
+            className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-[13px] font-semibold ${
+              isLight ? 'bg-[#dfe5e7] text-[#54656f]' : 'bg-[#2a3942]'
+            }`}
+          >
             {activeChat.avatarUrl ? (
               <img
                 src={activeChat.avatarUrl}
@@ -584,12 +737,22 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
             )}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[15px] font-semibold leading-tight text-white">
+            <p
+              className={`truncate text-[15px] font-semibold leading-tight ${
+                isLight ? 'text-[#111b21]' : 'text-white'
+              }`}
+            >
               {activeChat.name}
             </p>
             <p
               className={`truncate text-[11px] ${
-                isPeerTypingReply ? 'font-medium text-emerald-400' : 'text-zinc-400'
+                isPeerTypingReply
+                  ? isLight
+                    ? 'font-medium text-[#00a884]'
+                    : 'font-medium text-emerald-400'
+                  : isLight
+                  ? 'text-[#667781]'
+                  : 'text-zinc-400'
               }`}
             >
               {isPeerTypingReply ? 'typing...' : activeChat.subtitle}
@@ -609,7 +772,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
               }}
               aria-label="Skip remaining messages"
               title="Show all messages without waiting"
-              className="flex h-9 items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 text-[11.5px] font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25 active:scale-95"
+              className={`flex h-9 items-center gap-1 rounded-lg border px-2.5 text-[11.5px] font-semibold transition-colors active:scale-95 ${
+                isLight
+                  ? 'border-emerald-600/30 bg-emerald-500/12 text-emerald-700 hover:bg-emerald-500/20'
+                  : 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+              }`}
             >
               <FastForward className="h-3.5 w-3.5" />
               <span>Skip</span>
@@ -620,7 +787,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
               type="button"
               onClick={() => onStartCall(activeChat.name, activeChat.number)}
               aria-label={`Call ${activeChat.name}`}
-              className="flex h-9 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#1d272d] text-white/90 transition-colors hover:bg-[#27343c]"
+              className={`flex h-9 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                isLight
+                  ? 'border-black/10 bg-white text-[#111b21] hover:bg-zinc-100'
+                  : 'border-white/10 bg-[#1d272d] text-white/90 hover:bg-[#27343c]'
+              }`}
             >
               <Phone className="h-4 w-4" />
             </button>
@@ -632,14 +803,21 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
       <div
         className="no-scrollbar min-h-0 flex-1 space-y-2 overflow-y-auto px-3 pt-3 pb-5"
         style={{
-          backgroundImage:
-            'radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0)',
+          backgroundImage: isLight
+            ? 'radial-gradient(rgba(17,27,33,0.06) 1px, transparent 0)'
+            : 'radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0)',
           backgroundSize: '18px 18px',
         }}
       >
         {activeChat.messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <div className="rounded-2xl border border-white/10 bg-[#111b21]/90 px-4 py-3 text-[12.5px] leading-relaxed text-zinc-400">
+            <div
+              className={`rounded-2xl border px-4 py-3 text-[12.5px] leading-relaxed ${
+                isLight
+                  ? 'border-black/10 bg-white/90 text-[#54656f]'
+                  : 'border-white/10 bg-[#111b21]/90 text-zinc-400'
+              }`}
+            >
               No messages in this chat yet. Messages are end-to-end encrypted.
             </div>
           </div>
@@ -656,7 +834,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
               >
                 <div
                   className={`relative max-w-[84%] rounded-[14px] px-3 py-2 text-[14px] leading-[1.38] shadow-sm ${
-                    isMe
+                    isLight
+                      ? isMe
+                        ? 'rounded-tr-[4px] bg-[#d9fdd3] text-[#111b21]'
+                        : 'rounded-tl-[4px] bg-white text-[#111b21]'
+                      : isMe
                       ? 'rounded-tr-[4px] bg-[#005c4b] text-[#e9edef]'
                       : 'rounded-tl-[4px] bg-[#202c33] text-[#e9edef]'
                   }`}
@@ -664,7 +846,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                   {!isMe && msg.senderName && (
                     <p
                       className="mb-0.5 text-[11.5px] font-bold"
-                      style={{ color: getGroupSenderColor(msg.senderName) }}
+                      style={{ color: getGroupSenderColor(msg.senderName, isLight) }}
                     >
                       {msg.senderName}
                     </p>
@@ -673,43 +855,87 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenDossiers?.()}
-                      className="mb-1.5 flex w-full items-center gap-2.5 rounded-xl border border-white/15 bg-black/35 p-2.5 text-left transition-colors hover:bg-black/50"
+                      className={`mb-1.5 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors ${
+                        isLight
+                          ? 'border-black/10 bg-black/[0.04] hover:bg-black/[0.07]'
+                          : 'border-white/15 bg-black/35 hover:bg-black/50'
+                      }`}
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300">
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                          isLight
+                            ? 'bg-blue-500/15 text-blue-600'
+                            : 'bg-blue-500/20 text-blue-300'
+                        }`}
+                      >
                         <FileText className="h-4.5 w-4.5" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[12.5px] font-semibold text-white">
+                        <p
+                          className={`truncate text-[12.5px] font-semibold ${
+                            isLight ? 'text-[#111b21]' : 'text-white'
+                          }`}
+                        >
                           {msg.attachment.title}
                         </p>
-                        <p className="truncate text-[11px] text-zinc-400">
+                        <p
+                          className={`truncate text-[11px] ${
+                            isLight ? 'text-[#54656f]' : 'text-zinc-400'
+                          }`}
+                        >
                           {msg.attachment.subtitle}
                         </p>
                       </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-blue-300" />
+                      <ChevronRight
+                        className={`h-4 w-4 shrink-0 ${
+                          isLight ? 'text-blue-600' : 'text-blue-300'
+                        }`}
+                      />
                     </button>
                   )}
                   {msg.pdfAttachment && (
                     <button
                       type="button"
                       onClick={() => onOpenPdfDocument?.(msg.pdfAttachment!.id)}
-                      className="mb-1.5 flex w-full items-center gap-2.5 rounded-xl border border-red-400/25 bg-black/35 p-2.5 text-left transition-colors hover:bg-black/50"
+                      className={`mb-1.5 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors ${
+                        isLight
+                          ? 'border-red-500/20 bg-red-500/[0.06] hover:bg-red-500/[0.1]'
+                          : 'border-red-400/25 bg-black/35 hover:bg-black/50'
+                      }`}
                     >
-                      <div className="flex h-10 w-9 shrink-0 flex-col items-center justify-center rounded-lg bg-red-500/20 text-red-300">
+                      <div
+                        className={`flex h-10 w-9 shrink-0 flex-col items-center justify-center rounded-lg ${
+                          isLight
+                            ? 'bg-red-500/15 text-red-600'
+                            : 'bg-red-500/20 text-red-300'
+                        }`}
+                      >
                         <FileText className="h-4 w-4" />
                         <span className="mt-0.5 text-[8px] font-bold tracking-wider uppercase">
                           PDF
                         </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[12.5px] font-semibold text-white">
+                        <p
+                          className={`truncate text-[12.5px] font-semibold ${
+                            isLight ? 'text-[#111b21]' : 'text-white'
+                          }`}
+                        >
                           {msg.pdfAttachment.title}
                         </p>
-                        <p className="truncate text-[11px] text-zinc-400">
+                        <p
+                          className={`truncate text-[11px] ${
+                            isLight ? 'text-[#54656f]' : 'text-zinc-400'
+                          }`}
+                        >
                           {msg.pdfAttachment.subtitle}
                         </p>
                       </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-red-300" />
+                      <ChevronRight
+                        className={`h-4 w-4 shrink-0 ${
+                          isLight ? 'text-red-600' : 'text-red-300'
+                        }`}
+                      />
                     </button>
                   )}
                   {msg.media?.type === 'app' && (
@@ -723,7 +949,9 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                         }
                       }}
                       className={`mb-1.5 flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors ${
-                        spyAppInstalled
+                        isLight
+                          ? 'border-emerald-600/25 bg-emerald-500/10 hover:bg-emerald-500/15'
+                          : spyAppInstalled
                           ? 'border-emerald-400/35 bg-emerald-950/45 hover:bg-emerald-950/65'
                           : 'border-emerald-500/25 bg-black/40 hover:bg-black/60'
                       }`}
@@ -732,15 +960,29 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                         <Eye className="h-5 w-5" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-bold text-white">
+                        <p
+                          className={`truncate text-[13px] font-bold ${
+                            isLight ? 'text-[#111b21]' : 'text-white'
+                          }`}
+                        >
                           {msg.media.name}
                         </p>
-                        <p className="truncate text-[11px] text-zinc-400">
+                        <p
+                          className={`truncate text-[11px] ${
+                            isLight ? 'text-[#54656f]' : 'text-zinc-400'
+                          }`}
+                        >
                           {msg.media.subtitle}
                         </p>
                         <p
                           className={`mt-0.5 inline-flex items-center gap-1 text-[10.5px] font-semibold ${
-                            spyAppInstalled ? 'text-emerald-300' : 'text-sky-300'
+                            spyAppInstalled
+                              ? isLight
+                                ? 'text-emerald-700'
+                                : 'text-emerald-300'
+                              : isLight
+                              ? 'text-sky-700'
+                              : 'text-sky-300'
                           }`}
                         >
                           {spyAppInstalled ? (
@@ -756,7 +998,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                           )}
                         </p>
                       </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-emerald-300" />
+                      <ChevronRight
+                        className={`h-4 w-4 shrink-0 ${
+                          isLight ? 'text-emerald-700' : 'text-emerald-300'
+                        }`}
+                      />
                     </button>
                   )}
                   {msg.media?.type === 'live-location' && (
@@ -799,7 +1045,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                               : undefined,
                         })
                       }
-                      className="mb-1.5 block w-[238px] max-w-full overflow-hidden rounded-xl border border-white/12 bg-[#142027] text-left transition-colors hover:border-emerald-400/35 hover:bg-[#17262e]"
+                      className={`mb-1.5 block w-[238px] max-w-full overflow-hidden rounded-xl border text-left transition-colors ${
+                        isLight
+                          ? 'border-black/10 bg-white hover:border-emerald-600/35 hover:bg-zinc-50'
+                          : 'border-white/12 bg-[#142027] hover:border-emerald-400/35 hover:bg-[#17262e]'
+                      }`}
                     >
                       <div
                         className={`relative h-[126px] w-full overflow-hidden ${
@@ -940,17 +1190,35 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                       </div>
 
                       <div className="px-3 py-2.5">
-                        <p className="truncate text-[12.5px] font-semibold text-white">
+                        <p
+                          className={`truncate text-[12.5px] font-semibold ${
+                            isLight ? 'text-[#111b21]' : 'text-white'
+                          }`}
+                        >
                           {msg.media.durationLabel}
                         </p>
-                        <p className="mt-0.5 truncate text-[11px] text-zinc-300">
+                        <p
+                          className={`mt-0.5 truncate text-[11px] ${
+                            isLight ? 'text-[#54656f]' : 'text-zinc-300'
+                          }`}
+                        >
                           {msg.media.locationLabel}
                         </p>
-                        <p className="mt-1 flex items-center gap-1 text-[10.5px] font-medium text-emerald-300">
+                        <p
+                          className={`mt-1 flex items-center gap-1 text-[10.5px] font-medium ${
+                            isLight ? 'text-emerald-700' : 'text-emerald-300'
+                          }`}
+                        >
                           <Clock className="h-3 w-3 shrink-0" />
                           <span>{msg.media.statusLabel}</span>
                         </p>
-                        <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 text-[11.5px] font-semibold text-[#53bdeb]">
+                        <div
+                          className={`mt-2 flex items-center justify-between border-t pt-2 text-[11.5px] font-semibold ${
+                            isLight
+                              ? 'border-black/[0.08] text-[#027eb5]'
+                              : 'border-white/10 text-[#53bdeb]'
+                          }`}
+                        >
                           <span>View live location</span>
                           <ChevronRight className="h-3.5 w-3.5" />
                         </div>
@@ -967,10 +1235,17 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                         isMe ? 'M' : (msg.senderName ?? activeChat.name)[0] ?? 'S'
                       }
                       isMe={isMe}
+                      isLight={isLight}
                     />
                   )}
                   {msg.imageUrl && (
-                    <div className="mb-1.5 overflow-hidden rounded-xl border border-white/10 bg-black/30">
+                    <div
+                      className={`mb-1.5 overflow-hidden rounded-xl border ${
+                        isLight
+                          ? 'border-black/10 bg-black/5'
+                          : 'border-white/10 bg-black/30'
+                      }`}
+                    >
                       <img
                         src={msg.imageUrl}
                         alt={msg.senderName ?? 'Photo attachment'}
@@ -984,19 +1259,39 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                       onClick={() =>
                         onOpenArticleLink?.(msg.articleAttachment!.articleId)
                       }
-                      className="mb-2 flex w-full flex-col gap-1.5 rounded-xl border border-red-400/25 bg-black/40 p-2.5 text-left transition-colors hover:bg-black/55"
+                      className={`mb-2 flex w-full flex-col gap-1.5 rounded-xl border p-2.5 text-left transition-colors ${
+                        isLight
+                          ? 'border-red-500/20 bg-red-500/[0.05] hover:bg-red-500/[0.09]'
+                          : 'border-red-400/25 bg-black/40 hover:bg-black/55'
+                      }`}
                     >
                       <div className="flex w-full items-center justify-between gap-2">
-                        <span className="inline-flex min-w-0 items-center gap-1.5 text-[10.5px] font-bold tracking-wide text-red-400 uppercase">
+                        <span
+                          className={`inline-flex min-w-0 items-center gap-1.5 text-[10.5px] font-bold tracking-wide uppercase ${
+                            isLight ? 'text-red-600' : 'text-red-400'
+                          }`}
+                        >
                           <Newspaper className="h-3.5 w-3.5 shrink-0" />
                           <span className="truncate">{msg.articleAttachment.source}</span>
                         </span>
-                        <ExternalLink className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                        <ExternalLink
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            isLight ? 'text-sky-600' : 'text-sky-400'
+                          }`}
+                        />
                       </div>
-                      <p className="line-clamp-3 text-[12.5px] leading-snug font-semibold text-white">
+                      <p
+                        className={`line-clamp-3 text-[12.5px] leading-snug font-semibold ${
+                          isLight ? 'text-[#111b21]' : 'text-white'
+                        }`}
+                      >
                         {msg.articleAttachment.title}
                       </p>
-                      <p className="truncate text-[10.5px] text-sky-300/90">
+                      <p
+                        className={`truncate text-[10.5px] ${
+                          isLight ? 'text-sky-700' : 'text-sky-300/90'
+                        }`}
+                      >
                         Tap to read full breaking report
                       </p>
                     </button>
@@ -1008,16 +1303,30 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                         onClick={() =>
                           onOpenArticleLink?.(msg.articleAttachment!.articleId)
                         }
-                        className="block w-full cursor-pointer text-left text-[12.5px] leading-[1.45] break-all text-[#53bdeb] underline decoration-[#53bdeb]/70 underline-offset-2 hover:text-sky-200"
+                        className={`block w-full cursor-pointer text-left text-[12.5px] leading-[1.45] break-all underline underline-offset-2 ${
+                          isLight
+                            ? 'text-[#027eb5] decoration-[#027eb5]/60 hover:text-sky-700'
+                            : 'text-[#53bdeb] decoration-[#53bdeb]/70 hover:text-sky-200'
+                        }`}
                       >
                         {msg.text}
                       </button>
-                      <div className="flex items-center justify-end gap-1 text-[10px] leading-none text-white/60 tabular-nums">
+                      <div
+                        className={`flex items-center justify-end gap-1 text-[10px] leading-none tabular-nums ${
+                          isLight ? 'text-[#667781]' : 'text-white/60'
+                        }`}
+                      >
                         <span>{msg.time}</span>
                         {isMe && (
                           <CheckCheck
                             className={`h-3.5 w-3.5 ${
-                              msg.read ? 'text-[#53bdeb]' : 'text-white/50'
+                              msg.read
+                                ? isLight
+                                  ? 'text-[#34b7f1]'
+                                  : 'text-[#53bdeb]'
+                                : isLight
+                                ? 'text-[#667781]'
+                                : 'text-white/50'
                             }`}
                           />
                         )}
@@ -1035,12 +1344,22 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                         msg.text === 'Live location · 8 hours' ||
                         msg.text === '📍 Live location shared (8 hours)' ||
                         msg.text === 'Live location')) ? (
-                    <div className="mt-1 flex items-center justify-end gap-1 text-[10px] leading-none text-white/60 tabular-nums">
+                    <div
+                      className={`mt-1 flex items-center justify-end gap-1 text-[10px] leading-none tabular-nums ${
+                        isLight ? 'text-[#667781]' : 'text-white/60'
+                      }`}
+                    >
                       <span>{msg.time}</span>
                       {isMe && (
                         <CheckCheck
                           className={`h-3.5 w-3.5 ${
-                            msg.read ? 'text-[#53bdeb]' : 'text-white/50'
+                            msg.read
+                              ? isLight
+                                ? 'text-[#34b7f1]'
+                                : 'text-[#53bdeb]'
+                              : isLight
+                              ? 'text-[#667781]'
+                              : 'text-white/50'
                           }`}
                         />
                       )}
@@ -1048,12 +1367,22 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                   ) : (
                     <>
                       <span className="whitespace-pre-wrap break-words">{msg.text}</span>
-                      <span className="ml-2 inline-flex translate-y-[2px] items-center gap-1 text-[10px] text-white/60 tabular-nums">
+                      <span
+                        className={`ml-2 inline-flex translate-y-[2px] items-center gap-1 text-[10px] tabular-nums ${
+                          isLight ? 'text-[#667781]' : 'text-white/60'
+                        }`}
+                      >
                         {msg.time}
                         {isMe && (
                           <CheckCheck
                             className={`h-3.5 w-3.5 ${
-                              msg.read ? 'text-[#53bdeb]' : 'text-white/50'
+                              msg.read
+                                ? isLight
+                                  ? 'text-[#34b7f1]'
+                                  : 'text-[#53bdeb]'
+                                : isLight
+                                ? 'text-[#667781]'
+                                : 'text-white/50'
                             }`}
                           />
                         )}
@@ -1072,7 +1401,11 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
             animate={{ opacity: 1, y: 0 }}
             className="flex justify-start"
           >
-            <div className="flex items-center gap-1.5 rounded-[14px] rounded-tl-[4px] bg-[#202c33] px-3.5 py-2.5 text-zinc-300">
+            <div
+              className={`flex items-center gap-1.5 rounded-[14px] rounded-tl-[4px] px-3.5 py-2.5 ${
+                isLight ? 'bg-white text-[#667781] shadow-xs' : 'bg-[#202c33] text-zinc-300'
+              }`}
+            >
               {[0, 0.18, 0.36].map((delay, idx) => (
                 <motion.span
                   key={idx}
@@ -1083,7 +1416,9 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                     delay,
                     ease: 'easeInOut',
                   }}
-                  className="h-1.5 w-1.5 rounded-full bg-zinc-300"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isLight ? 'bg-[#667781]' : 'bg-zinc-300'
+                  }`}
                 />
               ))}
             </div>
@@ -1110,7 +1445,13 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
 
       {/* Bottom Responsive Input Bar or Read-Only Notice */}
       {readOnly ? (
-        <div className="flex items-center justify-center border-t border-white/10 bg-[#111b21] px-4 py-2.5 text-[11.5px] font-medium text-zinc-400">
+        <div
+          className={`flex items-center justify-center border-t px-4 py-2.5 text-[11.5px] font-medium ${
+            isLight
+              ? 'border-black/[0.08] bg-[#f7f7f7] text-[#54656f]'
+              : 'border-white/10 bg-[#111b21] text-zinc-400'
+          }`}
+        >
           {readOnlyNotice || "Viewing Minseok's WhatsApp · Read only"}
         </div>
       ) : (
@@ -1169,27 +1510,55 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
       )}
 
       {activeLiveLocation && (
-        <div className="absolute inset-0 z-30 flex flex-col bg-[#0b141a] pt-[90px] pb-5 text-white">
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#111b21] px-3 py-2.5">
+        <div
+          className={`absolute inset-0 z-30 flex flex-col pt-[90px] pb-5 ${
+            isLight ? 'bg-white text-[#111b21]' : 'bg-[#0b141a] text-white'
+          }`}
+        >
+          <div
+            className={`flex items-center justify-between border-b px-3 py-2.5 ${
+              isLight
+                ? 'border-black/[0.08] bg-[#f7f7f7]'
+                : 'border-white/10 bg-[#111b21]'
+            }`}
+          >
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setActiveLiveLocation(null)}
                 aria-label="Close live location"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-white/80 hover:bg-white/10"
+                className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+                  isLight
+                    ? 'text-[#111b21]/80 hover:bg-black/5'
+                    : 'text-white/80 hover:bg-white/10'
+                }`}
               >
                 <X className="h-5 w-5" />
               </button>
               <div>
-                <p className="text-[14.5px] font-semibold text-white">
+                <p
+                  className={`text-[14.5px] font-semibold ${
+                    isLight ? 'text-[#111b21]' : 'text-white'
+                  }`}
+                >
                   {activeLiveLocation.senderName}&apos;s live location
                 </p>
-                <p className="text-[11px] text-emerald-400">
+                <p
+                  className={`text-[11px] ${
+                    isLight ? 'text-emerald-700' : 'text-emerald-400'
+                  }`}
+                >
                   {activeLiveLocation.statusLabel}
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-1 text-[10.5px] font-semibold text-emerald-300">
+            <span
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold ${
+                isLight
+                  ? 'bg-emerald-500/15 text-emerald-700'
+                  : 'bg-emerald-500/15 text-emerald-300'
+              }`}
+            >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
               {getLiveLocationHoursTag(activeLiveLocation.durationLabel)}h Live
             </span>
@@ -1361,9 +1730,19 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
             </div>
           </div>
 
-          <div className="border-t border-white/10 bg-[#111b21] px-4 py-3.5">
+          <div
+            className={`border-t px-4 py-3.5 ${
+              isLight
+                ? 'border-black/[0.08] bg-[#f7f7f7]'
+                : 'border-white/10 bg-[#111b21]'
+            }`}
+          >
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#2a3942] text-[14px] font-semibold">
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-[14px] font-semibold ${
+                  isLight ? 'bg-[#dfe5e7] text-[#54656f]' : 'bg-[#2a3942]'
+                }`}
+              >
                 {activeLiveLocation.avatarUrl ? (
                   <img
                     src={activeLiveLocation.avatarUrl}
@@ -1375,13 +1754,25 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-semibold text-white">
+                <p
+                  className={`text-[14px] font-semibold ${
+                    isLight ? 'text-[#111b21]' : 'text-white'
+                  }`}
+                >
                   {activeLiveLocation.senderName}
                 </p>
-                <p className="text-[12px] text-zinc-300">
+                <p
+                  className={`text-[12px] ${
+                    isLight ? 'text-[#54656f]' : 'text-zinc-300'
+                  }`}
+                >
                   {activeLiveLocation.locationLabel}
                 </p>
-                <p className="mt-1 text-[11px] text-emerald-400">
+                <p
+                  className={`mt-1 text-[11px] ${
+                    isLight ? 'text-emerald-700' : 'text-emerald-400'
+                  }`}
+                >
                   {activeLiveLocation.durationLabel} · Started {activeLiveLocation.time}
                 </p>
               </div>
@@ -1393,7 +1784,9 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                 setActiveLiveLocation(null);
                 onOpenMaps(pinId);
               }}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#00a884] px-4 py-2.5 text-[13px] font-semibold text-[#0b141a] transition-colors hover:bg-[#06bf97]"
+              className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#00a884] px-4 py-2.5 text-[13px] font-semibold transition-colors hover:bg-[#06bf97] ${
+                isLight ? 'text-white' : 'text-[#0b141a]'
+              }`}
             >
               <Navigation className="h-4 w-4" />
               <span>Open Gyeong-gwan Maps</span>
