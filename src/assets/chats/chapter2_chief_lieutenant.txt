@@ -6,6 +6,7 @@ subtitle: Command · Gyeong-gwan Police Dept.
 number: +82 10-4402-0100
 avatar: police
 unread: 0
+date: Thursday, Oct 22
 
 ---
 sender: them

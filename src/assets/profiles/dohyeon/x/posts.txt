@@ -2,6 +2,17 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 10
+Time: 1h
+Likes: 18
+Reposts: 5
+Image: none
+Text: If nobody else can protect the people I care about, then I'll find the person behind all of this myself.
+Comments:
+siwoo | Siwoo | @sihaos | 42m | dohyeon pick up the phone right now
+wangho | Wangho | @wangho_98 | 28m | call me please 
+
+---
 Chapter: 11
 Time: 3h
 Likes: 11
@@ -17,7 +28,7 @@ Time: 5h
 Likes: 14
 Reposts: 3
 Image: none
-Text: half the city is locking their doors before sunset and the other half is packing suitcases at noon. nobody trusts anyone in Gyeong-gwan anymore.
+Text: nobody trusts anyone in Gyeong-gwan anymore.
 
 ---
 Chapter: 11
@@ -34,13 +45,43 @@ ghost | sora | @sora_vip | 7m | read the room nari. police cruisers are everywhe
 ghost | nari | @nari_01 | 5m | ok chill i get it, everyone's just losing their minds over everything
 
 ---
+Chapter: 10
+Time: 3h
+Likes: 15
+Reposts: 4
+Image: none
+Text: Whatever it takes to get justice for everyone we lost, I'm not backing down.
+
+---
+Chapter: 9
+Time: 2h
+Likes: 13
+Reposts: 3
+Image: none
+Text: I'm doneeeee omgg I need to get this mf myself 
+Comments:
+siwoo | Siwoo | @sihaos | 1h | check your phone before you do something stupid
+ghost | taeho | @taeho_k | 45m | bro you are not a cop stop
+
+---
+Chapter: 8
+Time: 4h
+Likes: 12
+Reposts: 3
+Image: none
+Text: Every day this drags on, the circle around us gets smaller. 
+Comments:
+wangho | Wangho | @wangho_98 | 3h | Dohyeon, answer my texts. Don't go out alone.
+ghost | nari | @nari_01 | 2h | please stay safe dohyeon :(
+
+---
 
 Chapter: 8
 Time: 9m
 Likes: 5
 Reposts: 4
 Image: none
-Text: I meant their channel needed to get demonetized, not a double homicide right behind Gyeong-gwan. Stop forwarding me screen recordings of that tent.
+Text: I meant their channel needed to get demonetized, not a double homicide right behind Gyeong-gwan. 
 Comments:
 siwoo | Siwoo | @sihaos | 7m | check your messages.
 ghost | taeho | @taeho_k | 4m | bro the timing of what you and siwoo tweeted yesterday looks insane right now...
@@ -69,6 +110,18 @@ siwoo | Siwoo | @sihaos | 52m | yeah we gonna die
 
 ---
 
+Chapter: 6
+Time: 2h
+Likes: 16
+Reposts: 4
+Image: none
+Text: yeah and people expects me to just sit quiet behind closed doors
+Comments:
+siwoo | Siwoo | @sihaos | 1h | you're going to get yourself killed playing detective
+ghost | hyeon | @hyeon_b | 55m | man please let the cops handle it
+
+---
+
 Chapter: 6, 7
 Time: 6h
 Likes: 5
@@ -77,7 +130,20 @@ Image: none
 Text: Imagine making a career out of gossiping over dead university students from a neon basement and calling it journalism. Some channels ought to vanish permanently.
 Comments:
 siwoo | Siwoo | @sihaos | 5h | actually sick in the head, someone needs to shoot them.
-ghost | Lena| @babytoujour | 5h | right? thats horrible. 
+ghost | Lena | @babytoujour | 5h | right? thats horrible. 
+
+---
+
+Chapter: 5
+Time: 1h
+Likes: 14
+Reposts: 5
+Image: none
+Text: Waiting around for somebody else to save us isn't an option anymore, we deserve peace.
+Comments:
+wangho | Wangho | @wangho_98 | 48m | Don't do anything reckless. 
+ghost | taeho | @taeho_k | 34m | bro stop
+
 
 ---
 
@@ -124,7 +190,7 @@ Time: 3d
 Likes: 5
 Reposts: 1
 Image: none
-Text: Half the people smiling in my driveway every weekend would vanish the second my last name stopped paying for drinks. Keep your circle tiny.
+Text: Keep your circle tiny.
 Comments:
 wangho | Wangho | @wangho_98 | 3d | Stop overthinking everything at midnight.
 kwanghee | Kwanghee | @kwanghee_live | 3d | hey I'm always here for the company AND the top-shelf whiskey bro
@@ -135,9 +201,9 @@ Time: 6d
 Likes: 5
 Reposts: 0
 Image: none
-Text:  Don't mistake me being generous for me trusting you.
+Text: fck.
 Comments:
-siwoo | Siwoo | @sihaos | 6d | chill bro who annoyed you before noon
+siwoo | Siwoo | @sihaos | 6d | who annoyed you before noon
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6, 7
@@ -145,7 +211,7 @@ Time: 9d
 Likes: 4
 Reposts: 0
 Image: none
-Text: Some days I feel fine and some days every single text on my screen looks fake. Locking the villa gate early tonight.
+Text: Locking the villa gate early tonight.
 Comments:
 wangho | Wangho | @wangho_98 | 9d | Text me back when you calm down, I'm still up.
 
@@ -155,7 +221,7 @@ Time: 16d
 Likes: 5
 Reposts: 0
 Image: none
-Text: Cleaned out the patio cellar before the weekend. Whoever left three unlabelled bottles behind the stairs last month, come claim them or they're going in the bin.
+Text: Whoever left three unlabelled bottles behind the stairs last month, come claim them or they're going in the bin.
 Comments:
 kwanghee | Kwanghee | @kwanghee_live | 16d | WAIT DO NOT THROW THE PEACH SOJU OUT!!
 moon | Moon | @moon_watch | 16d | definitely wasn't me, I drink the expensive stuff

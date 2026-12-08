@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { WhatsAppChat } from '../../types/phone';
+import { resolveMessageDateLabel } from '../../utils/chatDates';
 
 interface WhatsAppAppProps {
   chats: WhatsAppChat[];
@@ -45,6 +46,7 @@ interface WhatsAppAppProps {
   readOnly?: boolean;
   readOnlyNotice?: string;
   theme?: 'dark' | 'light';
+  currentChapter?: number;
 }
 
 const GROUP_SENDER_COLORS: Record<string, string> = {
@@ -355,6 +357,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
   readOnly = false,
   readOnlyNotice,
   theme = 'dark',
+  currentChapter = 1,
 }) => {
   const isLight = theme === 'light';
   const [draft, setDraft] = useState('');
@@ -822,16 +825,38 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
             </div>
           </div>
         ) : (
-          activeChat.messages.map((msg) => {
+          activeChat.messages.map((msg, idx) => {
             const isMe = msg.sender === 'me';
+            const dateLabel = resolveMessageDateLabel(msg, currentChapter);
+            const prevDateLabel =
+              idx > 0
+                ? resolveMessageDateLabel(
+                    activeChat.messages[idx - 1],
+                    currentChapter
+                  )
+                : null;
+            const showDateSeparator = idx === 0 || dateLabel !== prevDateLabel;
             return (
-              <motion.div
-                key={msg.id}
-                initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}
-              >
+              <React.Fragment key={msg.id}>
+                {showDateSeparator && (
+                  <div className="my-2 flex justify-center">
+                    <span
+                      className={`rounded-lg border px-3 py-1 text-[11px] font-medium shadow-xs ${
+                        isLight
+                          ? 'border-black/[0.06] bg-white/95 text-[#54656f]'
+                          : 'border-white/[0.06] bg-[#182229]/95 text-[#8696a0]'
+                      }`}
+                    >
+                      {dateLabel}
+                    </span>
+                  </div>
+                )}
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}
+                >
                 <div
                   className={`relative max-w-[84%] rounded-[14px] px-3 py-2 text-[14px] leading-[1.38] shadow-sm ${
                     isLight
@@ -1390,7 +1415,8 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                     </>
                   )}
                 </div>
-              </motion.div>
+                </motion.div>
+              </React.Fragment>
             );
           })
         )}

@@ -2,6 +2,36 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 15
+Badge: GGU
+Community: university
+Time: 16m
+Likes: 45
+Reposts: 5
+Image: none
+Text: Turned in my Dorm 304 keycard at the housing desk after picking up my graduation cap and gown. Standing in the empty hallway for the last time felt heavier than I expected—so much happened inside those four walls, and half of us never got to walk out together. Still, graduation is next week, my train ticket out of Gyeong-gwan is finally booked for after the ceremony, and I'm trying to let myself breathe again.
+Comments:
+minseok | Minseok | @minseok_keria | 12m | Come over to our place for dinner tonight Hyunjun, don't spend your last weekend in an empty room!!
+wooje | Wooje | @wooje_z | 9m | glad you're finally getting your fresh start hyung... please visit us sometimes okay??
+wangho | Wangho | @wangho_98 | 7m | Proud of you for making it to graduation, Hyunjun. Take care of yourself wherever you head next.
+eunji | Choi Eunji | @eunji_nur | 5m | See you at the graduation rehearsal on Monday, Hyunjun!
+
+---
+
+Chapter: 15
+Badge: GGU
+Community: university
+Time: 7h
+Likes: 28
+Reposts: 2
+Image: none
+Text: Somehow got my entire CS graduation audit approved without a single missing credit. Might actually take a full weekend off without checking my campus email once.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 6h | you're still gonna refresh it at 11 pm out of habit
+mingyu | Mingyu | @jmingyu_fm | 5h | congrats man!! graduation week hits completely different now
+
+---
+
 Chapter: 13
 Badge: GGU
 Community: university

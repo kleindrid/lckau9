@@ -711,11 +711,6 @@ const HOSPITAL_AMBIENCE_PATH =
 const SUBURBAN_AMBIENCE_PATH =
   '/assets/aistudio/Suburban_Neighborhood__Sound_Effect__02da62d0.mp3';
 
-const DORM_MOON_AMBIENCE_PATH = '/assets/aistudio/Acuse_a36f0ebb.mp3';
-
-const PRECINCT_AMBIENCE_PATH =
-  '/assets/aistudio/cliffordjohnson-company-office-work-modern-contemporary-534889_33a2b57b.mp3';
-
 const DORM_BLOOD_AMBIENCE_PATH =
   '/assets/aistudio/melodierealm-the-last-memory-453759_67c62886.mp3';
 
@@ -727,8 +722,6 @@ const KYU_RESCUE_AMBIENCE_PATH =
 
 const WANGHO_FLAT_AMBIENCE_PATH =
   '/assets/aistudio/Time_anomaly_e6877fbc.mp3';
-
-const LIBRARY_RIDE_AMBIENCE_PATH = '/assets/aistudio/City_804faf7b.mp3';
 
 const OUTSIDE_BUILDING_AMBIENCE_PATH =
   '/assets/aistudio/freesound_community-road-noise-2-59478_ff239148.mp3';
@@ -856,6 +849,7 @@ const startLoopingAmbienceTrack = (
     decks.add(deck);
 
     let loopTriggered = false;
+    let deckErrored = false;
 
     const triggerNextCycle = () => {
       if (stopped || loopTriggered || deck !== activeAudio || !hasCustomLoopWindow) {
@@ -877,37 +871,51 @@ const startLoopingAmbienceTrack = (
       }
     };
 
+    const handleError = () => {
+      deckErrored = true;
+      deck.removeEventListener('error', handleError);
+      cleanupDeck(deck);
+      clearUnlockListener();
+    };
+
     deck.addEventListener('ended', handleEnded);
+    deck.addEventListener('error', handleError);
 
-    const startPlayback = () => {
-      if (stopped) {
-        cleanupDeck(deck);
-        return;
-      }
-
-      if (startSec > 0) {
+    const seekDeck = () => {
+      if (startSec <= 0 || stopped || deckErrored) return;
+      const applySeek = () => {
         try {
           if (Math.abs(deck.currentTime - startSec) > 0.05) {
             deck.currentTime = startSec;
           }
         } catch {
-          const onLoadedMetadata = () => {
-            deck.removeEventListener('loadedmetadata', onLoadedMetadata);
-            try {
-              deck.currentTime = startSec;
-            } catch {
-              // Ignore seek errors
-            }
-          };
-          deck.addEventListener('loadedmetadata', onLoadedMetadata);
+          // Ignore seek errors
         }
+      };
+      if (deck.readyState >= 1) {
+        applySeek();
+      } else {
+        const onLoadedMetadata = () => {
+          deck.removeEventListener('loadedmetadata', onLoadedMetadata);
+          applySeek();
+        };
+        deck.addEventListener('loadedmetadata', onLoadedMetadata);
       }
+    };
+
+    const startPlayback = () => {
+      if (stopped || deckErrored) {
+        cleanupDeck(deck);
+        return;
+      }
+
+      seekDeck();
 
       activeAudio = deck;
       deck
         .play()
         .then(() => {
-          if (stopped) {
+          if (stopped || deckErrored) {
             cleanupDeck(deck);
             return;
           }
@@ -915,7 +923,7 @@ const startLoopingAmbienceTrack = (
           fadeDeckTo(deck, clampedTarget, entryFadeMs);
         })
         .catch(() => {
-          if (stopped || unlockRetryHandler) return;
+          if (stopped || unlockRetryHandler || deckErrored || deck.error) return;
           unlockRetryHandler = () => {
             clearUnlockListener();
             startPlayback();
@@ -931,7 +939,12 @@ const startLoopingAmbienceTrack = (
       if (hasCustomLoopWindow && watcherInterval === null) {
         watcherInterval = window.setInterval(() => {
           if (stopped || !activeAudio || loopEndSec === undefined) return;
-          if (activeAudio.currentTime >= loopEndSec) {
+          const dur = activeAudio.duration;
+          const effectiveEnd =
+            dur && Number.isFinite(dur) && dur > loopStartSec + 1
+              ? Math.min(loopEndSec, dur - 0.35)
+              : loopEndSec;
+          if (activeAudio.currentTime >= effectiveEnd) {
             triggerNextCycle();
           }
         }, 120);
@@ -967,23 +980,247 @@ export const startSuburbanAmbience = (
 
 export const startDormMoonAmbience = (
   targetVolume = 0.16
-): AmbienceHandle =>
-  startLoopingAmbienceTrack(DORM_MOON_AMBIENCE_PATH, targetVolume, {
-    loopStartSec: 0.025,
-    loopEndSec: 294.4,
-    crossfadeMs: 1400,
-    fadeInMs: 1100,
-  });
+): AmbienceHandle => {
+  const ctx = ensureRunningContext();
+  if (!ctx) return { stop: () => {} };
+
+  let stopped = false;
+  const now = ctx.currentTime;
+  const volScale = Math.max(0.4, Math.min(1.5, targetVolume / 0.16));
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, now);
+  master.gain.linearRampToValueAtTime(0.85 * volScale, now + 1.2);
+  master.connect(ctx.destination);
+
+  const noiseBuffer = getPinkNoiseBuffer(ctx);
+
+  // Quiet dorm hallway room tone
+  const roomSrc = ctx.createBufferSource();
+  roomSrc.buffer = noiseBuffer;
+  roomSrc.loop = true;
+
+  const roomFilter = ctx.createBiquadFilter();
+  roomFilter.type = 'bandpass';
+  roomFilter.frequency.setValueAtTime(280, now);
+  roomFilter.Q.setValueAtTime(1.1, now);
+
+  const roomGain = ctx.createGain();
+  roomGain.gain.setValueAtTime(0.036, now);
+
+  roomSrc.connect(roomFilter);
+  roomFilter.connect(roomGain);
+  roomGain.connect(master);
+
+  // Low tense suspense drone (C#2 / beat detuned)
+  const droneA = ctx.createOscillator();
+  droneA.type = 'sine';
+  droneA.frequency.setValueAtTime(69.3, now);
+
+  const droneB = ctx.createOscillator();
+  droneB.type = 'triangle';
+  droneB.frequency.setValueAtTime(69.85, now);
+
+  const droneFilter = ctx.createBiquadFilter();
+  droneFilter.type = 'lowpass';
+  droneFilter.frequency.setValueAtTime(165, now);
+
+  const droneGain = ctx.createGain();
+  droneGain.gain.setValueAtTime(0.045, now);
+
+  const droneLfo = ctx.createOscillator();
+  droneLfo.type = 'sine';
+  droneLfo.frequency.setValueAtTime(0.16, now);
+  const droneMod = ctx.createGain();
+  droneMod.gain.setValueAtTime(0.016, now);
+  droneLfo.connect(droneMod);
+  droneMod.connect(droneGain.gain);
+
+  droneA.connect(droneFilter);
+  droneB.connect(droneFilter);
+  droneFilter.connect(droneGain);
+  droneGain.connect(master);
+
+  // Subtle tense high harmonic shimmer
+  const highOsc = ctx.createOscillator();
+  highOsc.type = 'sine';
+  highOsc.frequency.setValueAtTime(554.37, now);
+  const highGain = ctx.createGain();
+  highGain.gain.setValueAtTime(0.004, now);
+  const highLfo = ctx.createOscillator();
+  highLfo.type = 'sine';
+  highLfo.frequency.setValueAtTime(0.11, now);
+  const highMod = ctx.createGain();
+  highMod.gain.setValueAtTime(0.003, now);
+  highLfo.connect(highMod);
+  highMod.connect(highGain.gain);
+
+  highOsc.connect(highGain);
+  highGain.connect(master);
+
+  roomSrc.start(now);
+  droneA.start(now);
+  droneB.start(now);
+  droneLfo.start(now);
+  highOsc.start(now);
+  highLfo.start(now);
+
+  return {
+    stop: () => {
+      if (stopped) return;
+      stopped = true;
+      try {
+        const stopAt = ctx.currentTime + 0.45;
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(0.0001, stopAt);
+        window.setTimeout(() => {
+          try {
+            roomSrc.stop();
+            droneA.stop();
+            droneB.stop();
+            droneLfo.stop();
+            highOsc.stop();
+            highLfo.stop();
+            master.disconnect();
+          } catch {
+            // Ignore cleanup errors
+          }
+        }, 500);
+      } catch {
+        // Ignore
+      }
+    },
+  };
+};
 
 export const startPrecinctAmbience = (
   targetVolume = 0.3
-): AmbienceHandle =>
-  startLoopingAmbienceTrack(PRECINCT_AMBIENCE_PATH, targetVolume, {
-    loopStartSec: 0.15,
-    loopEndSec: 353.2,
-    crossfadeMs: 1400,
-    fadeInMs: 900,
-  });
+): AmbienceHandle => {
+  const ctx = ensureRunningContext();
+  if (!ctx) return { stop: () => {} };
+
+  let stopped = false;
+  let tickTimer: number | null = null;
+  let rustleTimer: number | null = null;
+  const now = ctx.currentTime;
+  const volScale = Math.max(0.4, Math.min(1.5, targetVolume / 0.3));
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, now);
+  master.gain.linearRampToValueAtTime(0.9 * volScale, now + 0.9);
+  master.connect(ctx.destination);
+
+  const noiseBuffer = getPinkNoiseBuffer(ctx);
+
+  // Precinct HVAC & indoor room tone
+  const hvacSrc = ctx.createBufferSource();
+  hvacSrc.buffer = noiseBuffer;
+  hvacSrc.loop = true;
+
+  const hvacFilter = ctx.createBiquadFilter();
+  hvacFilter.type = 'bandpass';
+  hvacFilter.frequency.setValueAtTime(240, now);
+  hvacFilter.Q.setValueAtTime(0.8, now);
+
+  const hvacGain = ctx.createGain();
+  hvacGain.gain.setValueAtTime(0.055, now);
+
+  hvacSrc.connect(hvacFilter);
+  hvacFilter.connect(hvacGain);
+  hvacGain.connect(master);
+
+  // Faint fluorescent ceiling hum
+  const humOsc = ctx.createOscillator();
+  humOsc.type = 'sine';
+  humOsc.frequency.setValueAtTime(120, now);
+  const humGain = ctx.createGain();
+  humGain.gain.setValueAtTime(0.007, now);
+  humOsc.connect(humGain);
+  humGain.connect(master);
+
+  hvacSrc.start(now);
+  humOsc.start(now);
+
+  // Quiet wall clock tick every 1s
+  const scheduleTick = () => {
+    if (stopped) return;
+    const t = ctx.currentTime;
+    const clickSrc = ctx.createBufferSource();
+    clickSrc.buffer = noiseBuffer;
+    const clickFilter = ctx.createBiquadFilter();
+    clickFilter.type = 'bandpass';
+    clickFilter.frequency.setValueAtTime(2600, t);
+    clickFilter.Q.setValueAtTime(5.0, t);
+    const clickGain = ctx.createGain();
+    clickGain.gain.setValueAtTime(0.0001, t);
+    clickGain.gain.linearRampToValueAtTime(0.02, t + 0.002);
+    clickGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+
+    clickSrc.connect(clickFilter);
+    clickFilter.connect(clickGain);
+    clickGain.connect(master);
+    clickSrc.start(t, Math.random() * 2.0, 0.03);
+
+    tickTimer = window.setTimeout(scheduleTick, 1000);
+  };
+  tickTimer = window.setTimeout(scheduleTick, 550);
+
+  // Distant muffled office keyboard/paper micro-sounds
+  const scheduleOfficeMicro = () => {
+    if (stopped) return;
+    const t = ctx.currentTime;
+    const burstSrc = ctx.createBufferSource();
+    burstSrc.buffer = noiseBuffer;
+    const burstFilter = ctx.createBiquadFilter();
+    burstFilter.type = 'bandpass';
+    burstFilter.frequency.setValueAtTime(1100 + Math.random() * 900, t);
+    burstFilter.Q.setValueAtTime(2.5, t);
+    const burstGain = ctx.createGain();
+    burstGain.gain.setValueAtTime(0.0001, t);
+    burstGain.gain.linearRampToValueAtTime(0.012 + Math.random() * 0.01, t + 0.015);
+    burstGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+
+    burstSrc.connect(burstFilter);
+    burstFilter.connect(burstGain);
+    burstGain.connect(master);
+    burstSrc.start(t, Math.random() * 2.0, 0.16);
+
+    rustleTimer = window.setTimeout(scheduleOfficeMicro, 1300 + Math.random() * 2400);
+  };
+  rustleTimer = window.setTimeout(scheduleOfficeMicro, 900);
+
+  return {
+    stop: () => {
+      if (stopped) return;
+      stopped = true;
+      if (tickTimer !== null) {
+        window.clearTimeout(tickTimer);
+        tickTimer = null;
+      }
+      if (rustleTimer !== null) {
+        window.clearTimeout(rustleTimer);
+        rustleTimer = null;
+      }
+      try {
+        const stopAt = ctx.currentTime + 0.42;
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(0.0001, stopAt);
+        window.setTimeout(() => {
+          try {
+            hvacSrc.stop();
+            humOsc.stop();
+            master.disconnect();
+          } catch {
+            // Ignore cleanup errors
+          }
+        }, 480);
+      } catch {
+        // Ignore
+      }
+    },
+  };
+};
 
 export const startDormBloodAmbience = (
   targetVolume = 0.15
@@ -1027,13 +1264,111 @@ export const startWanghoFlatAmbience = (
 
 export const startLibraryRideAmbience = (
   targetVolume = 0.22
-): AmbienceHandle =>
-  startLoopingAmbienceTrack(LIBRARY_RIDE_AMBIENCE_PATH, targetVolume, {
-    loopStartSec: 0.05,
-    loopEndSec: 334.0,
-    crossfadeMs: 1400,
-    fadeInMs: 900,
-  });
+): AmbienceHandle => {
+  const ctx = ensureRunningContext();
+  if (!ctx) return { stop: () => {} };
+
+  let stopped = false;
+  let passTimer: number | null = null;
+  const now = ctx.currentTime;
+  const volScale = Math.max(0.4, Math.min(1.5, targetVolume / 0.22));
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, now);
+  master.gain.linearRampToValueAtTime(0.9 * volScale, now + 0.9);
+  master.connect(ctx.destination);
+
+  const noiseBuffer = getPinkNoiseBuffer(ctx);
+
+  // Muffled car cabin road noise
+  const cabinSrc = ctx.createBufferSource();
+  cabinSrc.buffer = noiseBuffer;
+  cabinSrc.loop = true;
+
+  const cabinLp = ctx.createBiquadFilter();
+  cabinLp.type = 'lowpass';
+  cabinLp.frequency.setValueAtTime(210, now);
+
+  const cabinGain = ctx.createGain();
+  cabinGain.gain.setValueAtTime(0.085, now);
+
+  cabinSrc.connect(cabinLp);
+  cabinLp.connect(cabinGain);
+  cabinGain.connect(master);
+
+  // Gentle engine idle / cruising hum
+  const engineOsc = ctx.createOscillator();
+  engineOsc.type = 'triangle';
+  engineOsc.frequency.setValueAtTime(62, now);
+  const engineLp = ctx.createBiquadFilter();
+  engineLp.type = 'lowpass';
+  engineLp.frequency.setValueAtTime(140, now);
+  const engineGain = ctx.createGain();
+  engineGain.gain.setValueAtTime(0.018, now);
+
+  engineOsc.connect(engineLp);
+  engineLp.connect(engineGain);
+  engineGain.connect(master);
+
+  cabinSrc.start(now);
+  engineOsc.start(now);
+
+  // Distant passing city traffic whoosh
+  const schedulePassingCar = () => {
+    if (stopped) return;
+    const t = ctx.currentTime;
+    const whooshSrc = ctx.createBufferSource();
+    whooshSrc.buffer = noiseBuffer;
+
+    const whooshFilter = ctx.createBiquadFilter();
+    whooshFilter.type = 'bandpass';
+    whooshFilter.frequency.setValueAtTime(320, t);
+    whooshFilter.frequency.exponentialRampToValueAtTime(760, t + 0.7);
+    whooshFilter.frequency.exponentialRampToValueAtTime(240, t + 1.5);
+    whooshFilter.Q.setValueAtTime(1.8, t);
+
+    const whooshGain = ctx.createGain();
+    whooshGain.gain.setValueAtTime(0.0001, t);
+    whooshGain.gain.linearRampToValueAtTime(0.025, t + 0.65);
+    whooshGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.55);
+
+    whooshSrc.connect(whooshFilter);
+    whooshFilter.connect(whooshGain);
+    whooshGain.connect(master);
+    whooshSrc.start(t, Math.random() * 1.2, 1.65);
+
+    passTimer = window.setTimeout(schedulePassingCar, 3400 + Math.random() * 3800);
+  };
+  passTimer = window.setTimeout(schedulePassingCar, 1500);
+
+  return {
+    stop: () => {
+      if (stopped) return;
+      stopped = true;
+      if (passTimer !== null) {
+        window.clearTimeout(passTimer);
+        passTimer = null;
+      }
+      try {
+        const stopAt = ctx.currentTime + 0.42;
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(0.0001, stopAt);
+        window.setTimeout(() => {
+          try {
+            cabinSrc.stop();
+            engineOsc.stop();
+            master.disconnect();
+          } catch {
+            // Ignore cleanup errors
+          }
+        }, 480);
+      } catch {
+        // Ignore
+      }
+    },
+  };
+};
 
 export const startOutsideBuildingAmbience = (
   targetVolume = 0.16

@@ -287,107 +287,53 @@ export const AppIcon: React.FC<AppIconProps> = ({
   }
 };
 
+const GAME_ICON_ASSETS: Record<
+  MinseokGameId,
+  { src: string; alt: string; bg: string }
+> = {
+  'game-rift': {
+    src: '/assets/aistudio/Wild_Rift_b8bc687d.jpg',
+    alt: 'Wild Rift',
+    bg: '#0ea5e9',
+  },
+  'game-stardew': {
+    src: '/assets/aistudio/Stardew_Valley_3786dbf1.png',
+    alt: 'Stardew Valley',
+    bg: '#0284c7',
+  },
+  'game-pokemon': {
+    src: '/assets/aistudio/pokemongo_169ae41c.png',
+    alt: 'Pokémon GO',
+    bg: '#0f172a',
+  },
+  'game-hsr': {
+    src: '/assets/aistudio/Honkai_Star_Rail_24d6cd34.webp',
+    alt: 'Honkai: Star Rail',
+    bg: '#18181b',
+  },
+};
+
 export const GameAppIcon: React.FC<{ id: MinseokGameId; size?: number }> = ({
   id,
   size = 54,
 }) => {
-  const baseClass =
-    'relative flex items-center justify-center overflow-hidden shadow-[0_4px_12px_rgba(15,23,42,0.22)] select-none';
-  const style: React.CSSProperties = {
-    width: size,
-    height: size,
-    borderRadius: Math.round(size * 0.225),
-  };
-
-  switch (id) {
-    case 'game-rift':
-      return (
-        <div
-          className={baseClass}
-          style={{
-            ...style,
-            background: 'linear-gradient(150deg, #0f766e 0%, #0e7490 55%, #1e1b4b 100%)',
-          }}
-        >
-          <svg viewBox="0 0 64 64" className="h-[74%] w-[74%]">
-            <polygon
-              points="32,8 50,24 44,52 20,52 14,24"
-              fill="#14b8a6"
-              stroke="#fde047"
-              strokeWidth="2.8"
-              strokeLinejoin="round"
-            />
-            <polygon points="32,14 42,26 32,48 22,26" fill="#99f6e4" opacity="0.9" />
-            <circle cx="32" cy="27" r="4.5" fill="#facc15" />
-          </svg>
-        </div>
-      );
-
-    case 'game-valley':
-      return (
-        <div
-          className={baseClass}
-          style={{
-            ...style,
-            background: 'linear-gradient(160deg, #7dd3fc 0%, #bef264 65%, #4ade80 100%)',
-          }}
-        >
-          <svg viewBox="0 0 64 64" className="h-[78%] w-[78%]">
-            <circle cx="46" cy="18" r="6" fill="#fef08a" />
-            <path
-              d="M14 34 L32 18 L50 34 V50 H14 Z"
-              fill="#fff7ed"
-              stroke="#ea580c"
-              strokeWidth="2.6"
-              strokeLinejoin="round"
-            />
-            <path d="M10 35 L32 15 L54 35" fill="none" stroke="#f97316" strokeWidth="4.5" strokeLinecap="round" />
-            <rect x="27" y="37" width="10" height="13" rx="2" fill="#f59e0b" />
-          </svg>
-        </div>
-      );
-
-    case 'game-phasma':
-      return (
-        <div
-          className={baseClass}
-          style={{
-            ...style,
-            background: 'linear-gradient(165deg, #3b0764 0%, #581c87 55%, #09090b 100%)',
-          }}
-        >
-          <svg viewBox="0 0 64 64" className="h-[74%] w-[74%]">
-            <path
-              d="M18 48 V28 C18 19 24 13 32 13 C40 13 46 19 46 28 V48 L40 43 L32 48 L24 43 Z"
-              fill="#f3e8ff"
-            />
-            <circle cx="27" cy="27" r="3" fill="#1e1b4b" />
-            <circle cx="37" cy="27" r="3" fill="#1e1b4b" />
-            <ellipse cx="32" cy="34" rx="3.2" ry="2.2" fill="#a855f7" />
-          </svg>
-        </div>
-      );
-
-    case 'game-odyssey':
-      return (
-        <div
-          className={baseClass}
-          style={{
-            ...style,
-            background: 'linear-gradient(155deg, #f472b6 0%, #a855f7 52%, #6366f1 100%)',
-          }}
-        >
-          <svg viewBox="0 0 64 64" className="h-[74%] w-[74%]">
-            <polygon
-              points="32,10 38,24 53,26 42,36 45,51 32,43 19,51 22,36 11,26 26,24"
-              fill="#fef08a"
-              stroke="#ffffff"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            <circle cx="32" cy="31" r="4.5" fill="#ec4899" opacity="0.7" />
-          </svg>
-        </div>
-      );
-  }
+  const asset = GAME_ICON_ASSETS[id];
+  return (
+    <div
+      className="relative flex items-center justify-center overflow-hidden shadow-[0_4px_12px_rgba(15,23,42,0.22)] select-none"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: Math.round(size * 0.225),
+        background: asset.bg,
+      }}
+    >
+      <img
+        src={resolveAssetUrl(asset.src)}
+        alt={asset.alt}
+        draggable={false}
+        className="h-full w-full object-cover"
+      />
+    </div>
+  );
 };

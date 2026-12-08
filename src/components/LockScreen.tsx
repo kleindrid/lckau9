@@ -9,6 +9,7 @@ interface LockScreenProps {
   language: LanguageMode;
   flashlightOn: boolean;
   notifications: PushNotification[];
+  introHint?: string | null;
   onTapNotification: (notif: PushNotification) => void;
   onToggleLanguage: () => void;
   onToggleFlashlight: () => void;
@@ -21,6 +22,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
   language,
   flashlightOn,
   notifications,
+  introHint = null,
   onTapNotification,
   onToggleLanguage,
   onToggleFlashlight,
@@ -70,7 +72,13 @@ export const LockScreen: React.FC<LockScreenProps> = ({
       </div>
 
       {/* Bottom Notification Stack, Flashlight, Camera & Swipe Up */}
-      <div className="flex flex-col gap-4 pb-1">
+      <div className="flex flex-col gap-3.5 pb-1">
+        {introHint && (
+          <div className="mx-auto max-w-[310px] rounded-full border border-sky-300/30 bg-sky-950/70 px-3.5 py-1.5 text-center text-[11.5px] font-medium text-sky-100 shadow-lg backdrop-blur-xl">
+            {introHint}
+          </div>
+        )}
+
         {notifications.length > 0 && (
           <div className="no-scrollbar flex max-h-[260px] flex-col gap-2 overflow-y-auto">
             {notifications.map((notif) => {

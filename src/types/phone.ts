@@ -26,9 +26,9 @@ export type PhoneOwner = 'sanghyeok' | 'minseok';
 
 export type MinseokGameId =
   | 'game-rift'
-  | 'game-valley'
-  | 'game-phasma'
-  | 'game-odyssey';
+  | 'game-stardew'
+  | 'game-pokemon'
+  | 'game-hsr';
 
 export type WallpaperId =
   | 'seongnam-night'
@@ -136,6 +136,7 @@ export interface WhatsAppMessage {
   senderName?: string;
   text: string;
   time: string;
+  dateLabel?: string;
   read?: boolean;
   imageUrl?: string;
   attachment?: {
@@ -153,6 +154,7 @@ export interface ScriptedChatStep {
   sender: 'me' | 'them';
   text: string;
   time: string;
+  dateLabel?: string;
   read?: boolean;
   hesitationDraft?: string;
   delayMs?: number;
@@ -258,6 +260,7 @@ export interface DirectMessageItem {
   sender: 'me' | 'them';
   text: string;
   time: string;
+  dateLabel?: string;
   whatsappContact?: WhatsAppContactAttachment;
 }
 

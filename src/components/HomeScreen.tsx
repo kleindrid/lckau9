@@ -1,6 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { BookOpen, ChevronRight, Minus, MoreHorizontal, Search, Sparkles } from 'lucide-react';
+import {
+  BookOpen,
+  ChevronRight,
+  Compass,
+  HelpCircle,
+  Minus,
+  MoreHorizontal,
+  Search,
+  Sparkles,
+} from 'lucide-react';
 import {
   AppId,
   JournalEntry,
@@ -9,6 +18,16 @@ import {
   WeatherCity,
 } from '../types/phone';
 import { AppIcon, GameAppIcon } from './AppIcons';
+
+export interface HomeChapter1Guide {
+  completedCount: number;
+  totalCount: number;
+  nextTaskTitle: string;
+  nextAppLabel: string;
+  allDone: boolean;
+  onGoToNextTask: () => void;
+  onOpenTutorial: () => void;
+}
 
 interface HomeScreenProps {
   phoneOwner?: PhoneOwner;
@@ -27,6 +46,7 @@ interface HomeScreenProps {
   savedPdfDownloaded?: boolean;
   spyAppInstalled?: boolean;
   deletingSpyAppPhase?: 'jiggle' | 'removing' | null;
+  chapter1Guide?: HomeChapter1Guide | null;
   onOpenApp: (app: AppId) => void;
   onOpenGame?: (gameTitle: string) => void;
   onOpenSearch: () => void;
@@ -62,9 +82,9 @@ const MINSEOK_ROW_2_APPS: { id: AppId; label: string }[] = [
 
 const MINSEOK_GAMES: { id: MinseokGameId; label: string }[] = [
   { id: 'game-rift', label: 'Wild Rift' },
-  { id: 'game-valley', label: 'Cozy Valley' },
-  { id: 'game-phasma', label: 'Phasma Co-op' },
-  { id: 'game-odyssey', label: 'Star Odyssey' },
+  { id: 'game-stardew', label: 'Stardew Valley' },
+  { id: 'game-pokemon', label: 'Pokémon GO' },
+  { id: 'game-hsr', label: 'Star Rail' },
 ];
 
 const DOCK_APPS: AppId[] = ['phone', 'safari', 'whatsapp'];
@@ -84,6 +104,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   savedPdfDownloaded = false,
   spyAppInstalled = false,
   deletingSpyAppPhase = null,
+  chapter1Guide = null,
   onOpenApp,
   onOpenGame,
   onOpenSearch,
@@ -327,8 +348,56 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               {spyAppInstalled && renderGridIcon({ id: 'spy', label: 'Spy' })}
             </div>
 
-            {/* Breathing room above Search + Dock */}
-            <div className="flex-1" />
+            {/* Breathing room above Search + Dock (+ Chapter 1 Quick Guide) */}
+            <div className="flex flex-1 flex-col justify-center py-2">
+              {chapter1Guide && (
+                <div className="rounded-[20px] border border-white/15 bg-black/55 p-3 shadow-[0_12px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <Compass
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          chapter1Guide.allDone
+                            ? 'text-emerald-400'
+                            : 'text-sky-400'
+                        }`}
+                      />
+                      <span className="text-[10.5px] font-bold tracking-wider text-white/85 uppercase tabular-nums">
+                        Ch. 01 Guide · {chapter1Guide.completedCount}/
+                        {chapter1Guide.totalCount}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={chapter1Guide.onOpenTutorial}
+                      className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10.5px] font-medium text-zinc-200 transition-colors hover:bg-white/20 hover:text-white"
+                    >
+                      <HelpCircle className="h-3 w-3 text-sky-300" />
+                      <span>Tutorial</span>
+                    </button>
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between gap-2.5">
+                    <p className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-white">
+                      {chapter1Guide.nextTaskTitle}
+                    </p>
+                    <button
+                      type="button"
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={chapter1Guide.onGoToNextTask}
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors active:scale-95 ${
+                        chapter1Guide.allDone
+                          ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
+                          : 'bg-sky-500 text-white hover:bg-sky-400'
+                      }`}
+                    >
+                      <span>{chapter1Guide.nextAppLabel}</span>
+                      <ChevronRight className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* PAGE 2: Apple Journal Widget */}

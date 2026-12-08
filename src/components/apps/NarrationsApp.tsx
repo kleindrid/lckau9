@@ -144,7 +144,8 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
   useEffect(() => {
     const isForestReplay =
       replayIndex !== null &&
-      selected?.id === 'narration-ch13-woods-killer' &&
+      (selected?.id === 'narration-ch13-woods-killer' ||
+        selected?.id === 'narration-ch13-woods-split') &&
       !soundMuted;
 
     if (!isForestReplay || replayIndex === null) {
@@ -154,7 +155,13 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
     }
 
     const stepMode: ForestStepMode =
-      replayIndex <= 1 ? 'walking' : replayIndex <= 9 ? 'creeping' : 'still';
+      selected?.id === 'narration-ch13-woods-split'
+        ? 'still'
+        : replayIndex <= 1
+        ? 'walking'
+        : replayIndex <= 9
+        ? 'creeping'
+        : 'still';
 
     if (!forestAmbienceRef.current) {
       forestAmbienceRef.current = startForestWalkAmbience(stepMode);
@@ -339,7 +346,8 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
   useEffect(() => {
     const isWoodsStandoffReplay =
       replayIndex !== null &&
-      selected?.id === 'narration-ch13-woods-standoff' &&
+      (selected?.id === 'narration-ch13-woods-standoff' ||
+        selected?.id === 'narration-ch13-woods-backstory-part3') &&
       !soundMuted;
 
     if (!isWoodsStandoffReplay) {

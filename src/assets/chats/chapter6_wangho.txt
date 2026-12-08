@@ -6,6 +6,7 @@ subtitle: Verified Contact · Protected Ally
 number: +82 10-0000-0404
 avatar: wangho
 unread: 0
+date: Sunday, Oct 25
 
 ---
 sender: them

@@ -185,6 +185,13 @@ export const CHAPTERS: ChapterInfo[] = [
     subtitle: 'Tuesday, November 3',
     unlocked: true,
   },
+  {
+    id: 15,
+    code: 'Chapter 15',
+    title: 'Day 15 · 25 Days Later',
+    subtitle: 'Saturday, November 28 · 25 Days Later',
+    unlocked: true,
+  },
 ];
 
 export const NEWS_ARTICLES: NewsArticle[] = loadNewsArticles();
@@ -686,6 +693,36 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
                 mood: 'Resolved · Exhausted',
                 body: fullCh13Body,
               };
+
+              if (chapterId >= 15) {
+                const fullCh14Body = [
+                  CH14_JOURNAL_ENTRY.body,
+                  CH14_JOURNAL_AFTER_HOSPITAL_ADDENDUM,
+                  CH14_JOURNAL_AFTER_SUHWAN_ADDENDUM,
+                  CH14_JOURNAL_AFTER_KANG_MAIL_ADDENDUM,
+                  CH14_JOURNAL_AFTER_WANGHO_EVENING_ADDENDUM,
+                ]
+                  .filter(Boolean)
+                  .join('\n\n');
+
+                const j14Entry: JournalEntry = {
+                  ...CH14_JOURNAL_ENTRY,
+                  mood: 'Reflective · Packing Up',
+                  body: fullCh14Body,
+                };
+
+                return [
+                  CH15_JOURNAL_ENTRY,
+                  j14Entry,
+                  j13Entry,
+                  j12Entry,
+                  j11Entry,
+                  j10Entry,
+                  j9Entry,
+                  j8Entry,
+                  ...baseEntries,
+                ];
+              }
 
               return [
                 j13Entry,
@@ -6848,6 +6885,563 @@ export const CH14_SUHWAN_SCRIPT: ScriptedChatStep[] = [
 export const CH14_JOURNAL_AFTER_SUHWAN_ADDENDUM =
   "18:12 Update: An unfamiliar number texted me at 18:00—it turned out to be Suhwan. Shaken and overwhelmed, he asked whether Jaehyuk will face prosecution and admitted he doesn't know how to breathe, let alone accept Wangho as an older brother after discovering he was lied to about his own mother and past. I reminded him to take things one hour at a time and not to carry anyone else's crimes as his identity—whatever they stole from his past, his kindness and who he is today belong to him.";
 
+export const CH14_HYUNJUN_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'hj-sh-ch14-open-1',
+    sender: 'them',
+    text: 'Hey Sanghyeok',
+    time: 'Tuesday, 18:20',
+  },
+  {
+    id: 'hj-sh-ch14-open-2',
+    sender: 'them',
+    text: 'I should call you hyung right?',
+    time: 'Tuesday, 18:20',
+  },
+  {
+    id: 'hj-sh-ch14-open-3',
+    sender: 'them',
+    text: 'Was it necessary to lie about your age? kkkk',
+    time: 'Tuesday, 18:20',
+  },
+  {
+    id: 'hj-sh-ch14-open-4',
+    sender: 'them',
+    text: 'Anyway, sorry for everything',
+    time: 'Tuesday, 18:20',
+  },
+];
+
+export const CH14_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-hj-ch14-1',
+    sender: 'me',
+    text: "Hi Hyunjun, don't worry about that.",
+    time: 'Tuesday, 18:20',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-2',
+    sender: 'them',
+    text: "I shouldn't have accused you like that, I'm really sorry",
+    time: 'Tuesday, 18:21',
+    delayMs: 1650,
+  },
+  {
+    id: 'hj-sh-ch14-3',
+    sender: 'them',
+    text: "Ever since you got here you've been nice to me and I went crazy on you, I'm really sorry",
+    time: 'Tuesday, 18:21',
+    delayMs: 2150,
+  },
+  {
+    id: 'sh-hj-ch14-4',
+    sender: 'me',
+    text: 'No problem, it was a really stressful week',
+    time: 'Tuesday, 18:21',
+    read: true,
+  },
+  {
+    id: 'sh-hj-ch14-5',
+    sender: 'me',
+    text: "I was suspicious of you too when you accused me, so I guess we're even",
+    time: 'Tuesday, 18:22',
+    read: true,
+  },
+  {
+    id: 'sh-hj-ch14-6',
+    sender: 'me',
+    text: 'But all of that is over now',
+    time: 'Tuesday, 18:22',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-7',
+    sender: 'them',
+    text: 'Are you going to leave town?',
+    time: 'Tuesday, 18:22',
+    delayMs: 1600,
+  },
+  {
+    id: 'sh-hj-ch14-8',
+    sender: 'me',
+    text: 'Yes, my job is done',
+    time: 'Tuesday, 18:22',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-9',
+    sender: 'them',
+    text: 'Ah',
+    time: 'Tuesday, 18:23',
+    delayMs: 1150,
+  },
+  {
+    id: 'hj-sh-ch14-10',
+    sender: 'them',
+    text: "Do you know what's going to happen to our dorm?",
+    time: 'Tuesday, 18:23',
+    delayMs: 1750,
+  },
+  {
+    id: 'sh-hj-ch14-11',
+    sender: 'me',
+    text: "I heard they're going to shut it down.",
+    time: 'Tuesday, 18:23',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-12',
+    sender: 'them',
+    text: "Yeah, I graduate next month, I think I'm going to leave town too",
+    time: 'Tuesday, 18:24',
+    delayMs: 1950,
+  },
+  {
+    id: 'hj-sh-ch14-13',
+    sender: 'them',
+    text: "It's too heavy to stay around here hyung",
+    time: 'Tuesday, 18:24',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-hj-ch14-14',
+    sender: 'me',
+    text: 'True, you should start over somewhere else',
+    time: 'Tuesday, 18:24',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-15',
+    sender: 'them',
+    text: 'I feel empty, how do you feel?',
+    time: 'Tuesday, 18:24',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-hj-ch14-16',
+    sender: 'me',
+    text: "Can't really say, you guys were nice to me, but I was on a mission",
+    time: 'Tuesday, 18:25',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-17',
+    sender: 'me',
+    text: "I can't imagine what you guys must be going through",
+    time: 'Tuesday, 18:25',
+    delayMs: 1750,
+  },
+  {
+    id: 'hj-sh-ch14-18',
+    sender: 'me',
+    text: "But you and Minseok can have each other's back now",
+    time: 'Tuesday, 18:25',
+    delayMs: 1850,
+  },
+  {
+    id: 'hj-sh-ch14-19',
+    sender: 'them',
+    text: "Yeah, we're going to need it.",
+    time: 'Tuesday, 18:25',
+    delayMs: 1450,
+  },
+  {
+    id: 'hj-sh-ch14-20',
+    sender: 'them',
+    text: 'They were really close, the three of them',
+    time: 'Tuesday, 18:26',
+    delayMs: 1700,
+  },
+  {
+    id: 'hj-sh-ch14-21',
+    sender: 'them',
+    text: "I came along later, it wasn't the same thing, but it was fun.",
+    time: 'Tuesday, 18:26',
+    delayMs: 1950,
+  },
+  {
+    id: 'hj-sh-ch14-22',
+    sender: 'them',
+    text: "I'm gonna miss everyone so much.",
+    time: 'Tuesday, 18:26',
+    delayMs: 1600,
+  },
+  {
+    id: 'hj-sh-ch14-23',
+    sender: 'them',
+    text: "And Jaehyuk, I still can't believe it.",
+    time: 'Tuesday, 18:26',
+    delayMs: 1700,
+  },
+  {
+    id: 'hj-sh-ch14-24',
+    sender: 'them',
+    text: 'I always used to talk to him…',
+    time: 'Tuesday, 18:27',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-hj-ch14-25',
+    sender: 'me',
+    text: 'I hope you guys manage to find peace.',
+    time: 'Tuesday, 18:27',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-26',
+    sender: 'them',
+    text: "Thanks hyung, I'm gonna need it",
+    time: 'Tuesday, 18:27',
+    delayMs: 1550,
+  },
+  {
+    id: 'hj-sh-ch14-27',
+    sender: 'them',
+    text: 'And sorry again.',
+    time: 'Tuesday, 18:27',
+    delayMs: 1300,
+  },
+  {
+    id: 'hj-sh-ch14-28',
+    sender: 'them',
+    text: 'You were nice to me from the start.',
+    time: 'Tuesday, 18:28',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-hj-ch14-29',
+    sender: 'me',
+    text: 'You deserve it',
+    time: 'Tuesday, 18:28',
+    read: true,
+  },
+  {
+    id: 'sh-hj-ch14-29b',
+    sender: 'me',
+    text: "Im happy you're well.",
+    time: 'Tuesday, 18:28',
+    read: true,
+  },
+  {
+    id: 'sh-hj-ch14-30',
+    sender: 'me',
+    text: 'Good luck on your next journey Hyunjun 🙂',
+    time: 'Tuesday, 18:28',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch14-31',
+    sender: 'them',
+    text: 'Thanks, you too hyung.',
+    time: 'Tuesday, 18:28',
+    delayMs: 1500,
+  },
+];
+
+export const CH14_KANG_THANKING_MAIL: MailItem =
+  loadEmailById('ch14-kang-thanking-mail', resolveEmailRecording) ?? {
+    id: 'ch14-kang-thanking-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'Thank You, Officer Lee Sanghyeok — Case Closure & Final Handover',
+    preview:
+      'Before you leave Gyeong-gwan tonight, I wanted to thank you properly on behalf of our entire unit for everything you did to bring this case to an end.',
+    body: `Officer Lee Sanghyeok,\n\nBefore you board the train back to Seoul tonight, I wanted to send a proper thank-you on behalf of the Special Investigation Unit and everyone here at Central Precinct.\n\nLooking back over every report from the past week, none of this would have ended the way it did without you. From the moment you first reached out after losing the Chief Lieutenant, you noticed connections the rest of the precinct missed—including the missing Dorm 304 keys on Minhyung's case file, the hidden link to Cold Case #GG-0814, and the quiet pattern tying Park Jaehyuk and his grandmother back to 2008.\n\nMost officers sent undercover stop the moment command orders them to stand down. You stayed inside Dorm 304, looked after those students when they had nobody else left to trust, and walked into the northern woods before dawn knowing how thin the margin was. Because of you, Kim Hyukkyu made it home alive, Park Suhwan was finally returned to his family after eighteen years, and Park Jaehyuk will stand trial for every life he stole.\n\nThe Chief Lieutenant—and the three officers we lost on that transport—would be deeply proud to have served alongside you. Your final field report and Seoul transfer clearance have both been signed off cleanly on my desk; there is nothing left keeping you tied down here.\n\nThank you again, Sanghyeok. Take a long rest when you get back to the capital, and don't carry the weight of the people we couldn't reach in time. If Gyeong-gwan ever owes an officer a debt it can't repay, it's you.\n\nWith deepest respect and gratitude,\n\nInspector Kang Minhyeok\nSpecial Investigation Unit · Gyeong-gwan`,
+    time: '18:45',
+    unread: true,
+  };
+
+export const CH14_JOURNAL_AFTER_KANG_MAIL_ADDENDUM =
+  "18:45 Update: Inspector Kang Minhyeok sent a formal thank-you letter before my train back to Seoul—confirming my final transfer clearance is signed off and thanking me on behalf of the Special Investigation Unit and the Chief Lieutenant's memory. After everything we lost getting here, hearing it put in writing feels quiet and heavy all at once.";
+
+export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-wh-ch14-1',
+    sender: 'me',
+    text: 'Hey Wangho. How are you? Do you want to talk?',
+    time: 'Tuesday, 19:30',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-2',
+    sender: 'them',
+    text: "I'm... just deep in thought right now.",
+    time: 'Tuesday, 19:30',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-wh-ch14-3',
+    sender: 'me',
+    text: 'Have you talked to Geumjae yet?',
+    time: 'Tuesday, 19:31',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-4',
+    sender: 'them',
+    text: 'Yeah, that was the first thing I did.',
+    time: 'Tuesday, 19:31',
+    delayMs: 1500,
+  },
+  {
+    id: 'wh-sh-ch14-5',
+    sender: 'them',
+    text: 'He said he was really sad about everything, but he thanked me... He said I helped him face his mother and be more independent.',
+    time: 'Tuesday, 19:31',
+    delayMs: 2450,
+  },
+  {
+    id: 'wh-sh-ch14-6',
+    sender: 'them',
+    text: "And honestly, I don’t blame her. She lost a son, it's natural she is very protective of him..",
+    time: 'Tuesday, 19:32',
+    delayMs: 2200,
+  },
+  {
+    id: 'wh-sh-ch14-7',
+    sender: 'them',
+    text: "He's even thinking about going to study in China now or something like that.",
+    time: 'Tuesday, 19:32',
+    delayMs: 1950,
+  },
+  {
+    id: 'sh-wh-ch14-8',
+    sender: 'me',
+    text: "That's good to hear. And how about Suhwan?",
+    time: 'Tuesday, 19:33',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-9',
+    sender: 'them',
+    text: "We haven't talked much yet. Everything still feels so incredibly strange.",
+    time: 'Tuesday, 19:33',
+    delayMs: 1950,
+  },
+  {
+    id: 'wh-sh-ch14-10',
+    sender: 'them',
+    text: "He's really sensitive right now, and honestly, so am I. But I told him he can sleep over here at my place, of course.",
+    time: 'Tuesday, 19:34',
+    delayMs: 2400,
+  },
+  {
+    id: 'sh-wh-ch14-11',
+    sender: 'me',
+    text: 'His house was completely sealed off by the police anyway.',
+    time: 'Tuesday, 19:34',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-12',
+    sender: 'them',
+    text: "Yeah, I know... He stayed over at Wooje's place last night.",
+    time: 'Tuesday, 19:35',
+    delayMs: 1800,
+  },
+  {
+    id: 'wh-sh-ch14-13',
+    sender: 'them',
+    text: 'I really want him to come here, but at the same time I keep wondering if I should just move out too. This place carries such a heavy energy...',
+    time: 'Tuesday, 19:35',
+    delayMs: 2550,
+  },
+  {
+    id: 'sh-wh-ch14-14',
+    sender: 'me',
+    text: 'I think Suhwan is going to want to stay close to his brother.',
+    time: 'Tuesday, 19:36',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-15',
+    sender: 'them',
+    text: '...',
+    time: 'Tuesday, 19:36',
+    delayMs: 1150,
+  },
+  {
+    id: 'wh-sh-ch14-16',
+    sender: 'them',
+    text: 'His brother...',
+    time: 'Tuesday, 19:36',
+    delayMs: 1450,
+  },
+  {
+    id: 'sh-wh-ch14-17',
+    sender: 'me',
+    text: 'Give it some time. Things are still too fresh for both of you.',
+    time: 'Tuesday, 19:37',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-18',
+    sender: 'me',
+    text: 'But if you do decide to move, I completely support you. This city really is strange, and I just want you to be okay.',
+    time: 'Tuesday, 19:37',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-19',
+    sender: 'them',
+    text: 'Are you leaving now, Sanghyeok?',
+    time: 'Tuesday, 19:38',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-wh-ch14-20',
+    sender: 'me',
+    text: "Yeah, I'm heading back to the capital.",
+    time: 'Tuesday, 19:38',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-21',
+    sender: 'me',
+    text: 'But wherever you end up choosing to move, I can always come visit you.',
+    time: 'Tuesday, 19:39',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-22',
+    sender: 'them',
+    text: "Wow... I didn't imagine we'd have so little time together.",
+    time: 'Tuesday, 19:39',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-wh-ch14-23',
+    sender: 'me',
+    text: "Don't worry about that. I don't intend to disappear or stop contacting you.",
+    time: 'Tuesday, 19:40',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-24',
+    sender: 'them',
+    text: 'Does the police plan on telling Eunhee that Jaehyuk is her son?',
+    time: 'Tuesday, 19:40',
+    delayMs: 1950,
+  },
+  {
+    id: 'sh-wh-ch14-25',
+    sender: 'me',
+    text: "I don't think so. Jaehyuk specifically asked us not to say anything to her.",
+    time: 'Tuesday, 19:41',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26',
+    sender: 'me',
+    text: "He said it would just ruin another person's life... He just wants everyone to forget he ever existed.",
+    time: 'Tuesday, 19:41',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-27',
+    sender: 'them',
+    text: "I never would've imagined... He was always such a quiet, calm person.",
+    time: 'Tuesday, 19:42',
+    delayMs: 2000,
+  },
+  {
+    id: 'sh-wh-ch14-28',
+    sender: 'me',
+    text: "Yeah... He went through a lot. But he's cooperating now, and he's going to pay for everything he did.",
+    time: 'Tuesday, 19:42',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-29',
+    sender: 'them',
+    text: 'Siwoo told me the truth about what happened back then...',
+    time: 'Tuesday, 19:43',
+    delayMs: 1850,
+  },
+  {
+    id: 'wh-sh-ch14-30',
+    sender: 'them',
+    text: 'And it was exactly what you thought, Sanghyeok.',
+    time: 'Tuesday, 19:43',
+    delayMs: 1650,
+  },
+  {
+    id: 'wh-sh-ch14-31',
+    sender: 'them',
+    text: 'Dohyeon was just trying to help him get some money... Kwanghee disappeared before paying Siwoo, so Dohyeon went after him to demand what was owed, but he never came back.',
+    time: 'Tuesday, 19:44',
+    delayMs: 2700,
+  },
+  {
+    id: 'wh-sh-ch14-32',
+    sender: 'them',
+    text: 'Siwoo said he feels so guilty about everything...',
+    time: 'Tuesday, 19:44',
+    delayMs: 1650,
+  },
+  {
+    id: 'wh-sh-ch14-33',
+    sender: 'them',
+    text: "And he's furious at Jaehyuk. He used to help Jaehyuk out whenever he needed it... he can't process how Jaehyuk could do all of this to everyone.",
+    time: 'Tuesday, 19:45',
+    delayMs: 2550,
+  },
+  {
+    id: 'sh-wh-ch14-34',
+    sender: 'me',
+    text: "Tell Siwoo not to carry that guilt. Nobody could have predicted the depth of Jaehyuk's dark side, least of all the people who were kindest to him.",
+    time: 'Tuesday, 19:45',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-35',
+    sender: 'me',
+    text: "It wasn't Siwoo's fault, and it wasn't Dohyeon's either. They were just looking out for each other.",
+    time: 'Tuesday, 19:46',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-36',
+    sender: 'them',
+    text: "I'll tell him... thank you, Sanghyeok.",
+    time: 'Tuesday, 19:46',
+    delayMs: 1600,
+  },
+  {
+    id: 'wh-sh-ch14-37',
+    sender: 'them',
+    text: 'Hey, can I come over and help you pack your things?',
+    time: 'Tuesday, 19:47',
+    delayMs: 1750,
+  },
+  {
+    id: 'wh-sh-ch14-38',
+    sender: 'them',
+    text: "I really need to distract myself for a few hours... if I sit here doing nothing, I know I'm just going to start crying again.",
+    time: 'Tuesday, 19:47',
+    delayMs: 2450,
+  },
+  {
+    id: 'sh-wh-ch14-39',
+    sender: 'me',
+    text: 'Of course. Come over whenever you\'re ready. I really appreciate your company…',
+    time: 'Tuesday, 19:48',
+    read: true,
+  },
+];
+
+export const CH14_JOURNAL_AFTER_WANGHO_EVENING_ADDENDUM =
+  "19:48 Update: After Suhwan and Hyunjun both reached out, I checked in on Wangho before leaving Gyeong-gwan. Geumjae is thinking about studying abroad, Suhwan is staying with Wooje while his house remains sealed, and Siwoo finally told Wangho how Dohyeon had only been trying to help him recover what Kwanghee owed. Wangho asked to come over and help me pack so he wouldn't sit alone with everything.";
+
+export const CH15_JOURNAL_ENTRY: JournalEntry = {
+  id: 'j15',
+  title: 'Day 15 — Twenty-Five Days Later',
+  date: 'Saturday, Nov 28',
+  mood: 'Quiet · Settling In',
+  body: '10:00 — Saturday, November 28. Twenty-five days have passed since I packed up in Gyeong-gwan and returned to Seoul. Wangho finally left that old house behind and moved into a brighter place with Suhwan slowly settling in beside him, Geumjae got his visa ready to study abroad, and back on campus Minseok, Hyunjun, Jihoon, and Mingyu are preparing to cross the graduation stage next week—remembering the friends who never got to stand beside them. Even Kiin is back to writing about bakery cream buns and crosswalk timers. After everything we lived through, watching them step into ordinary life again feels like the real closure.',
+};
+
 export const CH13_MINSEOK_HOSPITAL_SCRIPT = CH14_MINSEOK_HOSPITAL_SCRIPT;
 
 const CALL_LOGS_BY_CHAPTER: { chapter: number; log: CallLogItem }[] = [
@@ -7260,7 +7854,7 @@ export const INITIAL_ALARMS: AlarmItem[] = [
   { id: 'a3', time: '23:15', label: 'Hallway perimeter check', enabled: true },
 ];
 
-export const MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
+const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-jihoon',
     name: 'Jihoon',
@@ -7840,6 +8434,31 @@ export const MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   },
 ];
 
+const MINSEOK_CHAT_WEEKDAY_DATES: Record<string, string> = {
+  friday: 'Friday, Oct 23',
+  saturday: 'Saturday, Oct 24',
+  sunday: 'Sunday, Oct 25',
+  monday: 'Monday, Oct 26',
+  tuesday: 'Tuesday, Oct 27',
+  wednesday: 'Wednesday, Oct 28',
+};
+
+export const MINSEOK_PHONE_CHATS: WhatsAppChat[] = RAW_MINSEOK_PHONE_CHATS.map(
+  (chat) => ({
+    ...chat,
+    messages: chat.messages.map((msg) => {
+      if (msg.dateLabel) return msg;
+      const weekdayMatch = msg.time.match(
+        /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i
+      );
+      const mappedDate = weekdayMatch
+        ? MINSEOK_CHAT_WEEKDAY_DATES[weekdayMatch[1].toLowerCase()]
+        : undefined;
+      return mappedDate ? { ...msg, dateLabel: mappedDate } : msg;
+    }),
+  })
+);
+
 export const MINSEOK_PHONE_NOTES: NoteItem[] = [
   {
     id: 'ms-note-1',
@@ -7863,22 +8482,9 @@ export const MINSEOK_PHONE_NOTES: NoteItem[] = [
 
 export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
   {
-    id: 'ms-photo-1',
-    title: '',
-    date: 'Oct 28 · 21:14',
-    location: '',
-    palette: ['#f5ebe0', '#e3d5ca', '#d5bdaf'],
-    dataUrl: resolveAssetUrl(
-      '/assets/aistudio/e56493ca2058be56006468988bba7aa0_2087155f.jpg'
-    ),
-    favorite: true,
-    caption: '',
-    source: 'camera',
-  },
-  {
     id: 'ms-photo-2',
     title: '',
-    date: 'Oct 27 · 19:40',
+    date: 'Oct 20 · 19:40',
     location: '',
     palette: ['#cbd5e1', '#94a3b8', '#475569'],
     dataUrl: resolveAssetUrl(
@@ -7887,124 +8493,6 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     favorite: true,
     caption: '',
     source: 'camera',
-  },
-  {
-    id: 'ms-photo-3',
-    title: '',
-    date: 'Oct 26 · 15:22',
-    location: '',
-    palette: ['#7f1d1d', '#991b1b', '#1f2937'],
-    dataUrl: resolveAssetUrl(
-      '/assets/aistudio/f929a65eb338cf7bc317cc33ded6b0d7_a3eb6b58.jpg'
-    ),
-    favorite: false,
-    caption: '',
-    source: 'camera',
-  },
-  {
-    id: 'ms-photo-4',
-    title: '',
-    date: 'Oct 25 · 14:10',
-    location: '',
-    palette: ['#78350f', '#92400e', '#d6d3d1'],
-    dataUrl: resolveAssetUrl(
-      '/assets/aistudio/9ac0b778907103c0afe4df6f5aba9ebb_e8cb718c.jpg'
-    ),
-    favorite: false,
-    caption: '',
-    source: 'gallery',
-  },
-  {
-    id: 'ms-photo-5',
-    title: '',
-    date: 'Oct 24 · 22:05',
-    location: '',
-    palette: ['#44403c', '#78716c', '#d6d3d1'],
-    dataUrl: resolveAssetUrl(
-      '/assets/aistudio/07729bac696f9bd979762f151ed8b653_33a1a0a5.jpg'
-    ),
-    favorite: false,
-    caption: '',
-    source: 'gallery',
-  },
-  {
-    id: 'ms-photo-6',
-    title: '',
-    date: 'Oct 24 · 20:18',
-    location: '',
-    palette: ['#18181b', '#27272a', '#ea580c'],
-    dataUrl: resolveAssetUrl(
-      '/assets/aistudio/e30c2fcfe5a4a21fd9f47ec82c7582d0_a0d77d67.jpg'
-    ),
-    favorite: false,
-    caption: '',
-    source: 'camera',
-  },
-  {
-    id: 'ms-photo-7',
-    title: '',
-    date: 'Oct 23 · 15:45',
-    location: '',
-    palette: ['#3f6212', '#78350f', '#a8a29e'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_e56e31dc.png'),
-    favorite: true,
-    caption: '',
-    source: 'camera',
-  },
-  {
-    id: 'ms-photo-8',
-    title: '',
-    date: 'Oct 23 · 17:10',
-    location: '',
-    palette: ['#b45309', '#d97706', '#a8a29e'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_2e5740ba.png'),
-    favorite: false,
-    caption: '',
-    source: 'camera',
-  },
-  {
-    id: 'ms-photo-9',
-    title: '',
-    date: 'Oct 22 · 17:55',
-    location: '',
-    palette: ['#365314', '#57534e', '#d6d3d1'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_b5cbfff4.png'),
-    favorite: false,
-    caption: '',
-    source: 'camera',
-  },
-  {
-    id: 'ms-photo-10',
-    title: '',
-    date: 'Oct 21 · 23:40',
-    location: '',
-    palette: ['#be123c', '#fda4af', '#f5f5f4'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_90f10aa1.png'),
-    favorite: false,
-    caption: '',
-    source: 'gallery',
-  },
-  {
-    id: 'ms-photo-11',
-    title: '',
-    date: 'Oct 20 · 13:20',
-    location: '',
-    palette: ['#991b1b', '#d97706', '#e7e5e4'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_18b40cbf.png'),
-    favorite: true,
-    caption: '',
-    source: 'gallery',
-  },
-  {
-    id: 'ms-photo-12',
-    title: '',
-    date: 'Oct 20 · 13:24',
-    location: '',
-    palette: ['#57534e', '#a8a29e', '#fef3c7'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_e32903d9.png'),
-    favorite: false,
-    caption: '',
-    source: 'gallery',
   },
   {
     id: 'ms-photo-13',
@@ -8025,6 +8513,137 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     palette: ['#334155', '#94a3b8', '#e2e8f0'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_34e6aa77.png'),
     favorite: false,
+    caption: '',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-10',
+    title: '',
+    date: 'Oct 10 · 23:40',
+    location: '',
+    palette: ['#be123c', '#fda4af', '#f5f5f4'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_90f10aa1.png'),
+    favorite: false,
+    caption: '',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-8',
+    title: '',
+    date: 'Sep 13 · 17:10',
+    location: '',
+    palette: ['#b45309', '#d97706', '#a8a29e'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_2e5740ba.png'),
+    favorite: false,
+    caption: '',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-4',
+    title: '',
+    date: 'Aug 20 · 14:10',
+    location: '',
+    palette: ['#78350f', '#92400e', '#d6d3d1'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/9ac0b778907103c0afe4df6f5aba9ebb_e8cb718c.jpg'
+    ),
+    favorite: false,
+    caption: '',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-3',
+    title: '',
+    date: 'Aug 13 · 15:22',
+    location: '',
+    palette: ['#7f1d1d', '#991b1b', '#1f2937'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/f929a65eb338cf7bc317cc33ded6b0d7_a3eb6b58.jpg'
+    ),
+    favorite: false,
+    caption: '',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-11',
+    title: '',
+    date: 'Jul 22 · 13:20',
+    location: '',
+    palette: ['#991b1b', '#d97706', '#e7e5e4'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_18b40cbf.png'),
+    favorite: true,
+    caption: '',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-1',
+    title: '',
+    date: 'Jul 14 · 21:14',
+    location: '',
+    palette: ['#f5ebe0', '#e3d5ca', '#d5bdaf'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/e56493ca2058be56006468988bba7aa0_2087155f.jpg'
+    ),
+    favorite: true,
+    caption: '',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-6',
+    title: '',
+    date: 'Jun 5 · 20:18',
+    location: '',
+    palette: ['#18181b', '#27272a', '#ea580c'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/e30c2fcfe5a4a21fd9f47ec82c7582d0_a0d77d67.jpg'
+    ),
+    favorite: false,
+    caption: '',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-5',
+    title: '',
+    date: 'Jun 2 · 22:05',
+    location: '',
+    palette: ['#44403c', '#78716c', '#d6d3d1'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/07729bac696f9bd979762f151ed8b653_33a1a0a5.jpg'
+    ),
+    favorite: false,
+    caption: '',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-9',
+    title: '',
+    date: 'May 30 · 17:55',
+    location: '',
+    palette: ['#365314', '#57534e', '#d6d3d1'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_b5cbfff4.png'),
+    favorite: false,
+    caption: '',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-12',
+    title: '',
+    date: 'May 23 · 13:24',
+    location: '',
+    palette: ['#57534e', '#a8a29e', '#fef3c7'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_e32903d9.png'),
+    favorite: false,
+    caption: '',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-7',
+    title: '',
+    date: 'May 12 · 15:45',
+    location: '',
+    palette: ['#3f6212', '#78350f', '#a8a29e'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_e56e31dc.png'),
+    favorite: true,
     caption: '',
     source: 'camera',
   },

@@ -51,6 +51,7 @@ import {
   SocialPost,
 } from '../../types/phone';
 import { CHARACTER_ACCOUNTS, NEWS_ARTICLES } from '../../data/initialData';
+import { resolveMessageDateLabel } from '../../utils/chatDates';
 
 const SANGHYEOK_ACCOUNT = CHARACTER_ACCOUNTS.find((a) => a.id === 'sanghyeok');
 const SORTED_CHARACTER_ACCOUNTS = [...CHARACTER_ACCOUNTS].sort((a, b) => {
@@ -277,6 +278,7 @@ export const XApp: React.FC<{
   onSelectProfile?: (accountId: string) => void;
   onSendDm?: (accountId: string, text: string) => void;
   onReadDm?: (accountId: string) => void;
+  currentChapter?: number;
 }> = ({
   posts,
   dmThreads = [],
@@ -299,6 +301,7 @@ export const XApp: React.FC<{
   onSelectProfile,
   onSendDm,
   onReadDm,
+  currentChapter = 1,
 }) => {
   const [navTab, setNavTab] = useState<
     'home' | 'search' | 'community' | 'notifications' | 'messages'
@@ -1165,25 +1168,41 @@ export const XApp: React.FC<{
               </p>
             </div>
           ) : (
-            messages.map((m) => (
-              <div
-                key={m.id}
-                className={`flex flex-col ${m.sender === 'me' ? 'items-end' : 'items-start'}`}
-              >
-                <div
-                  className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-[13.5px] leading-snug ${
-                    m.sender === 'me'
-                      ? 'rounded-br-sm bg-[#1d9bf0] text-white'
-                      : 'rounded-bl-sm bg-zinc-100 text-[#0f1419]'
-                  }`}
-                >
-                  {m.text}
-                </div>
-                <span className="mt-0.5 px-1 text-[10px] text-zinc-400 tabular-nums">
-                  {m.time}
-                </span>
-              </div>
-            ))
+            messages.map((m, idx) => {
+              const dateLabel = resolveMessageDateLabel(m, currentChapter);
+              const prevDateLabel =
+                idx > 0
+                  ? resolveMessageDateLabel(messages[idx - 1], currentChapter)
+                  : null;
+              const showDateSeparator = idx === 0 || dateLabel !== prevDateLabel;
+              return (
+                <React.Fragment key={m.id}>
+                  {showDateSeparator && (
+                    <div className="my-2 flex justify-center">
+                      <span className="rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-500">
+                        {dateLabel}
+                      </span>
+                    </div>
+                  )}
+                  <div
+                    className={`flex flex-col ${m.sender === 'me' ? 'items-end' : 'items-start'}`}
+                  >
+                    <div
+                      className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-[13.5px] leading-snug ${
+                        m.sender === 'me'
+                          ? 'rounded-br-sm bg-[#1d9bf0] text-white'
+                          : 'rounded-bl-sm bg-zinc-100 text-[#0f1419]'
+                      }`}
+                    >
+                      {m.text}
+                    </div>
+                    <span className="mt-0.5 px-1 text-[10px] text-zinc-400 tabular-nums">
+                      {m.time}
+                    </span>
+                  </div>
+                </React.Fragment>
+              );
+            })
           )}
         </div>
 
@@ -2286,6 +2305,7 @@ export const InstagramApp: React.FC<{
   onActiveDmChange?: (accountId: string | null) => void;
   onStoryOpenChange?: (open: boolean) => void;
   onOpenWhatsAppChat?: (chatId: string) => void;
+  currentChapter?: number;
 }> = ({
   posts,
   stories = [],
@@ -2307,6 +2327,7 @@ export const InstagramApp: React.FC<{
   onActiveDmChange,
   onStoryOpenChange,
   onOpenWhatsAppChat,
+  currentChapter = 1,
 }) => {
   const [navTab, setNavTab] = useState<
     'home' | 'search' | 'explore' | 'notifications' | 'messages'
@@ -2970,51 +2991,68 @@ export const InstagramApp: React.FC<{
             </div>
           ) : (
             <>
-              {messages.map((m) => (
-                <motion.div
-                  key={m.id}
-                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className={`flex flex-col ${m.sender === 'me' ? 'items-end' : 'items-start'}`}
-                >
-                  <div
-                    className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-[13.5px] leading-snug ${
-                      m.sender === 'me'
-                        ? 'rounded-br-sm bg-gradient-to-tr from-[#6366f1] via-[#a855f7] to-[#ec4899] text-white'
-                        : 'rounded-bl-sm bg-zinc-100 text-[#0f1419]'
-                    }`}
-                  >
-                    {m.text && <p>{m.text}</p>}
-                    {m.whatsappContact && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenWhatsAppChat?.(m.whatsappContact!.chatId)
-                        }
-                        className="mt-2 flex w-full items-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-2 text-left transition-colors hover:bg-emerald-500/20"
-                      >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white">
-                          <MessageCircle className="h-4 w-4" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-[12px] font-bold text-[#0f1419]">
-                            {m.whatsappContact.name} · {m.whatsappContact.number}
-                          </p>
-                          <p className="truncate text-[10.5px] font-medium text-emerald-700">
-                            {m.whatsappContact.subtitle ??
-                              'Tap to open in WhatsApp'}
-                          </p>
-                        </div>
-                        <ChevronRight className="h-4 w-4 shrink-0 text-emerald-700" />
-                      </button>
+              {messages.map((m, idx) => {
+                const dateLabel = resolveMessageDateLabel(m, currentChapter);
+                const prevDateLabel =
+                  idx > 0
+                    ? resolveMessageDateLabel(messages[idx - 1], currentChapter)
+                    : null;
+                const showDateSeparator =
+                  idx === 0 || dateLabel !== prevDateLabel;
+                return (
+                  <React.Fragment key={m.id}>
+                    {showDateSeparator && (
+                      <div className="my-2 flex justify-center">
+                        <span className="rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-500">
+                          {dateLabel}
+                        </span>
+                      </div>
                     )}
-                  </div>
-                  <span className="mt-0.5 px-1 text-[10px] text-zinc-400 tabular-nums">
-                    {m.time}
-                  </span>
-                </motion.div>
-              ))}
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      className={`flex flex-col ${m.sender === 'me' ? 'items-end' : 'items-start'}`}
+                    >
+                      <div
+                        className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-[13.5px] leading-snug ${
+                          m.sender === 'me'
+                            ? 'rounded-br-sm bg-gradient-to-tr from-[#6366f1] via-[#a855f7] to-[#ec4899] text-white'
+                            : 'rounded-bl-sm bg-zinc-100 text-[#0f1419]'
+                        }`}
+                      >
+                        {m.text && <p>{m.text}</p>}
+                        {m.whatsappContact && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenWhatsAppChat?.(m.whatsappContact!.chatId)
+                            }
+                            className="mt-2 flex w-full items-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-2 text-left transition-colors hover:bg-emerald-500/20"
+                          >
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white">
+                              <MessageCircle className="h-4 w-4" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-[12px] font-bold text-[#0f1419]">
+                                {m.whatsappContact.name} · {m.whatsappContact.number}
+                              </p>
+                              <p className="truncate text-[10.5px] font-medium text-emerald-700">
+                                {m.whatsappContact.subtitle ??
+                                  'Tap to open in WhatsApp'}
+                              </p>
+                            </div>
+                            <ChevronRight className="h-4 w-4 shrink-0 text-emerald-700" />
+                          </button>
+                        )}
+                      </div>
+                      <span className="mt-0.5 px-1 text-[10px] text-zinc-400 tabular-nums">
+                        {m.time}
+                      </span>
+                    </motion.div>
+                  </React.Fragment>
+                );
+              })}
               {isPeerTyping && (
                 <motion.div
                   initial={{ opacity: 0, y: 6 }}
@@ -4630,6 +4668,7 @@ export const SafariApp: React.FC<{
   unlockedMoonArticle?: boolean;
   unlockedNov1WoodsArticle?: boolean;
   unlockedNov2CaseClosedArticle?: boolean;
+  unlockedCh15LocalNews?: boolean;
   tabs: SafariTab[];
   activeTabId: string;
   onSelectTab: (tabId: string) => void;
@@ -4647,6 +4686,7 @@ export const SafariApp: React.FC<{
   unlockedMoonArticle = false,
   unlockedNov1WoodsArticle = false,
   unlockedNov2CaseClosedArticle = false,
+  unlockedCh15LocalNews = false,
   tabs,
   activeTabId,
   onSelectTab,
@@ -4679,6 +4719,9 @@ export const SafariApp: React.FC<{
     if (a.id === 'moon-murder') return unlockedMoonArticle;
     if (a.id === 'nov1-woods-murders') return unlockedNov1WoodsArticle;
     if (a.id === 'nov2-killer-captured') return unlockedNov2CaseClosedArticle;
+    if (a.id === 'ch15-bakery-crosswalk' || a.id === 'ch15-ggu-graduation') {
+      return unlockedCh15LocalNews;
+    }
     if (
       a.id === 'missing-baby-2008-case' ||
       a.id === 'unregistered-adoption-2008' ||
@@ -4881,7 +4924,15 @@ export const SafariApp: React.FC<{
                   className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#16171d] px-3 py-2.5 text-left hover:bg-[#1f212a]"
                 >
                   <div className="min-w-0 pr-2">
-                    <p className="truncate text-[10.5px] font-medium text-red-400">
+                    <p
+                      className={`truncate text-[10.5px] font-medium ${
+                        art.id === 'nov2-killer-captured'
+                          ? 'text-emerald-400'
+                          : art.id.startsWith('ch15-')
+                          ? 'text-sky-400'
+                          : 'text-red-400'
+                      }`}
+                    >
                       {art.source}
                     </p>
                     <p className="truncate text-[12.5px] font-semibold text-white">
@@ -5076,6 +5127,7 @@ export const SafariApp: React.FC<{
               <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#171a21]">
                 {matchingArticles.map((article) => {
                   const isCaseClosed = article.id === 'nov2-killer-captured';
+                  const isLocalBeat = article.id.startsWith('ch15-');
                   const isLatestCrime =
                     (article.id === 'nov1-woods-murders' &&
                       !unlockedNov2CaseClosedArticle) ||
@@ -5104,7 +5156,11 @@ export const SafariApp: React.FC<{
                           ) : (
                             <Globe
                               className={`h-3.5 w-3.5 shrink-0 ${
-                                isCaseClosed ? 'text-emerald-400' : 'text-zinc-400'
+                                isCaseClosed
+                                  ? 'text-emerald-400'
+                                  : isLocalBeat
+                                  ? 'text-sky-400'
+                                  : 'text-zinc-400'
                               }`}
                             />
                           )}
@@ -5112,6 +5168,8 @@ export const SafariApp: React.FC<{
                             className={`truncate font-semibold ${
                               isCaseClosed
                                 ? 'text-emerald-400'
+                                : isLocalBeat
+                                ? 'text-sky-300'
                                 : isLatestCrime
                                 ? 'text-red-400'
                                 : 'text-zinc-300'
@@ -5124,6 +5182,8 @@ export const SafariApp: React.FC<{
                           className={`shrink-0 rounded px-1.5 py-0.5 text-[9.5px] font-bold tracking-wider uppercase ${
                             isCaseClosed
                               ? 'bg-emerald-500/15 text-emerald-300'
+                              : isLocalBeat
+                              ? 'bg-sky-500/15 text-sky-300'
                               : isReport
                               ? 'bg-amber-500/15 text-amber-300'
                               : isArchive
@@ -5133,6 +5193,8 @@ export const SafariApp: React.FC<{
                         >
                           {isCaseClosed
                             ? 'Case Closed'
+                            : isLocalBeat
+                            ? 'Local'
                             : isReport
                             ? 'Report'
                             : isArchive
@@ -5170,6 +5232,8 @@ export const SafariApp: React.FC<{
                 className={`text-[11px] font-bold tracking-wide uppercase ${
                   activeArticle.id === 'nov2-killer-captured'
                     ? 'text-emerald-400'
+                    : activeArticle.id.startsWith('ch15-')
+                    ? 'text-sky-400'
                     : 'text-red-400'
                 }`}
               >

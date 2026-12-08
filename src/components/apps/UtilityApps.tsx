@@ -41,6 +41,70 @@ import {
 import { AVAILABLE_WEATHER_CITIES } from '../../data/initialData';
 
 /* ---------------- 1. PHOTOS / GALLERY & CAMERA ROLL ---------------- */
+const PHOTO_MONTH_META: {
+  aliases: string[];
+  monthIndex: number;
+  label: string;
+  short: string;
+}[] = [
+  { aliases: ['jan', 'january', 'janeiro'], monthIndex: 0, label: 'January 2026', short: 'Jan' },
+  { aliases: ['feb', 'february', 'fev', 'fevereiro'], monthIndex: 1, label: 'February 2026', short: 'Feb' },
+  { aliases: ['mar', 'march', 'março', 'marco'], monthIndex: 2, label: 'March 2026', short: 'Mar' },
+  { aliases: ['apr', 'april', 'abr', 'abril'], monthIndex: 3, label: 'April 2026', short: 'Apr' },
+  { aliases: ['may', 'mai', 'maio'], monthIndex: 4, label: 'May 2026', short: 'May' },
+  { aliases: ['jun', 'june', 'junho'], monthIndex: 5, label: 'June 2026', short: 'Jun' },
+  { aliases: ['jul', 'july', 'julho'], monthIndex: 6, label: 'July 2026', short: 'Jul' },
+  { aliases: ['aug', 'august', 'ago', 'agosto'], monthIndex: 7, label: 'August 2026', short: 'Aug' },
+  { aliases: ['sep', 'sept', 'september', 'set', 'setembro'], monthIndex: 8, label: 'September 2026', short: 'Sep' },
+  { aliases: ['oct', 'october', 'out', 'outubro'], monthIndex: 9, label: 'October 2026', short: 'Oct' },
+  { aliases: ['nov', 'november', 'novembro'], monthIndex: 10, label: 'November 2026', short: 'Nov' },
+  { aliases: ['dec', 'december', 'dez', 'dezembro'], monthIndex: 11, label: 'December 2026', short: 'Dec' },
+];
+
+function parsePhotoDateInfo(dateStr: string, fallbackMonthLabel: string) {
+  const normalized = (dateStr || '').trim().toLowerCase();
+  const matchedMonth = PHOTO_MONTH_META.find((m) =>
+    m.aliases.some((alias) => new RegExp(`\\b${alias}\\b`, 'i').test(normalized))
+  );
+  const fallbackMeta = PHOTO_MONTH_META.find((m) =>
+    fallbackMonthLabel.toLowerCase().includes(m.aliases[1] ?? m.aliases[0])
+  );
+  const monthMeta = matchedMonth ?? fallbackMeta ?? PHOTO_MONTH_META[9];
+  const dayMatch = normalized.match(/\b(\d{1,2})\b(?!\s*:)/);
+  const day = dayMatch ? Number.parseInt(dayMatch[1], 10) : 31;
+  const timeMatch = normalized.match(/(\d{1,2}):(\d{2})/);
+  const minutes = timeMatch
+    ? Number.parseInt(timeMatch[1], 10) * 60 + Number.parseInt(timeMatch[2], 10)
+    : 0;
+  const sortScore = monthMeta.monthIndex * 100_000 + day * 1_500 + minutes;
+  return {
+    monthTitle: matchedMonth ? matchedMonth.label : fallbackMonthLabel,
+    monthShort: monthMeta.short,
+    monthIndex: monthMeta.monthIndex,
+    sortScore,
+  };
+}
+
+function groupPhotosByMonth(items: PhotoItem[], fallbackMonthLabel: string) {
+  const sorted = [...items].sort((a, b) => {
+    const scoreA = parsePhotoDateInfo(a.date, fallbackMonthLabel).sortScore;
+    const scoreB = parsePhotoDateInfo(b.date, fallbackMonthLabel).sortScore;
+    return scoreB - scoreA;
+  });
+
+  const groups: { monthTitle: string; items: PhotoItem[] }[] = [];
+  for (const photo of sorted) {
+    const { monthTitle } = parsePhotoDateInfo(photo.date, fallbackMonthLabel);
+    const existing = groups.find((g) => g.monthTitle === monthTitle);
+    if (existing) {
+      existing.items.push(photo);
+    } else {
+      groups.push({ monthTitle, items: [photo] });
+    }
+  }
+  return { sorted, groups };
+}
+
 export const PhotosApp: React.FC<{
   photos: PhotoItem[];
   readOnly?: boolean;
@@ -68,13 +132,18 @@ export const PhotosApp: React.FC<{
   const [hideChrome, setHideChrome] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
 
-  const dormitoryPhotos = photos.filter(
+  const { sorted: sortedLibraryPhotos, groups: allGroups } = useMemo(
+    () => groupPhotosByMonth(photos, monthLabel),
+    [photos, monthLabel]
+  );
+
+  const dormitoryPhotos = sortedLibraryPhotos.filter(
     (p) => p.folder?.toLowerCase() === 'dormitory'
   );
-  const cameraPhotos = photos.filter(
+  const cameraPhotos = sortedLibraryPhotos.filter(
     (p) => p.source === 'camera' || p.id.startsWith('cap-')
   );
-  const favoritePhotos = photos.filter((p) => p.favorite);
+  const favoritePhotos = sortedLibraryPhotos.filter((p) => p.favorite);
 
   const activeFilter = bottomTab === 'library' ? 'all' : collectionFilter ?? 'all';
   const filtered =
@@ -84,7 +153,7 @@ export const PhotosApp: React.FC<{
       ? cameraPhotos
       : activeFilter === 'favorites'
       ? favoritePhotos
-      : photos;
+      : sortedLibraryPhotos;
 
   const selectedIndex = filtered.findIndex((p) => p.id === selectedId);
   const selected =
@@ -346,9 +415,14 @@ export const PhotosApp: React.FC<{
   }
 
   const dormCover = dormitoryPhotos[0];
-  const allCover = photos[0];
+  const allCover = sortedLibraryPhotos[0];
   const camCover = cameraPhotos[0];
   const favCover = favoritePhotos[0];
+
+  const recentsSubtitle =
+    allGroups.length > 1
+      ? `${parsePhotoDateInfo(sortedLibraryPhotos[sortedLibraryPhotos.length - 1]?.date ?? '', monthLabel).monthShort} – ${parsePhotoDateInfo(sortedLibraryPhotos[0]?.date ?? '', monthLabel).monthShort} 2026`
+      : monthLabel;
 
   const renderGrid = (items: PhotoItem[], emptyKind?: 'camera' | 'dormitory' | 'favorites') => {
     if (items.length === 0) {
@@ -395,47 +469,51 @@ export const PhotosApp: React.FC<{
       );
     }
 
+    const { groups } = groupPhotosByMonth(items, monthLabel);
+
     return (
       <div className="no-scrollbar flex-1 overflow-y-auto pb-28">
-        {bottomTab === 'library' && (
-          <h2 className="px-4 pt-3 pb-2 text-[17px] font-bold tracking-tight text-zinc-950">
-            {monthLabel}
-          </h2>
-        )}
-        <div className="grid grid-cols-3 gap-[2px]">
-          {items.map((photo) => (
-            <button
-              key={photo.id}
-              type="button"
-              onClick={() => {
-                setSelectedId(photo.id);
-                setHideChrome(false);
-                setShowInfo(false);
-              }}
-              className="relative aspect-square overflow-hidden bg-zinc-100 transition-opacity active:opacity-80"
-            >
-              {photo.dataUrl ? (
-                <img
-                  src={photo.dataUrl}
-                  alt={photo.title}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div
-                  className="flex h-full w-full items-end p-2 text-left"
-                  style={{
-                    background: `linear-gradient(145deg, ${photo.palette[0]}, ${photo.palette[1]}, ${photo.palette[2]})`,
+        {groups.map((group) => (
+          <div key={group.monthTitle} className="mb-3 last:mb-0">
+            <h2 className="px-4 pt-3 pb-2 text-[17px] font-bold tracking-tight text-zinc-950">
+              {group.monthTitle}
+            </h2>
+            <div className="grid grid-cols-3 gap-[2px]">
+              {group.items.map((photo) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedId(photo.id);
+                    setHideChrome(false);
+                    setShowInfo(false);
                   }}
+                  className="relative aspect-square overflow-hidden bg-zinc-100 transition-opacity active:opacity-80"
                 >
-                  <span className="truncate text-[10px] font-semibold text-white/95">
-                    {photo.title}
-                  </span>
-                </div>
-              )}
-            </button>
-          ))}
-        </div>
+                  {photo.dataUrl ? (
+                    <img
+                      src={photo.dataUrl}
+                      alt={photo.title}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div
+                      className="flex h-full w-full items-end p-2 text-left"
+                      style={{
+                        background: `linear-gradient(145deg, ${photo.palette[0]}, ${photo.palette[1]}, ${photo.palette[2]})`,
+                      }}
+                    >
+                      <span className="truncate text-[10px] font-semibold text-white/95">
+                        {photo.title}
+                      </span>
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     );
   };
@@ -513,9 +591,9 @@ export const PhotosApp: React.FC<{
                 {
                   id: 'all',
                   title: 'Recents',
-                  count: photos.length,
+                  count: sortedLibraryPhotos.length,
                   cover: allCover,
-                  subtitle: monthLabel,
+                  subtitle: recentsSubtitle,
                 },
                 {
                   id: 'dormitory',

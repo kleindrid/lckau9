@@ -315,6 +315,10 @@ const EXPLICIT_CALENDAR_DATE_RE =
 
 function getChapterDayUtcMs(chapter: number): number {
   const normalized = Math.max(1, Math.floor(chapter));
+  if (normalized >= 15) {
+    // Ch 15 = Nov 28, 2026 (25 days after Ch 14 Nov 3)
+    return Date.UTC(2026, 10, 28 + (normalized - 15));
+  }
   // Ch 1 = Oct 22, 2026; Ch 2 = Oct 23; Ch 3 = Oct 24; Ch 4 & Ch 5 = Oct 25;
   // Ch 6 = Oct 26; Ch 7 = Oct 27; ... Ch 11 = Oct 31; Ch 12 = Nov 1; Ch 13 = Nov 2; Ch 14 = Nov 3
   const dayOffset = normalized <= 4 ? normalized - 1 : normalized - 2;
@@ -728,6 +732,8 @@ const CHAT_KNOWN_KEYS = new Set([
   'autor',
   'time',
   'hora',
+  'date',
+  'data',
   'initial',
   'inicial',
   'delay',
@@ -827,6 +833,8 @@ export function loadChatsForChapter(
     const avatarKey = (header.avatar ?? id).trim().toLowerCase();
     const avatarUrl = extraAvatars[avatarKey] ?? profileAvatars[avatarKey];
     const unread = parseNumber(header.unread, 0);
+    const defaultDateLabel =
+      (header.date ?? header.data ?? '').trim() || undefined;
 
     const msgBlocks = blocks.slice(1);
     const initialMessages: WhatsAppMessage[] = [];
@@ -848,6 +856,8 @@ export function loadChatsForChapter(
         ''
       ).trim() || undefined;
       const time = fields.time ?? fields.hora ?? '';
+      const dateLabel =
+        (fields.date ?? fields.data ?? '').trim() || defaultDateLabel;
       const text = (fields.text ?? fields.texto ?? '').trim();
       if (!text) return;
 
@@ -885,6 +895,7 @@ export function loadChatsForChapter(
           senderName,
           text,
           time,
+          ...(dateLabel ? { dateLabel } : {}),
           read: sender === 'me' ? true : undefined,
           ...(imageUrl ? { imageUrl } : {}),
           ...(articleAttachment ? { articleAttachment } : {}),
@@ -899,6 +910,7 @@ export function loadChatsForChapter(
           sender,
           text,
           time,
+          ...(dateLabel ? { dateLabel } : {}),
           delayMs: rawDelay,
           ...(imageUrl ? { imageUrl } : {}),
           ...(articleAttachment ? { articleAttachment } : {}),

@@ -2,6 +2,40 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 15
+Time: 15m
+Likes: 118
+Reposts: 19
+Image: none
+Text: LOCAL BEAT: After two straight months of crime briefings, today's top column in the Gyeong-gwan Herald covers a fierce three-block neighborhood debate over whether the corner bakery on Seongnam-ro secretly shrank its red-bean cream buns by 10 grams—and the city council's decision to add 6 extra seconds to the Humanities Hall crosswalk timer. My blood pressure has officially returned to normal human levels.
+Comments:
+ghost | Press Watch | @press_watch_kr | 12m | Never thought I'd cheer this hard over a bakery cream-bun investigation, Kiin. You earned boring deadlines.
+minseok | Minseok | @minseok_keria | 9m | THE CREAM BUNS DID GET SMALLER THO!! THANK YOU FOR INVESTIGATING THIS KIIN!!
+ghost | Civic Desk | @civic_reporter_k | 7m | 6 extra seconds on the Humanities crosswalk is genuinely the best local scoop all year.
+
+---
+
+Chapter: 15
+Time: 5h
+Likes: 94
+Reposts: 12
+Image: none
+Text: Spent the afternoon interviewing an East Gate city bus driver who has knitted twenty-seven tiny scarves for stray cats near the GGU library steps ahead of December frost. Zero sirens, zero sealed alleyways, just warm soy milk and cat photos.
+Comments:
+eunji | Choi Eunji | @eunji_nur | 4h | Seen those little striped scarves by the Humanities stairs!! Easily the best news Gyeong-gwan has had all autumn.
+ghost | GGU Student | @ggu_anon_24 | 3h | honestly tearing up over how normal our feed feels again. thank you for covering this, Kiin.
+
+---
+
+Chapter: 15
+Time: 1d
+Likes: 87
+Reposts: 14
+Image: none
+Text: Campus dispatch ahead of next week's GGU winter commencement: auditorium chairs are being set up on the Main Quad Lawn, flower stalls are already stacking white and yellow bouquets along Seongnam-ro, and the graduating seniors are lining up outside the registrar in wool coats. Quiet feels good on this town.
+
+---
+
 Chapter: 13
 Time: 6m
 Likes: 184

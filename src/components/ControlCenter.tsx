@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
+  ArrowUpRight,
   Bell,
   BellOff,
   Bluetooth,
   CheckCircle2,
   Circle,
+  Compass,
   FastForward,
   Flashlight,
   HelpCircle,
@@ -43,6 +45,8 @@ interface ControlCenterProps {
   onLockPhone: () => void;
   onSkipChapter: () => void;
   onReturnHome: () => void;
+  onNavigateTask?: (taskId: string) => void;
+  onReplayTutorial?: () => void;
   onClose: () => void;
 }
 
@@ -70,6 +74,8 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
   onLockPhone,
   onSkipChapter,
   onReturnHome,
+  onNavigateTask,
+  onReplayTutorial,
   onClose,
 }) => {
   const [panel, setPanel] = useState<'main' | 'help' | 'tasks'>('main');
@@ -412,6 +418,16 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
                   to the next chapter, or return to the Chapter Select screen.
                 </p>
               </div>
+              {onReplayTutorial && (
+                <button
+                  type="button"
+                  onClick={onReplayTutorial}
+                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-500/25 py-2.5 text-[12.5px] font-semibold text-sky-200 transition-colors hover:bg-sky-500/35"
+                >
+                  <Compass className="h-4 w-4" />
+                  <span>Replay Chapter 1 Quick Tutorial</span>
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -490,6 +506,24 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
                       </div>
                       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
                         Skip
+                      </span>
+                    </button>
+                  ) : !task.completed && onNavigateTask ? (
+                    <button
+                      key={task.id}
+                      type="button"
+                      onClick={() => onNavigateTask(task.id)}
+                      className="group flex w-full items-start justify-between gap-2.5 rounded-xl border border-sky-400/20 bg-black/35 px-3 py-2.5 text-left transition-colors hover:border-sky-400/50 hover:bg-sky-500/15 active:scale-[0.99]"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <Circle className="mt-0.5 h-4 w-4 shrink-0 text-sky-400/80 group-hover:text-sky-300" />
+                        <span className="text-[13px] leading-snug text-zinc-100">
+                          {task.label}
+                        </span>
+                      </div>
+                      <span className="mt-0.5 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
+                        <span>Go</span>
+                        <ArrowUpRight className="h-3 w-3" />
                       </span>
                     </button>
                   ) : (

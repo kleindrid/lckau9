@@ -6,6 +6,7 @@ subtitle: Lee Sanghyeok, Hyunjun, Moon, Lee Minhyung
 number: +82 10-3304-0000
 avatar: dorm304
 unread: 1
+date: Thursday, Oct 22
 
 # Dorm 304 carefree banter before Hyunjun brings up the AllStar garage fire
 

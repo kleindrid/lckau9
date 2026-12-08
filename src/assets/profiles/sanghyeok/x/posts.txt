@@ -2,6 +2,19 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 15
+Time: 35m
+Likes: 42
+Reposts: 3
+Image: none
+Text: Quiet Saturday morning in Seoul after twenty-five days back at the desk. Looking forward to taking the morning train south next week—both to check out Wangho's new house in person and to watch everyone from GGU finally walk across the graduation stage without looking over their shoulders.
+Comments:
+wangho | Wangho | @wangho_98 | 28m | Coffee kettle's waiting whenever your train gets in. Suhwan even cleared out the guest coat rack.
+hyunjun | Hyunjun | @hyunjunchoi | 20m | Don't miss our ceremony next week, Sanghyeok. Whole Dorm 304 crew owes you dinner anyway.
+minseok | Minseok | @minseok_keria | 14m | YAY SANGHYEOK IS COMING TO GRADUATION TOO!!
+
+---
+
 Chapter: 1, 2, 3, 4, 5, 6
 Badge: 304
 Community: university

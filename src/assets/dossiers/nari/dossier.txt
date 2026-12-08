@@ -1,0 +1,10 @@
+id: nari
+name: Yoon Nari
+age: 24
+role: Fashion Merchandising Grad · Party Guest
+residence: Seongnam-ro · Villa Terrace Apt
+attendedParty: true
+status: alive
+alibi: Left Dohyeon's villa around 00:55 in a friend's sedan; tollgate dashcam along Seongnam-ro captured the car heading downtown at 01:12.
+interrogationSummary: Admitted she was focused on the lounge music and drinks and barely noticed who walked out onto the back patio; recalled Dohyeon complaining about uninvited friends of friends showing up.
+detectiveNotes: Dashcam timestamp verifies departure window. Brief questioning closed pending further guest cross-checks.
