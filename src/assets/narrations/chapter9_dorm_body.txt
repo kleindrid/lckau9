@@ -5,7 +5,7 @@ chapter: 9
 title: Dorm 304 — The Bloodstained Room
 location: Dormitory Block 304
 dateTime: Thu, Oct 29 · 22:00
-summary: Sanghyeok returns to Dorm 304 at night and finds the hallway empty, the door ajar, and a heavy pool of blood inside. He flees outside, encounters Hyunjun who enters and accuses him, and then Jinseong who arrives and reveals they both skipped classes.
+summary: Sanghyeok returns to Dorm 304 at night and finds the hallway empty, the door ajar, and a heavy pool of blood inside. He flees outside, encounters Hyunjoon who enters and accuses him, and then Jinseong who arrives and reveals they both skipped classes.
 
 ---
 kind: narration
@@ -25,11 +25,11 @@ text: His chest rose and fell rapidly. It was the first time he had walked strai
 
 ---
 kind: narration
-text: While he was trying to compose himself outside, Hyunjun appeared walking from the surrounding buildings with his hands in his pockets and a tired expression.
+text: While he was trying to compose himself outside, Hyunjoon appeared walking from the surrounding buildings with his hands in his pockets and a tired expression.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “Sanghyeok, what's wrong?”
 
 ---
@@ -39,26 +39,26 @@ text: “Nothing...”
 
 ---
 kind: narration
-text: Sanghyeok replied, trying to sound firm, but his voice came out far too weak. Hyunjun narrowed his eyes, studying him for an instant.
+text: Sanghyeok replied, trying to sound firm, but his voice came out far too weak. Hyunjoon narrowed his eyes, studying him for an instant.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “Hm, you're acting weird.”
 
 ---
 kind: narration
-text: Sanghyeok said nothing. The silence lasted only a few seconds before Hyunjun let out a sigh, shook his head, and turned toward the dormitory entrance.
+text: Sanghyeok said nothing. The silence lasted only a few seconds before Hyunjoon let out a sigh, shook his head, and turned toward the dormitory entrance.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “I didn't see you at university again today, you're going to fail your classes.”
 
 ---
 kind: dialogue
 speaker: Lee Sanghyeok
-text: “Hyunjun, come with me to campus.”
+text: “Hyunjoon, come with me to campus.”
 
 ---
 kind: narration
@@ -71,11 +71,11 @@ text: “I need to pick up a book from the library.”
 
 ---
 kind: narration
-text: Hyunjun stopped, looked at him as if he had heard utter nonsense, and let out a dry laugh.
+text: Hyunjoon stopped, looked at him as if he had heard utter nonsense, and let out a dry laugh.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “Wake up, for God's sake, the library is already closed. Go get it tomorrow.”
 
 ---
@@ -85,11 +85,11 @@ text: He turned back and walked straight toward the door.
 ---
 kind: dialogue
 speaker: Lee Sanghyeok
-text: “Wait, Hyunjun.”
+text: “Wait, Hyunjoon.”
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “What is it now?”
 
 ---
@@ -99,11 +99,11 @@ text: “Don't go into the dorm.”
 
 ---
 kind: narration
-text: Hyunjun frowned, stopping once more.
+text: Hyunjoon frowned, stopping once more.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “Why not? What happened?”
 
 ---
@@ -113,7 +113,7 @@ text: “You won't want to go in right now.”
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “What?”
 
 ---
@@ -127,7 +127,7 @@ text: Sanghyeok hesitated, his gaze locked on the ground.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “He, he what? Spit it out.”
 
 ---
@@ -136,16 +136,16 @@ text: Sanghyeok froze again. The words wouldn't come, caught in his dry throat.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “Ugh, whatever...”
 
 ---
 kind: narration
-text: Hyunjun shrugged off the warning and stepped inside the dormitory. It took only two steps for him to see what was lying there. His movement came to an abrupt halt.
+text: Hyunjoon shrugged off the warning and stepped inside the dormitory. It took only two steps for him to see what was lying there. His movement came to an abrupt halt.
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “Oh my god... what is this... I can't believe it...”
 
 ---
@@ -154,7 +154,7 @@ text: He muttered under his breath, his voice almost breathless. When he turned 
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “My god... what did you do? Is it you?”
 
 ---
@@ -164,11 +164,11 @@ text: Sanghyeok could no longer contain what he was feeling. His throat began to
 ---
 kind: dialogue
 speaker: Lee Sanghyeok
-text: “Hyunjun... I just got here, he was already dead, please, for the love of God.”
+text: “Hyunjoon... I just got here, he was already dead, please, for the love of God.”
 
 ---
 kind: dialogue
-speaker: Hyunjun
+speaker: Hyunjoon
 text: “Sanghyeok, how could you...”
 
 ---
@@ -187,7 +187,7 @@ text: “Heh, and then I'm the slacker. Neither of you showed up at university t
 
 ---
 kind: narration
-text: Sanghyeok slowly turned his face toward Hyunjun.
+text: Sanghyeok slowly turned his face toward Hyunjoon.
 
 ---
 kind: dialogue
@@ -201,7 +201,7 @@ text: “Yeah... guess I'm not the only one skipping study.”
 
 ---
 kind: narration
-text: Jinseong finished, walking toward his corridor without inviting further conversation. Sanghyeok stared at Hyunjun, the ground seeming to give way beneath his feet as the harsh reality struck him.
+text: Jinseong finished, walking toward his corridor without inviting further conversation. Sanghyeok stared at Hyunjoon, the ground seeming to give way beneath his feet as the harsh reality struck him.
 
 ---
 kind: dialogue

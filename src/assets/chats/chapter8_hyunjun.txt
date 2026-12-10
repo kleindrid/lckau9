@@ -1,11 +1,11 @@
 # WhatsApp Script — Chapter 8 Noon Breaking News (12:00)
-# Hyunjun messages Sanghyeok terrified after the TwinSkulls livestream murders behind campus.
+# Hyunjoon messages Sanghyeok terrified after the TwinSkulls livestream murders behind campus.
 
 id: hyunjun
 chapter: 8
 order: 1
 trigger: ch8_twinskulls
-name: Hyunjun
+name: Hyunjoon
 subtitle: Dorm 304 · Private conversation
 number: +82 10-8812-3041
 avatar: hyunjun

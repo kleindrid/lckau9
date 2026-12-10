@@ -52,6 +52,7 @@ import {
 } from '../../types/phone';
 import { CHARACTER_ACCOUNTS, NEWS_ARTICLES } from '../../data/initialData';
 import { resolveMessageDateLabel } from '../../utils/chatDates';
+import { getSpeakerColorClass } from '../../utils/speakerColors';
 
 const SANGHYEOK_ACCOUNT = CHARACTER_ACCOUNTS.find((a) => a.id === 'sanghyeok');
 const SORTED_CHARACTER_ACCOUNTS = [...CHARACTER_ACCOUNTS].sort((a, b) => {
@@ -4240,26 +4241,15 @@ export const PhoneApp: React.FC<{
                     </div>
                   );
                 }
-                const speakerLower = line.speaker.toLowerCase();
-                const isDohyeon = speakerLower.includes('dohyeon');
-                const isWoman = speakerLower.includes('woman');
-                const isMinseok = speakerLower.includes('minseok');
-                const isSanghyeok = speakerLower.includes('sanghyeok');
                 return (
                   <div
                     key={line.id}
                     className="rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5"
                   >
                     <p
-                      className={`text-[11px] font-semibold ${
-                        isSanghyeok
-                          ? 'text-emerald-300'
-                          : isMinseok || isDohyeon
-                          ? 'text-amber-300'
-                          : isWoman
-                          ? 'text-rose-300'
-                          : 'text-sky-300'
-                      }`}
+                      className={`text-[11px] font-semibold ${getSpeakerColorClass(
+                        line.speaker
+                      )}`}
                     >
                       {line.speaker}
                     </p>
@@ -4474,26 +4464,15 @@ export const PhoneApp: React.FC<{
                           </div>
                         );
                       }
-                      const speakerLower = line.speaker.toLowerCase();
-                      const isDohyeon = speakerLower.includes('dohyeon');
-                      const isWoman = speakerLower.includes('woman');
-                      const isMinseok = speakerLower.includes('minseok');
-                      const isSanghyeok = speakerLower.includes('sanghyeok');
                       return (
                         <div
                           key={line.id}
                           className="rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5"
                         >
                           <p
-                            className={`text-[11px] font-semibold ${
-                              isSanghyeok
-                                ? 'text-emerald-300'
-                                : isMinseok || isDohyeon
-                                ? 'text-amber-300'
-                                : isWoman
-                                ? 'text-rose-300'
-                                : 'text-sky-300'
-                            }`}
+                            className={`text-[11px] font-semibold ${getSpeakerColorClass(
+                              line.speaker
+                            )}`}
                           >
                             {line.speaker}
                           </p>

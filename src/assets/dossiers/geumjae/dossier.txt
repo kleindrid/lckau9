@@ -20,8 +20,8 @@ text: Han Wangho is convinced Geumjae is his abducted infant brother from 2008, 
 chapter: 6
 trigger: ch6_missing_baby_archive
 time: Oct 26 · 10:56
-title: Online Registry Match — Irregular November 2008 Birth Filing
-text: Searching "2008 missing children south korea" revealed Cold Case #GG-0814 and an archived forum lead linking a delayed November 2008 birth registration—and a former Old District household worker who returned this semester—to the abducted Han infant. Geumjae's adoptive mother is now flagged for priority verification.
+title: Online Archive Match — 2008 Missing Baby Bulletins
+text: Searching "2008 missing children south korea" revealed Cold Case #GG-0814 and archived bulletins describing a woman seen carrying a bundled toddler near the rail overpass two days after the attack. Geumjae's adoptive mother is now flagged for priority verification.
 
 ---
 chapter: 10

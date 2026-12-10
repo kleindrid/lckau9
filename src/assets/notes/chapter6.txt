@@ -27,15 +27,15 @@ body: **Day 6 Morning — Intercepted Precinct Call (Inspector Kang & Dohyeon)**
 
 ---
 trigger: ch6_hyunjun_morning
-title: Day 6 Morning — Hyunjun & Dorm Updates (08:22)
+title: Day 6 Morning — Hyunjoon & Dorm Updates (08:22)
 updatedAt: Oct 26 · 08:27
-body: **Day 6 Morning — Check-in with Hyunjun**
+body: **Day 6 Morning — Check-in with Hyunjoon**
 
 - Moon: Has been skipping all his university classes lately.
 
 - Ryu Minseok: Still haven't had time to speak with Minseok; need to follow up right away.
 
-- Hyunjun's Status: Police barred him from leaving Gyeong-gwan (told him he can stay home if he wants, so he isn't leaving for now). Visibly angry at being treated like a suspect; reassured him to stay calm and indoors.
+- Hyunjoon's Status: Police barred him from leaving Gyeong-gwan (told him he can stay home if he wants, so he isn't leaving for now). Visibly angry at being treated like a suspect; reassured him to stay calm and indoors.
 
 ---
 trigger: ch6_wangho_geumjae
@@ -59,9 +59,7 @@ body: **Day 6 — Online Archive Search ("2008 Missing Children South Korea")**
 
 - Registry #GG-0814: A witness spotted a woman carrying a crying toddler in a dark wool blanket near the rail overpass two days after the 2008 Gyeong-gwan home invasion.
 
-- Irregular Birth Filing: Civil records flagged a delayed November 2008 birth registration under a newly relocated guardian—never DNA-checked after the original lead detective retired.
-
-- Cold Case Forum Lead: Rumors point to a woman who once worked domestic shifts in the Old District relocating right after the attack and returning this semester—threatening police complaints whenever questioned. If Geumjae is Wangho's missing brother, the woman raising him is a prime suspect.
+- Cold Case Forum Lead: Rumors point to a woman relocating right after the attack with a young boy and returning this semester—threatening police complaints whenever questioned. If Geumjae is Wangho's missing brother, the woman raising him is a prime suspect.
 
 ---
 trigger: ch6_kyu_doorstep

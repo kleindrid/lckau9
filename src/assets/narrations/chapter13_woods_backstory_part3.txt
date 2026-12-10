@@ -455,5 +455,5 @@ text: While they were talking, Jaehyuk suddenly started running. Everyone was st
 
 ---
 kind: dialogue
-speaker: Minseok.
+speaker: Minseok
 text: "Fuck."

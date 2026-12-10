@@ -20,7 +20,7 @@ chapter: 4
 trigger: ch4_hyunjun_clue
 time: Oct 25 · 09:05
 title: Dorm 303 Neighbor & Siwoo Sighting
-text: Cross-checks confirm Park Jinseong and Son Siwoo are nearly inseparable around off-campus spots and Dorm 303's alley. Despite sharing a hallway wall with Dorm 304, Jinseong rarely interacts with Hyunjun or Moon and keeps his headphones on around the dorm.
+text: Cross-checks confirm Park Jinseong and Son Siwoo are nearly inseparable around off-campus spots and Dorm 303's alley. Despite sharing a hallway wall with Dorm 304, Jinseong rarely interacts with Hyunjoon or Moon and keeps his headphones on around the dorm.
 
 ---
 chapter: 7
@@ -33,7 +33,7 @@ text: Campus witnesses spotted Jinseong sitting alone on the steps outside Dorm 
 chapter: 8
 time: Oct 28 · 13:10
 title: Dorm 303 Adjacent Hallway Check
-text: Following Moon Hyeonjun's precinct report about an unfamiliar red car outside Dorm 304, patrol logs note Park Jinseong was inside Dorm 303 wearing headphones and saw no vehicle near the side entrance.
+text: Following Moon Hyeonjun's precinct report about seeing the Bunny Killer through the window trying to get into Dorm 304, patrol logs note Park Jinseong was inside Dorm 303 wearing headphones and saw no one near the side entrance.
 
 ---
 if_dead: jinseong

@@ -12,12 +12,12 @@ text: Update (10:56): Searched online for the 2008 missing children records in S
 ---
 
 id: ch6_kang_hyunjun
-text: Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the Bunny Killer. Two hours passed with still no reply from Minseok, so I asked Hyunjun where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.
+text: Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the Bunny Killer. Two hours passed with still no reply from Minseok, so I asked Hyunjoon where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.
 
 ---
 
 id: ch6_kyu
-text: Update (17:45): Reached the Seongnam side-street house Hyunjun gave me, only for Kim Hyukkyu (Kyu) to answer the door. He refused to take anything from a stranger at first until I explained I was Minhyung’s dormmate, posed no danger, and offered to meet elsewhere at another time. Kyu then admitted Minseok has been missing since yesterday, he suspects Minseok fled with Kwanghee after an intense fight between them, and says he has no idea where Minseok is or whether he’ll ever come back.
+text: Update (17:45): Reached the Seongnam side-street house Hyunjoon gave me, only for Kim Hyukkyu (Kyu) to answer the door. He refused to take anything from a stranger at first until I explained I was Minhyung’s dormmate, posed no danger, and offered to meet elsewhere at another time. Kyu then admitted Minseok has been missing since yesterday, he suspects Minseok fled with Kwanghee after an intense fight between them, and says he has no idea where Minseok is or whether he’ll ever come back.
 
 ---
 
@@ -62,12 +62,12 @@ text: Update (08:18): Minseok messaged me on Instagram asking if I could bring M
 ---
 
 id: ch8_twinskulls
-text: Update (12:04): At noon, Hyunjun messaged me in a panic with a breaking news link—the TwinSkulls influencers were brutally murdered inside a tent in the woods right behind campus while livestreaming. The Bunny Killer appeared suddenly and killed them inside the tent off-camera, and the stream stayed live for a few minutes before the platform took it completely down. Police found their bodies with precise stab wounds this morning; both died on the scene. Hyunjun is terrified the Bunny Killer isn't even hiding anymore and will destroy this city—told him I'm heading back to Dorm 304 in a few minutes and to lock the door and calm down.
+text: Update (12:04): At noon, Hyunjoon messaged me in a panic with a breaking news link—the TwinSkulls influencers were brutally murdered inside a tent in the woods right behind campus while livestreaming. The Bunny Killer appeared suddenly and killed them inside the tent off-camera, and the stream stayed live for a few minutes before the platform took it completely down. Police found their bodies with precise stab wounds this morning; both died on the scene. Hyunjoon is terrified the Bunny Killer isn't even hiding anymore and will destroy this city—told him I'm heading back to Dorm 304 in a few minutes and to lock the door and calm down.
 
 ---
 
 id: ch8_dorm_moon
-text: Update (15:10): Got back to Dorm 304 exhausted and collapsed onto the living room sofa while Hyunjun worked on his laptop—until Moon stormed through the front door around 3 PM in complete paranoia. He accused one of us of killing Minhyung and revealed he went to the police station to report seeing a red car pull up outside the dorm last night before driving off once the driver spotted him inside. Moon insisted the Bunny Killer only uses Dorm 304 to change clothes, pointed straight at our skipped classes and late absences, and declared he already found a new place and is heading to the university to transfer out today. Hyunjun broke down crying in panic; I kept my face cold and brushed Moon off as rattled, though what he told the precinct makes keeping my cover tight twice as urgent.
+text: Update (15:10): Got back to Dorm 304 exhausted and collapsed onto the living room sofa while Hyunjoon worked on his laptop—until Moon stormed through the front door around 3 PM in complete paranoia. He accused one of us of killing Minhyung and revealed he went to the police station to report looking through the window last night and seeing the Bunny Killer outside trying to get into the dorm before turning back once he spotted Moon inside. Moon insisted the Bunny Killer only uses Dorm 304 to change clothes, pointed straight at our skipped classes and late absences, and declared he already found a new place and is heading to the university to transfer out today. Hyunjoon broke down crying in panic; I kept my face cold and brushed Moon off as rattled, though what he told the precinct makes keeping my cover tight twice as urgent.
 
 ---
 
@@ -82,12 +82,12 @@ text: Update (22:12): Needing someone to talk to after sending that email, I mes
 ---
 
 id: ch9_hyunjun_guards
-text: Update (08:39): As soon as I closed Kang's email, Hyunjun messaged me on WhatsApp asking if I saw the police guards stationed around the college dorms—especially patrolling our block. Told him he should feel safer now, though he admitted they creep him out and make him feel like he's being watched all day.
+text: Update (08:39): As soon as I closed Kang's email, Hyunjoon messaged me on WhatsApp asking if I saw the police guards stationed around the college dorms—especially patrolling our block. Told him he should feel safer now, though he admitted they creep him out and make him feel like he's being watched all day.
 
 ---
 
 id: ch9_minseok_dm
-text: Update (08:44): Right after talking with Hyunjun, Minseok DMed me on Instagram asking if I'd left Dorm 304 yet and if I could grab some of Minhyung's clothes too—claiming Minhyung's mom called to say his family can't collect his things during the quarantine and worried police will confiscate everything soon. Told him I'll see what I can bring to campus and set our meeting spot at the Technology Center library.
+text: Update (08:44): Right after talking with Hyunjoon, Minseok DMed me on Instagram asking if I'd left Dorm 304 yet and if I could grab some of Minhyung's clothes too—claiming Minhyung's mom called to say his family can't collect his things during the quarantine and worried police will confiscate everything soon. Told him I'll see what I can bring to campus and set our meeting spot at the Technology Center library.
 
 ---
 

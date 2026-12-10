@@ -1,6 +1,6 @@
 order: 3
 id: hyunjun
-name: Choi Hyunjun
+name: Choi Hyunjoon
 relation: Acquaintance 
 whereWeMet: Met him around Gyeong-gwan University and through Minhyung when I used to drop by the Dorms or run into him near campus labs.
 closeness: Not super close, more of a polite campus colleague. He texts occasionally to check if I'm safe, especially when things get bad.

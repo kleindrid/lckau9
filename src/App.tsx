@@ -170,6 +170,7 @@ import {
   CH11_WANGHO_AFTERNOON_SCRIPT,
   CH11_WANGHO_NIGHT_OPENING,
   CH11_WANGHO_NIGHT_SCRIPT,
+  CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM,
   CH12_JOURNAL_AFTER_MINSEOK_CALL_ADDENDUM,
   CH12_JOURNAL_AFTER_NOV1_NEWS_ADDENDUM,
   CH12_JOURNAL_AFTER_SPY_HYUNJUN_ADDENDUM,
@@ -182,6 +183,7 @@ import {
   CH12_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM,
   CH12_JOURNAL_AFTER_WOOJE_HOUSE_ADDENDUM,
   CH12_JOURNAL_ENTRY,
+  CH12_KANG_JAEWON_MAIL,
   CH12_MINSEOK_CALL_SCRIPT,
   CH12_MINSEOK_HYUNJUN_OPENING,
   CH12_MINSEOK_HYUNJUN_SCRIPT,
@@ -228,6 +230,25 @@ import {
   CH14_SUHWAN_OPENING,
   CH14_SUHWAN_SCRIPT,
   CH14_WANGHO_SCRIPT,
+  CH15_DEC23_CAR_BACKGROUND_IMAGE,
+  CH15_DEC23_CAR_NARRATION_MEMO,
+  CH15_DEC23_CAR_SUBTITLES,
+  CH15_GRAD_BACKGROUND_IMAGE,
+  CH15_GRAD_NARRATION_MEMO,
+  CH15_GRAD_SUBTITLES,
+  CH15_HYUNJUN_SCRIPT,
+  CH15_JAEHYUK_TRIAL_PDF_PAGES,
+  CH15_MINSEOK_NIGHT_OPENING,
+  CH15_MINSEOK_NIGHT_SCRIPT,
+  CH15_MINSEOK_OPENING,
+  CH15_MINSEOK_SCRIPT,
+  CH15_SUHWAN_OPENING,
+  CH15_SUHWAN_SCRIPT,
+  CH15_VISITATION_NARRATION_MEMO,
+  CH15_VISITATION_SUBTITLES,
+  CH15_WANGHO_DEC23_OPENING,
+  CH15_WANGHO_DEC23_SCRIPT,
+  CH15_WANGHO_SCRIPT,
   CH13_WOODS_KILLER_NARRATION_MEMO,
   CH13_WOODS_KILLER_SUBTITLES,
   CH13_WOODS_STANDOFF_NARRATION_MEMO,
@@ -244,6 +265,13 @@ import {
   CH13_WOODS_BACKSTORY_PART3_SUBTITLES,
   CH13_WOODS_SPLIT_NARRATION_MEMO,
   CH13_WOODS_SPLIT_SUBTITLES,
+  CH15_DEC12_HYUNJUN_GRAD_STORY,
+  CH15_DEC12_WANGHO_MEMORIAL_STORY,
+  CH15_MINGYU_PLUSH_STORY,
+  CH15_MINSEOK_PIZZA_STORY,
+  CH15_SIWOO_FOOD_STORY,
+  CH15_SUHWAN_CATS_STORY,
+  CH15_WOOJE_BIKE_STORY,
   CHAPTERS,
   CHARACTER_ACCOUNTS,
   getCallLogsForChapter,
@@ -298,6 +326,7 @@ import {
   NarrationsApp,
 } from './components/apps/NarrationsApp';
 import { resolveAssetUrl } from './utils/assets';
+import { getSpeakerColorClass } from './utils/speakerColors';
 import {
   AmbienceHandle,
   ForestAmbienceHandle,
@@ -306,6 +335,7 @@ import {
   playMessageReceiveSound,
   playMessageSendSound,
   playNotificationSound,
+  startDec23CarTrafficAmbience,
   startDormBloodAmbience,
   startDormMoonAmbience,
   startForestWalkAmbience,
@@ -485,7 +515,7 @@ const INITIAL_EMERGENCY_NOTIFICATION = createEmergencyBroadcastNotification(
 const HYUNJUN_DAY2_NOTIFICATION: PushNotification = {
   id: 'notif-hyunjun-day2',
   app: 'whatsapp',
-  title: 'Hyunjun',
+  title: 'Hyunjoon',
   body: 'Hey Sanghyeok, sorry to bother you. Did you leave for the grocery market already?',
   time: '09:15',
   targetApp: 'whatsapp',
@@ -496,7 +526,7 @@ const DORM_GROUP_PARTY_NOTIFICATION: PushNotification = {
   id: 'notif-dorm-group-party',
   app: 'whatsapp',
   title: 'Dorm 304 (Group)',
-  body: "Hyunjun: Everyone's going to Dohyeon's party tonight—it'll be crowded, so it's actually safer than staying here.",
+  body: "Hyunjoon: Everyone's going to Dohyeon's party tonight—it'll be crowded, so it's actually safer than staying here.",
   time: '17:06',
   targetApp: 'whatsapp',
   targetChatId: 'republica',
@@ -565,7 +595,7 @@ const CH4_DORM_GROUP_NOTIFICATION: PushNotification = {
   id: 'notif-ch4-dorm-group',
   app: 'whatsapp',
   title: 'Dorm 304 (Group)',
-  body: "Hyunjun: I can't take this anymore. I'm serious this time, I have to get out of here today.",
+  body: "Hyunjoon: I can't take this anymore. I'm serious this time, I have to get out of here today.",
   time: '08:42',
   targetApp: 'whatsapp',
   targetChatId: 'republica',
@@ -574,8 +604,8 @@ const CH4_DORM_GROUP_NOTIFICATION: PushNotification = {
 const CH4_HYUNJUN_PRIVATE_NOTIFICATION: PushNotification = {
   id: 'notif-ch4-hyunjun-private',
   app: 'whatsapp',
-  title: 'Talk to Hyunjun Privately',
-  body: 'Hyunjun is packing to leave. Ask him in WhatsApp if he suspects anyone.',
+  title: 'Talk to Hyunjoon Privately',
+  body: 'Hyunjoon is packing to leave. Ask him in WhatsApp if he suspects anyone.',
   time: '08:45',
   targetApp: 'whatsapp',
   targetChatId: 'hyunjun',
@@ -643,7 +673,7 @@ const CH6_MISSED_CALL_NOTIFICATION: PushNotification = {
 const CH6_HYUNJUN_MORNING_NOTIFICATION: PushNotification = {
   id: 'notif-ch6-hyunjun-morning',
   app: 'whatsapp',
-  title: 'Hyunjun',
+  title: 'Hyunjoon',
   body: 'Hey Sanghyeok, sorry to bother you this early. Have you noticed Moon has been skipping all his university classes lately?',
   time: '08:22',
   targetApp: 'whatsapp',
@@ -695,7 +725,7 @@ const CH7_KANG_MINSEOK_AUDIO_NOTIFICATION: PushNotification = {
 const CH7_HYUNJUN_LUNCH_NOTIFICATION: PushNotification = {
   id: 'notif-ch7-hyunjun-lunch',
   app: 'whatsapp',
-  title: 'Hyunjun',
+  title: 'Hyunjoon',
   body: 'Hey Sanghyeok, want to grab lunch together once class lets out?',
   time: '10:07',
   targetApp: 'whatsapp',
@@ -747,7 +777,7 @@ const CH8_MINSEOK_DM_NOTIFICATION: PushNotification = {
 const CH8_HYUNJUN_TWINSKULLS_NOTIFICATION: PushNotification = {
   id: 'notif-ch8-hyunjun-twinskulls',
   app: 'whatsapp',
-  title: 'Hyunjun',
+  title: 'Hyunjoon',
   body: 'Did you see?! https://gyeonggwan-herald.kr/news/twinskulls-campus-woods',
   time: '12:00',
   urgent: true,
@@ -769,7 +799,7 @@ const CH9_KANG_KEYS_REPLY_NOTIFICATION: PushNotification = {
 const CH9_HYUNJUN_GUARDS_NOTIFICATION: PushNotification = {
   id: 'notif-ch9-hyunjun-guards',
   app: 'whatsapp',
-  title: 'Hyunjun',
+  title: 'Hyunjoon',
   body: 'Did you see?',
   time: '08:37',
   targetApp: 'whatsapp',
@@ -917,11 +947,22 @@ const CH12_MINSEOK_MISSED_CALL_NOTIFICATION: PushNotification = {
   targetApp: 'phone',
 };
 
+const CH12_KANG_JAEWON_NOTIFICATION: PushNotification = {
+  id: 'notif-ch12-kang-jaewon-mail',
+  app: 'mail',
+  title: 'Mail · Inspector Kang Minhyeok',
+  subtitle: 'Fwd: Documents Submission - Shin Jaewon',
+  body: "I spoke with Shin Jaewon separately—forwarding his email. Come down to the precinct so we can check the documents together.",
+  time: '16:05',
+  urgent: true,
+  targetApp: 'mail',
+};
+
 const CH12_SPY_HYUNJUN_NOTIFICATION: PushNotification = {
   id: 'notif-ch12-spy-hyunjun',
   app: 'spy',
   title: "Spy · Minseok's WhatsApp",
-  subtitle: 'Hyunjun',
+  subtitle: 'Hyunjoon',
   body: 'Minseok, listen to me. I know who the killer is.',
   time: '17:00',
   urgent: true,
@@ -1013,7 +1054,7 @@ const CH13_MINSEOK_DORM_NOTIFICATION: PushNotification = {
   id: 'notif-ch13-minseok-dorm',
   app: 'whatsapp',
   title: 'Minseok',
-  body: 'omg hyunjun hyung organized your room?',
+  body: 'omg hyunjoon hyung organized your room?',
   time: '01:10',
   urgent: true,
   targetApp: 'whatsapp',
@@ -1090,10 +1131,50 @@ const CH14_SUHWAN_NOTIFICATION: PushNotification = {
   targetChatId: 'suhwan',
 };
 
+const CH15_SUHWAN_NOTIFICATION: PushNotification = {
+  id: 'notif-ch15-suhwan-evening',
+  app: 'whatsapp',
+  title: 'Suhwan',
+  body: "Hello, Detective Lee. I hope I'm not bothering you at a bad time.",
+  time: '19:15',
+  targetApp: 'whatsapp',
+  targetChatId: 'suhwan',
+};
+
+const CH15_MINSEOK_NOTIFICATION: PushNotification = {
+  id: 'notif-ch15-minseok-graduation',
+  app: 'whatsapp',
+  title: 'Minseok',
+  body: 'Hyung!! Guess what day it is today 🎓✨',
+  time: '08:30',
+  targetApp: 'whatsapp',
+  targetChatId: 'minseok',
+};
+
+const CH15_MINSEOK_NIGHT_NOTIFICATION: PushNotification = {
+  id: 'notif-ch15-minseok-night',
+  app: 'whatsapp',
+  title: 'Minseok',
+  body: 'Hyuuung · Send me the photos you took!',
+  time: '22:00',
+  targetApp: 'whatsapp',
+  targetChatId: 'minseok',
+};
+
+const CH15_WANGHO_DEC23_NOTIFICATION: PushNotification = {
+  id: 'notif-ch15-wangho-dec23',
+  app: 'whatsapp',
+  title: 'Wangho',
+  body: 'Bae?? · Where are you?',
+  time: '14:16',
+  targetApp: 'whatsapp',
+  targetChatId: 'unknown',
+};
+
 const CH14_HYUNJUN_NOTIFICATION: PushNotification = {
   id: 'notif-ch14-hyunjun-evening',
   app: 'whatsapp',
-  title: 'Hyunjun',
+  title: 'Hyunjoon',
   body: 'Hey Sanghyeok',
   time: '18:20',
   targetApp: 'whatsapp',
@@ -1273,6 +1354,7 @@ export default function App() {
   const ch12TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const ch13TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const ch14TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const ch15TimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const dmReplyTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>[]>>(
     new Map()
   );
@@ -1329,6 +1411,11 @@ export default function App() {
     ch14TimersRef.current = [];
   };
 
+  const clearCh15Timers = () => {
+    ch15TimersRef.current.forEach((id) => clearTimeout(id));
+    ch15TimersRef.current = [];
+  };
+
   const clearDmReplyTimers = (key?: string) => {
     if (key) {
       const list = dmReplyTimersRef.current.get(key);
@@ -1361,6 +1448,7 @@ export default function App() {
       clearCh12Timers();
       clearCh13Timers();
       clearCh14Timers();
+      clearCh15Timers();
       clearDmReplyTimers();
     };
   }, []);
@@ -1799,6 +1887,11 @@ export default function App() {
   const [ch12WoojeHouseSceneStep, setCh12WoojeHouseSceneStep] = useState(0);
   const [ch12WoojeHouseSceneCompleted, setCh12WoojeHouseSceneCompleted] =
     useState(false);
+  const [ch12KangMailFadeTransition, setCh12KangMailFadeTransition] =
+    useState(false);
+  const [ch12KangMailDispatched, setCh12KangMailDispatched] = useState(false);
+  const [ch12KangMailRead, setCh12KangMailRead] = useState(false);
+  const [ch12KangMailClosed, setCh12KangMailClosed] = useState(false);
   const [ch12EveningFadeTransition, setCh12EveningFadeTransition] =
     useState(false);
   const [ch12SpyHyunjunDispatched, setCh12SpyHyunjunDispatched] =
@@ -1941,6 +2034,43 @@ export default function App() {
   const [ch14WanghoThoughtOpen, setCh14WanghoThoughtOpen] = useState(false);
   const [ch14WanghoThoughtDone, setCh14WanghoThoughtDone] = useState(false);
   const [ch14EndOverlayOpen, setCh14EndOverlayOpen] = useState(false);
+  const [ch15WanghoDispatched, setCh15WanghoDispatched] = useState(false);
+  const [ch15WanghoThoughtOpen, setCh15WanghoThoughtOpen] = useState(false);
+  const [ch15WanghoThoughtDone, setCh15WanghoThoughtDone] = useState(false);
+  const [ch15SuhwanFadeTransition, setCh15SuhwanFadeTransition] =
+    useState(false);
+  const [ch15SuhwanDispatched, setCh15SuhwanDispatched] = useState(false);
+  const [ch15TrialPdfOpen, setCh15TrialPdfOpen] = useState(false);
+  const [ch15Dec12FadeTransition, setCh15Dec12FadeTransition] =
+    useState(false);
+  const [ch15Dec12Dispatched, setCh15Dec12Dispatched] = useState(false);
+  const [ch15Dec12CheckedX, setCh15Dec12CheckedX] = useState(false);
+  const [ch15Dec12CheckedIg, setCh15Dec12CheckedIg] = useState(false);
+  const [ch15GradScenePhase, setCh15GradScenePhase] = useState<
+    'intro' | 'subtitles' | null
+  >(null);
+  const [ch15GradSceneStep, setCh15GradSceneStep] = useState(0);
+  const [ch15GradSceneCompleted, setCh15GradSceneCompleted] = useState(false);
+  const [ch15NightFadeTransition, setCh15NightFadeTransition] = useState(false);
+  const [ch15NightDispatched, setCh15NightDispatched] = useState(false);
+  const [ch15HyunjunDispatched, setCh15HyunjunDispatched] = useState(false);
+  const [ch15HyunjunThoughtOpen, setCh15HyunjunThoughtOpen] = useState(false);
+  const [ch15HyunjunThoughtDone, setCh15HyunjunThoughtDone] = useState(false);
+  const [ch15Dec23Dispatched, setCh15Dec23Dispatched] = useState(false);
+  const [ch15Dec23CarScenePhase, setCh15Dec23CarScenePhase] = useState<
+    'intro' | 'subtitles' | null
+  >(null);
+  const [ch15Dec23CarSceneStep, setCh15Dec23CarSceneStep] = useState(0);
+  const [ch15Dec23CarCompleted, setCh15Dec23CarCompleted] = useState(false);
+  const [ch15WanghoDec23Dispatched, setCh15WanghoDec23Dispatched] =
+    useState(false);
+  const [ch15VisitationScenePhase, setCh15VisitationScenePhase] = useState<
+    'intro' | 'subtitles' | null
+  >(null);
+  const [ch15VisitationSceneStep, setCh15VisitationSceneStep] = useState(0);
+  const [ch15VisitationSceneCompleted, setCh15VisitationSceneCompleted] =
+    useState(false);
+  const [ch15EndOverlayOpen, setCh15EndOverlayOpen] = useState(false);
   const [mapsInitialPinId, setMapsInitialPinId] = useState<string | null>(null);
   const [xActiveProfileId, setXActiveProfileId] = useState<string | null>(null);
   const [xTweetAnimating, setXTweetAnimating] = useState(false);
@@ -1977,6 +2107,7 @@ export default function App() {
   const ch12MorningFadeTriggeredRef = useRef(false);
   const ch12TenAmCallTriggeredRef = useRef(false);
   const ch12WoojeHouseSceneTriggeredRef = useRef(false);
+  const ch12KangMailFadeTriggeredRef = useRef(false);
   const ch12EveningFadeTriggeredRef = useRef(false);
   const ch12SuhwanEveningFadeTriggeredRef = useRef(false);
   const ch12SpyKyuTriggeredRef = useRef(false);
@@ -2012,6 +2143,16 @@ export default function App() {
   const ch14KangMailTriggeredRef = useRef(false);
   const ch14WanghoFadeTriggeredRef = useRef(false);
   const ch14EndTriggeredRef = useRef(false);
+  const ch15WanghoThoughtShownRef = useRef(false);
+  const ch15SuhwanFadeTriggeredRef = useRef(false);
+  const ch15Dec12FadeTriggeredRef = useRef(false);
+  const ch15GradSceneTriggeredRef = useRef(false);
+  const ch15NightFadeTriggeredRef = useRef(false);
+  const ch15HyunjunTriggeredRef = useRef(false);
+  const ch15Dec23CarTriggeredRef = useRef(false);
+  const ch15WanghoDec23TriggeredRef = useRef(false);
+  const ch15VisitationTriggeredRef = useRef(false);
+  const ch15EndTriggeredRef = useRef(false);
 
   const activeIgDmAccountIdRef = useRef<string | null>(null);
   activeIgDmAccountIdRef.current = activeIgDmAccountId;
@@ -2102,6 +2243,7 @@ export default function App() {
   const woodsConfessionAmbienceRef = useRef<AmbienceHandle | null>(null);
   const woodsGrandmotherFireAmbienceRef = useRef<AmbienceHandle | null>(null);
   const woodsWholeTruthAmbienceRef = useRef<AmbienceHandle | null>(null);
+  const dec23CarTrafficAmbienceRef = useRef<AmbienceHandle | null>(null);
 
   // Unlock Web Audio API on first user interaction so timed notifications can chime reliably
   useEffect(() => {
@@ -2338,7 +2480,11 @@ export default function App() {
   const timeStr = phoneTime;
   const dateLabel =
     selectedChapter === 15
-      ? 'Saturday, November 28'
+      ? ch15Dec23Dispatched
+        ? 'Wednesday, December 23'
+        : ch15Dec12Dispatched
+        ? 'Saturday, December 12'
+        : 'Saturday, November 28'
       : selectedChapter === 14
       ? 'Tuesday, November 3'
       : selectedChapter === 13
@@ -2366,7 +2512,9 @@ export default function App() {
       : 'Thursday, October 22';
   const weekdayLabel =
     selectedChapter === 15
-      ? 'Saturday'
+      ? ch15Dec23Dispatched
+        ? 'Wednesday'
+        : 'Saturday'
       : selectedChapter === 14
       ? 'Tuesday'
       : selectedChapter === 13
@@ -2394,7 +2542,11 @@ export default function App() {
       : 'Thursday';
   const dayNumber =
     selectedChapter === 15
-      ? 28
+      ? ch15Dec23Dispatched
+        ? 23
+        : ch15Dec12Dispatched
+        ? 12
+        : 28
       : selectedChapter === 14
       ? 3
       : selectedChapter === 13
@@ -2639,7 +2791,7 @@ export default function App() {
               {
                 id: 'ch2-grp-1',
                 sender: 'them',
-                senderName: 'Hyunjun',
+                senderName: 'Hyunjoon',
                 text: "Did you guys see everyone posting about Dohyeon's party tonight? Half the campus is going.",
                 time: '17:04',
               },
@@ -2653,7 +2805,7 @@ export default function App() {
               {
                 id: 'ch2-grp-3',
                 sender: 'them',
-                senderName: 'Hyunjun',
+                senderName: 'Hyunjoon',
                 text: "Exactly—it's going to be super crowded and Dohyeon has security at the gate. Sanghyeok, you should come with us tonight.",
                 time: '17:06',
               },
@@ -2836,7 +2988,7 @@ export default function App() {
     const groupNotif: PushNotification = {
       ...CH4_DORM_GROUP_NOTIFICATION,
       body: groupPanicChat?.messages[2]?.text
-        ? `Hyunjun: ${groupPanicChat.messages[2].text}`
+        ? `Hyunjoon: ${groupPanicChat.messages[2].text}`
         : CH4_DORM_GROUP_NOTIFICATION.body,
       time: triggerTime,
     };
@@ -3154,7 +3306,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [selectedChapter, isLocked, controlCenterOpen, chapterTransition]);
 
-  // Chapter 4: Reading Hyunjun's Dorm 304 panic unlocks private chat with Hyunjun
+  // Chapter 4: Reading Hyunjoon's Dorm 304 panic unlocks private chat with Hyunjoon
   useEffect(() => {
     if (
       selectedChapter !== 4 ||
@@ -3220,7 +3372,7 @@ export default function App() {
     controlCenterOpen,
   ]);
 
-  // Chapter 4: Once private Hyunjun conversation finishes, unlock the Siwoo & Minseok leads in Notes & Dossiers
+  // Chapter 4: Once private Hyunjoon conversation finishes, unlock the Siwoo & Minseok leads in Notes & Dossiers
   useEffect(() => {
     if (selectedChapter !== 4 || !ch4HyunjunDispatched || ch4ClueRevealed) {
       return;
@@ -3938,7 +4090,7 @@ export default function App() {
     chapterTransition,
   ]);
 
-  // Chapter 6: After Inspector Kang's call cuts out, Hyunjun messages Sanghyeok (08:22)
+  // Chapter 6: After Inspector Kang's call cuts out, Hyunjoon messages Sanghyeok (08:22)
   useEffect(() => {
     if (
       selectedChapter !== 6 ||
@@ -3990,7 +4142,7 @@ export default function App() {
           return [
             {
               id: 'hyunjun',
-              name: hyunjunMorning?.name ?? 'Hyunjun',
+              name: hyunjunMorning?.name ?? 'Hyunjoon',
               subtitle: hyunjunMorning?.subtitle ?? 'Dorm 304 · Private conversation',
               number: hyunjunMorning?.number ?? '+82 10-8812-3041',
               avatarUrl: hyunjunAvatar,
@@ -4043,7 +4195,7 @@ export default function App() {
     controlCenterOpen,
   ]);
 
-  // Clear Hyunjun morning push notification when viewed
+  // Clear Hyunjoon morning push notification when viewed
   useEffect(() => {
     if (
       selectedChapter === 6 &&
@@ -4098,7 +4250,7 @@ export default function App() {
     }
   }, [selectedChapter, ch6HyunjunMorningCompleted]);
 
-  // Chapter 6: Once Inspector Kang's call & Hyunjun's morning chat finish and user is on Home Screen,
+  // Chapter 6: Once Inspector Kang's call & Hyunjoon's morning chat finish and user is on Home Screen,
   // show Sanghyeok's thought pop-up about investigating Wangho
   useEffect(() => {
     if (
@@ -4668,7 +4820,7 @@ export default function App() {
   ]);
 
   // Chapter 6: After reading Inspector Kang's reply and returning to the Home Screen,
-  // fade to black -> advance 2 hours ahead (17:10) -> Sanghyeok asks Hyunjun where Minseok lives & with whom
+  // fade to black -> advance 2 hours ahead (17:10) -> Sanghyeok asks Hyunjoon where Minseok lives & with whom
   useEffect(() => {
     if (
       selectedChapter !== 6 ||
@@ -4777,7 +4929,7 @@ export default function App() {
     }
   }, [selectedChapter, ch6HyunjunMinseokCompleted]);
 
-  // Chapter 6: After finishing conversation with Hyunjun and returning to the Home Screen,
+  // Chapter 6: After finishing conversation with Hyunjoon and returning to the Home Screen,
   // screen fades to black advancing half an hour (17:40) and stays black showing narration/dialogue with Kyu
   useEffect(() => {
     if (
@@ -4847,7 +4999,8 @@ export default function App() {
       !soundMuted &&
       ((selectedChapter === 6 && Boolean(ch6KyuDoorstepPhase)) ||
         (selectedChapter === 10 && Boolean(ch10SearchScenePhase)) ||
-        (selectedChapter === 14 && Boolean(ch14ParkScenePhase)));
+        (selectedChapter === 14 && Boolean(ch14ParkScenePhase)) ||
+        (selectedChapter === 15 && Boolean(ch15GradScenePhase)));
 
     if (!isSuburbanSceneActive) {
       suburbanAmbienceRef.current?.stop();
@@ -4863,6 +5016,7 @@ export default function App() {
     ch6KyuDoorstepPhase,
     ch10SearchScenePhase,
     ch14ParkScenePhase,
+    ch15GradScenePhase,
     isLocked,
     chapterTransition,
     soundMuted,
@@ -5222,7 +5376,7 @@ export default function App() {
   };
 
   // Chapter 7 (10:07 AM): After Sanghyeok finishes listening to Minseok's full recording,
-  // Hyunjun messages on WhatsApp asking to get lunch; Sanghyeok declines saying he has errands.
+  // Hyunjoon messages on WhatsApp asking to get lunch; Sanghyeok declines saying he has errands.
   useEffect(() => {
     if (
       selectedChapter !== 7 ||
@@ -5282,7 +5436,7 @@ export default function App() {
           return [
             {
               id: 'hyunjun',
-              name: hyunjunLunch?.name ?? 'Hyunjun',
+              name: hyunjunLunch?.name ?? 'Hyunjoon',
               subtitle: hyunjunLunch?.subtitle ?? 'Dorm 304 · Private conversation',
               number: hyunjunLunch?.number ?? '+82 10-8812-3041',
               avatarUrl: hyunjunAvatar,
@@ -5334,7 +5488,7 @@ export default function App() {
     controlCenterOpen,
   ]);
 
-  // Clear Chapter 7 Hyunjun lunch notification when viewed
+  // Clear Chapter 7 Hyunjoon lunch notification when viewed
   useEffect(() => {
     if (
       selectedChapter === 7 &&
@@ -5361,7 +5515,7 @@ export default function App() {
         (ch7HyunjunChat.scriptIndex ?? 0) >= ch7HyunjunChat.script.length)
   );
 
-  // Chapter 7: After Hyunjun's lunch message concludes, prompt Sanghyeok's thought
+  // Chapter 7: After Hyunjoon's lunch message concludes, prompt Sanghyeok's thought
   // about checking what Kyu and Jihoon were doing on X and Instagram
   useEffect(() => {
     if (
@@ -5396,7 +5550,7 @@ export default function App() {
     activeCall,
   ]);
 
-  // Chapter 7 (16:00): After Hyunjun's lunch exchange & checking Kyu/Jihoon on X + IG stories,
+  // Chapter 7 (16:00): After Hyunjoon's lunch exchange & checking Kyu/Jihoon on X + IG stories,
   // wait until user returns to the Home Screen, then fade to black -> 16:00 -> Minseok finally replies on IG DM
   useEffect(() => {
     if (
@@ -6251,7 +6405,7 @@ export default function App() {
   }, [selectedChapter, ch8MinseokDmCompleted]);
 
   // Chapter 8 (12:00): After Minseok DM concludes, fade screen to 12:00 PM ->
-  // unlock TwinSkulls breaking news and dispatch Hyunjun's terrified WhatsApp message + article link
+  // unlock TwinSkulls breaking news and dispatch Hyunjoon's terrified WhatsApp message + article link
   useEffect(() => {
     if (
       selectedChapter !== 8 ||
@@ -6309,7 +6463,7 @@ export default function App() {
             return [
               {
                 id: 'hyunjun',
-                name: 'Hyunjun',
+                name: 'Hyunjoon',
                 subtitle: 'Dorm 304 · Private conversation',
                 number: '+82 10-8812-3041',
                 avatarUrl: hyunjunAvatar,
@@ -6326,7 +6480,7 @@ export default function App() {
           const appended = openingMessages.filter((m) => !existingIds.has(m.id));
           const updated: WhatsAppChat = {
             ...existing,
-            name: 'Hyunjun',
+            name: 'Hyunjoon',
             avatarUrl: hyunjunAvatar ?? existing.avatarUrl,
             lastTime: '12:00',
             unread: isViewingHyunjun
@@ -6373,7 +6527,7 @@ export default function App() {
     activeCall,
   ]);
 
-  // Clear Chapter 8 Hyunjun TwinSkulls notification when opening his WhatsApp chat
+  // Clear Chapter 8 Hyunjoon TwinSkulls notification when opening his WhatsApp chat
   useEffect(() => {
     if (
       selectedChapter === 8 &&
@@ -6454,7 +6608,7 @@ export default function App() {
     }
   }, [selectedChapter, activeApp, ch8DormMoonSceneCompleted, ch8DormMoonScenePhase]);
 
-  // Chapter 8: After checking tweets & Hyunjun's chat, prompt "I should probably go home, im so tired..."
+  // Chapter 8: After checking tweets & Hyunjoon's chat, prompt "I should probably go home, im so tired..."
   useEffect(() => {
     if (
       selectedChapter !== 8 ||
@@ -7004,7 +7158,7 @@ export default function App() {
           return [
             {
               id: 'hyunjun',
-              name: loadedHyunjun?.name ?? 'Hyunjun',
+              name: loadedHyunjun?.name ?? 'Hyunjoon',
               subtitle:
                 loadedHyunjun?.subtitle ?? 'Dorm 304 · Private conversation',
               number: loadedHyunjun?.number ?? '+82 10-8812-3041',
@@ -7056,7 +7210,7 @@ export default function App() {
     ch9TimersRef.current.push(timer);
   };
 
-  // Trigger Hyunjun's dorm guards message if player exits Mail directly to Home after reading Inspector Kang's email (or skipped the email task)
+  // Trigger Hyunjoon's dorm guards message if player exits Mail directly to Home after reading Inspector Kang's email (or skipped the email task)
   useEffect(() => {
     if (controlCenterOpen) return;
     const prevApp = ch9PrevActiveAppRef.current;
@@ -7079,7 +7233,7 @@ export default function App() {
     controlCenterOpen,
   ]);
 
-  // Clear Chapter 9 Hyunjun guards notification when opening his WhatsApp chat
+  // Clear Chapter 9 Hyunjoon guards notification when opening his WhatsApp chat
   useEffect(() => {
     if (
       selectedChapter === 9 &&
@@ -7128,7 +7282,7 @@ export default function App() {
     }
   }, [selectedChapter, ch9HyunjunGuardsCompleted]);
 
-  // Chapter 9 (08:41): Shortly after Hyunjun's dorm guards chat concludes,
+  // Chapter 9 (08:41): Shortly after Hyunjoon's dorm guards chat concludes,
   // Minseok sends an Instagram DM asking if Sanghyeok left the dorm and can bring Minhyung's clothes too
   useEffect(() => {
     if (
@@ -11790,14 +11944,92 @@ export default function App() {
     );
   };
 
-  // Chapter 12 Step 7: After Wooje's house narration, fade to 17:00 and intercept Hyunjun messaging Minseok on Spy
+  // Chapter 12 Step 6.5: After Wooje's house narration (10:25), fade to 16:05 and deliver Inspector Kang's reply forwarding Shin Jaewon's submission
   useEffect(() => {
     if (
       selectedChapter !== 12 ||
       !ch12WoojeHouseSceneCompleted ||
-      ch12SpyHyunjunDispatched ||
+      ch12KangMailDispatched ||
       ch12WoojeHouseScenePhase ||
       activeApp !== null ||
+      activeCall ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch12TenAmFadeTransition ||
+      ch12NewsPopupOpen ||
+      ch12KangMailFadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch12KangMailFadeTriggeredRef.current) return;
+      ch12KangMailFadeTriggeredRef.current = true;
+      setCh12KangMailFadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        advancePhoneTime('16:05', true);
+        setMails((prev) => [
+          CH12_KANG_JAEWON_MAIL,
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setLockNotifications((prev) =>
+          prev.some((n) => n.id === CH12_KANG_JAEWON_NOTIFICATION.id)
+            ? prev
+            : [CH12_KANG_JAEWON_NOTIFICATION, ...prev]
+        );
+        setBannerNotifications((prev) =>
+          prev.some((n) => n.id === CH12_KANG_JAEWON_NOTIFICATION.id)
+            ? prev
+            : [CH12_KANG_JAEWON_NOTIFICATION, ...prev].slice(0, 2)
+        );
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 12
+              ? { ...ch, subtitle: 'Sunday, November 1 · 16:05' }
+              : ch
+          )
+        );
+        setCh12KangMailDispatched(true);
+      }, 1050);
+
+      const revealTimer = setTimeout(() => {
+        setCh12KangMailFadeTransition(false);
+      }, 2150);
+
+      ch12TimersRef.current.push(applyTimer, revealTimer);
+    }, 650);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch12WoojeHouseSceneCompleted,
+    ch12KangMailDispatched,
+    ch12WoojeHouseScenePhase,
+    activeApp,
+    activeCall,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    ch12TenAmFadeTransition,
+    ch12NewsPopupOpen,
+  ]);
+
+  // Chapter 12 Step 7: After reading Inspector Kang's forwarded email (16:05) and leaving for the precinct, fade to 17:00 and intercept Hyunjoon messaging Minseok on Spy
+  useEffect(() => {
+    if (
+      selectedChapter !== 12 ||
+      !ch12WoojeHouseSceneCompleted ||
+      !ch12KangMailDispatched ||
+      !ch12KangMailRead ||
+      ch12SpyHyunjunDispatched ||
+      ch12WoojeHouseScenePhase ||
+      ch12KangMailFadeTransition ||
+      (activeApp !== null &&
+        !(activeApp === 'mail' && ch12KangMailClosed)) ||
       activeCall ||
       isLocked ||
       searchOpen ||
@@ -11816,6 +12048,9 @@ export default function App() {
       setCh12EveningFadeTransition(true);
 
       const applyTimer = setTimeout(() => {
+        if (activeAppRef.current === 'mail') {
+          setActiveApp(null);
+        }
         advancePhoneTime('17:00', true);
         const isViewingSpyHyunjun =
           activeAppRef.current === 'spy' && activeSpyChatId === 'minseok-hyunjun';
@@ -11874,6 +12109,10 @@ export default function App() {
   }, [
     selectedChapter,
     ch12WoojeHouseSceneCompleted,
+    ch12KangMailDispatched,
+    ch12KangMailRead,
+    ch12KangMailClosed,
+    ch12KangMailFadeTransition,
     ch12SpyHyunjunDispatched,
     ch12WoojeHouseScenePhase,
     activeApp,
@@ -11887,7 +12126,7 @@ export default function App() {
     activeSpyChatId,
   ]);
 
-  // Clear Chapter 12 Hyunjun Spy notification when Sanghyeok opens Hyunjun's chat inside Spy
+  // Clear Chapter 12 Hyunjoon Spy notification when Sanghyeok opens Hyunjoon's chat inside Spy
   useEffect(() => {
     if (
       selectedChapter === 12 &&
@@ -11909,7 +12148,7 @@ export default function App() {
   );
   const ch12SpyHyunjunIndex = ch12SpyHyunjunChat?.scriptIndex ?? 0;
 
-  // Live-sync Minseok <-> Hyunjun messages while Sanghyeok watches inside Spy
+  // Live-sync Minseok <-> Hyunjoon messages while Sanghyeok watches inside Spy
   useEffect(() => {
     if (
       selectedChapter !== 12 ||
@@ -12026,7 +12265,7 @@ export default function App() {
     );
   }, [selectedChapter, ch12SpyHyunjunCompleted]);
 
-  // Chapter 12 Step 8: After Hyunjun stops answering (17:15), fade to 19:00 and intercept Suhwan messaging Minseok on Spy
+  // Chapter 12 Step 8: After Hyunjoon stops answering (17:15), fade to 19:00 and intercept Suhwan messaging Minseok on Spy
   useEffect(() => {
     if (
       selectedChapter !== 12 ||
@@ -16074,7 +16313,7 @@ export default function App() {
     );
   }, [selectedChapter, ch14SuhwanCompleted]);
 
-  // Chapter 14 Step 4: After Suhwan's conversation finishes, Hyunjun texts Sanghyeok at 18:20
+  // Chapter 14 Step 4: After Suhwan's conversation finishes, Hyunjoon texts Sanghyeok at 18:20
   useEffect(() => {
     if (
       selectedChapter !== 14 ||
@@ -16118,7 +16357,7 @@ export default function App() {
         if (!existing) {
           const created: WhatsAppChat = {
             id: 'hyunjun',
-            name: 'Hyunjun',
+            name: 'Hyunjoon',
             subtitle: 'Online',
             number: '+82 10-8812-3041',
             avatarUrl: hyunjunAvatar,
@@ -16137,7 +16376,7 @@ export default function App() {
         );
         const updated: WhatsAppChat = {
           ...existing,
-          name: existing.name || 'Hyunjun',
+          name: existing.name || 'Hyunjoon',
           subtitle: 'Online',
           avatarUrl: hyunjunAvatar ?? existing.avatarUrl,
           lastTime: '18:20',
@@ -16182,7 +16421,7 @@ export default function App() {
     ch14SuhwanFadeTransition,
   ]);
 
-  // Chapter 14: Clear Hyunjun notification as soon as Sanghyeok opens his WhatsApp chat
+  // Chapter 14: Clear Hyunjoon notification as soon as Sanghyeok opens his WhatsApp chat
   useEffect(() => {
     if (
       selectedChapter !== 14 ||
@@ -16225,7 +16464,7 @@ export default function App() {
     );
   }, [selectedChapter, ch14HyunjunCompleted]);
 
-  // Chapter 14 Step 4.5: After Hyunjun's chat finishes, Inspector Kang sends a formal thank-you letter (18:45)
+  // Chapter 14 Step 4.5: After Hyunjoon's chat finishes, Inspector Kang sends a formal thank-you letter (18:45)
   useEffect(() => {
     if (
       selectedChapter !== 14 ||
@@ -16489,8 +16728,1197 @@ export default function App() {
     ch14WanghoThoughtOpen,
   ]);
 
+  const ch15SocialChecked = Boolean(
+    selectedChapter === 15 &&
+      exploredApps.has('x') &&
+      exploredApps.has('instagram')
+  );
+
+  // Chapter 15: After checking what everyone is doing on X and Instagram, prompt Sanghyeok to message Wangho
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15SocialChecked ||
+      ch15WanghoDispatched ||
+      ch15WanghoThoughtOpen ||
+      ch15WanghoThoughtDone ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15WanghoThoughtShownRef.current
+    ) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      if (ch15WanghoThoughtShownRef.current) return;
+      ch15WanghoThoughtShownRef.current = true;
+      advancePhoneTime('10:15');
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 15
+            ? { ...ch, subtitle: 'Saturday, November 28 · 10:15' }
+            : ch
+        )
+      );
+      const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+        (a) => a.id === 'wangho'
+      )?.avatarUrl;
+      setChats((prev) => {
+        const existing = prev.find((c) => c.id === 'unknown');
+        if (!existing) {
+          const created: WhatsAppChat = {
+            id: 'unknown',
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            lastTime: 'Saturday, 10:15',
+            unread: 0,
+            isTyping: false,
+            messages: [],
+            script: CH15_WANGHO_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [created, ...prev];
+        }
+        const updated: WhatsAppChat = {
+          ...existing,
+          name: 'Wangho',
+          subtitle: 'Verified Contact · Protected Ally',
+          avatarUrl: wanghoAvatar ?? existing.avatarUrl,
+          isTyping: false,
+          script: CH15_WANGHO_SCRIPT,
+          scriptIndex: 0,
+        };
+        return [updated, ...prev.filter((c) => c.id !== 'unknown')];
+      });
+      setCh15WanghoDispatched(true);
+      setCh15WanghoThoughtOpen(true);
+    }, 850);
+
+    ch15TimersRef.current.push(timer);
+    return () => clearTimeout(timer);
+  }, [
+    selectedChapter,
+    ch15SocialChecked,
+    ch15WanghoDispatched,
+    ch15WanghoThoughtOpen,
+    ch15WanghoThoughtDone,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  const ch15WanghoCompleted = Boolean(
+    selectedChapter === 15 &&
+      ch15WanghoDispatched &&
+      (ch15SuhwanDispatched ||
+        ch15WanghoDec23Dispatched ||
+        (ch10UnknownChat &&
+          ch10UnknownChat.script?.[0]?.id === CH15_WANGHO_SCRIPT[0].id &&
+          !ch10UnknownChat.isTyping &&
+          (ch10UnknownChat.scriptIndex ?? 0) >= CH15_WANGHO_SCRIPT.length))
+  );
+
+  useEffect(() => {
+    if (selectedChapter !== 15 || !ch15WanghoCompleted) return;
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15 && !ch15SuhwanFadeTriggeredRef.current
+          ? { ...ch, subtitle: 'Saturday, November 28 · 10:31' }
+          : ch
+      )
+    );
+  }, [selectedChapter, ch15WanghoCompleted]);
+
+  // Chapter 15 Step 2: After Wangho's chat finishes, fade to evening (19:15) and receive Suhwan's message
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15WanghoCompleted ||
+      ch15SuhwanDispatched ||
+      ch15WanghoThoughtOpen ||
+      ch15SuhwanFadeTransition ||
+      (activeApp !== null && activeApp !== 'whatsapp') ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15SuhwanFadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitDelay = activeApp === null ? 1000 : 1800;
+    const waitTimer = setTimeout(() => {
+      if (ch15SuhwanFadeTriggeredRef.current) return;
+      ch15SuhwanFadeTriggeredRef.current = true;
+      setCh15SuhwanFadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        advancePhoneTime('19:15');
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, November 28 · 19:15' }
+              : ch
+          )
+        );
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const isViewingSuhwan =
+          activeAppRef.current === 'whatsapp' &&
+          activeChatIdRef.current === 'suhwan';
+        setChats((prev) => {
+          const existing = prev.find((c) => c.id === 'suhwan');
+          if (!existing) {
+            const created: WhatsAppChat = {
+              id: 'suhwan',
+              name: 'Suhwan',
+              subtitle: 'Online',
+              number: '+82 10-4489-1120',
+              avatarUrl: suhwanAvatar,
+              lastTime: 'Saturday, 19:15',
+              unread: isViewingSuhwan ? 0 : CH15_SUHWAN_OPENING.length,
+              isTyping: false,
+              messages: CH15_SUHWAN_OPENING,
+              script: CH15_SUHWAN_SCRIPT,
+              scriptIndex: 0,
+            };
+            return [created, ...prev];
+          }
+          const existingIds = new Set(existing.messages.map((m) => m.id));
+          const appended = CH15_SUHWAN_OPENING.filter(
+            (m) => !existingIds.has(m.id)
+          );
+          const updated: WhatsAppChat = {
+            ...existing,
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar ?? existing.avatarUrl,
+            lastTime: 'Saturday, 19:15',
+            unread: isViewingSuhwan ? 0 : existing.unread + appended.length,
+            isTyping: false,
+            messages: [...existing.messages, ...appended],
+            script: CH15_SUHWAN_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [updated, ...prev.filter((c) => c.id !== 'suhwan')];
+        });
+        setCh15SuhwanDispatched(true);
+        if (!isViewingSuhwan) {
+          setLockNotifications((prev) =>
+            prev.some((n) => n.id === CH15_SUHWAN_NOTIFICATION.id)
+              ? prev
+              : [CH15_SUHWAN_NOTIFICATION, ...prev]
+          );
+          setBannerNotifications((prev) =>
+            prev.some((n) => n.id === CH15_SUHWAN_NOTIFICATION.id)
+              ? prev
+              : [CH15_SUHWAN_NOTIFICATION, ...prev].slice(0, 2)
+          );
+        }
+      }, 1100);
+
+      const revealTimer = setTimeout(() => {
+        setCh15SuhwanFadeTransition(false);
+      }, 2200);
+
+      ch15TimersRef.current.push(applyTimer, revealTimer);
+    }, waitDelay);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15WanghoCompleted,
+    ch15SuhwanDispatched,
+    ch15WanghoThoughtOpen,
+    ch15SuhwanFadeTransition,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  // Chapter 15: Clear Suhwan/Minseok notification as soon as Sanghyeok opens their chat
+  useEffect(() => {
+    if (selectedChapter !== 15 || activeApp !== 'whatsapp') return;
+    if (activeChatId === 'suhwan') {
+      setLockNotifications((prev) =>
+        prev.filter((n) => n.id !== CH15_SUHWAN_NOTIFICATION.id)
+      );
+      setBannerNotifications((prev) =>
+        prev.filter((n) => n.id !== CH15_SUHWAN_NOTIFICATION.id)
+      );
+    } else if (activeChatId === 'minseok') {
+      setLockNotifications((prev) =>
+        prev.filter(
+          (n) =>
+            n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+            n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+        )
+      );
+      setBannerNotifications((prev) =>
+        prev.filter(
+          (n) =>
+            n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+            n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+        )
+      );
+    } else if (activeChatId === 'unknown') {
+      setLockNotifications((prev) =>
+        prev.filter((n) => n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id)
+      );
+      setBannerNotifications((prev) =>
+        prev.filter((n) => n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id)
+      );
+    }
+  }, [selectedChapter, activeApp, activeChatId]);
+
+  const ch15SuhwanCompleted = Boolean(
+    selectedChapter === 15 &&
+      ch15SuhwanDispatched &&
+      ch14SuhwanChat &&
+      ch14SuhwanChat.script?.[0]?.id === CH15_SUHWAN_SCRIPT[0].id &&
+      !ch14SuhwanChat.isTyping &&
+      (ch14SuhwanChat.scriptIndex ?? 0) >= CH15_SUHWAN_SCRIPT.length
+  );
+
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15SuhwanCompleted ||
+      ch15Dec12Dispatched ||
+      ch15Dec12FadeTriggeredRef.current
+    ) {
+      return;
+    }
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15 && !ch15Dec12FadeTriggeredRef.current
+          ? { ...ch, subtitle: 'Saturday, November 28 · 19:33' }
+          : ch
+      )
+    );
+  }, [selectedChapter, ch15SuhwanCompleted, ch15Dec12Dispatched]);
+
+  // Chapter 15 Step 3: After Suhwan's chat finishes, advance two weeks to December 12 morning (08:30) and receive Minseok's graduation message
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15SuhwanCompleted ||
+      ch15Dec12Dispatched ||
+      ch15TrialPdfOpen ||
+      ch15SuhwanFadeTransition ||
+      ch15Dec12FadeTransition ||
+      (activeApp !== null && activeApp !== 'whatsapp') ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15Dec12FadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitDelay = activeApp === null ? 1100 : 1800;
+    const waitTimer = setTimeout(() => {
+      if (ch15Dec12FadeTriggeredRef.current) return;
+      ch15Dec12FadeTriggeredRef.current = true;
+      setCh15Dec12FadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        advancePhoneTime('08:30', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, December 12 · 08:30' }
+              : ch
+          )
+        );
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        const isViewingMinseok =
+          activeAppRef.current === 'whatsapp' &&
+          activeChatIdRef.current === 'minseok';
+
+        setChats((prev) => {
+          const stamped = prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          });
+
+          const existing = stamped.find((c) => c.id === 'minseok');
+          if (!existing) {
+            const created: WhatsAppChat = {
+              id: 'minseok',
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              lastTime: 'Saturday, 08:30',
+              unread: isViewingMinseok ? 0 : CH15_MINSEOK_OPENING.length,
+              isTyping: false,
+              messages: CH15_MINSEOK_OPENING,
+              script: CH15_MINSEOK_SCRIPT,
+              scriptIndex: 0,
+            };
+            return [created, ...stamped];
+          }
+          const existingIds = new Set(existing.messages.map((m) => m.id));
+          const appended = CH15_MINSEOK_OPENING.filter(
+            (m) => !existingIds.has(m.id)
+          );
+          const updated: WhatsAppChat = {
+            ...existing,
+            name: 'Minseok',
+            subtitle: 'Online',
+            number: '+82 10-6821-4900',
+            avatarUrl: minseokAvatar ?? existing.avatarUrl,
+            lastTime: 'Saturday, 08:30',
+            unread: isViewingMinseok ? 0 : existing.unread + appended.length,
+            isTyping: false,
+            messages: [...existing.messages, ...appended],
+            script: CH15_MINSEOK_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [updated, ...stamped.filter((c) => c.id !== 'minseok')];
+        });
+
+        setCh15Dec12Dispatched(true);
+        if (!isViewingMinseok) {
+          setLockNotifications((prev) =>
+            prev.some((n) => n.id === CH15_MINSEOK_NOTIFICATION.id)
+              ? prev
+              : [CH15_MINSEOK_NOTIFICATION, ...prev]
+          );
+          setBannerNotifications((prev) =>
+            prev.some((n) => n.id === CH15_MINSEOK_NOTIFICATION.id)
+              ? prev
+              : [CH15_MINSEOK_NOTIFICATION, ...prev].slice(0, 2)
+          );
+        }
+      }, 1150);
+
+      const revealTimer = setTimeout(() => {
+        setCh15Dec12FadeTransition(false);
+      }, 2400);
+
+      ch15TimersRef.current.push(applyTimer, revealTimer);
+    }, waitDelay);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15SuhwanCompleted,
+    ch15Dec12Dispatched,
+    ch15TrialPdfOpen,
+    ch15SuhwanFadeTransition,
+    ch15Dec12FadeTransition,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  const ch15MinseokCompleted = Boolean(
+    selectedChapter === 15 &&
+      ch15Dec12Dispatched &&
+      (ch15NightDispatched ||
+        (ch10MinseokWaChat &&
+          ch10MinseokWaChat.script?.[0]?.id === CH15_MINSEOK_SCRIPT[0].id &&
+          !ch10MinseokWaChat.isTyping &&
+          (ch10MinseokWaChat.scriptIndex ?? 0) >= CH15_MINSEOK_SCRIPT.length))
+  );
+
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15Dec12Dispatched ||
+      activePhoneOwner !== 'sanghyeok'
+    ) {
+      return;
+    }
+    if (activeApp === 'x') {
+      setCh15Dec12CheckedX(true);
+    } else if (activeApp === 'instagram') {
+      setCh15Dec12CheckedIg(true);
+    }
+  }, [selectedChapter, ch15Dec12Dispatched, activePhoneOwner, activeApp]);
+
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15MinseokCompleted ||
+      ch15GradSceneCompleted ||
+      ch15GradSceneTriggeredRef.current
+    ) {
+      return;
+    }
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15 && !ch15GradSceneTriggeredRef.current
+          ? { ...ch, subtitle: 'Saturday, December 12 · 08:35' }
+          : ch
+      )
+    );
+  }, [selectedChapter, ch15MinseokCompleted, ch15GradSceneCompleted]);
+
+  // Chapter 15 Step 4: On Graduation Day (Dec 12), after finishing Minseok's chat and checking both X and Instagram, fade into the 17:00 courtyard narration with Suhwan
+  const handleStartCh15GradScene = () => {
+    if (ch15GradSceneTriggeredRef.current) return;
+    ch15GradSceneTriggeredRef.current = true;
+    setActiveApp(null);
+    setCh15GradScenePhase('intro');
+    setCh15GradSceneStep(0);
+
+    const timeTimer = setTimeout(() => {
+      advancePhoneTime('17:00', true);
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 15
+            ? { ...ch, subtitle: 'Saturday, December 12 · 17:00' }
+            : ch
+        )
+      );
+    }, 650);
+
+    const subtitlesTimer = setTimeout(() => {
+      setCh15GradScenePhase('subtitles');
+    }, 2200);
+
+    ch15TimersRef.current.push(timeTimer, subtitlesTimer);
+  };
+
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15Dec12Dispatched ||
+      !ch15MinseokCompleted ||
+      !ch15Dec12CheckedX ||
+      !ch15Dec12CheckedIg ||
+      ch15GradSceneCompleted ||
+      ch15GradScenePhase ||
+      ch15Dec12FadeTransition ||
+      ch15TrialPdfOpen ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15GradSceneTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      handleStartCh15GradScene();
+    }, 850);
+
+    ch15TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15Dec12Dispatched,
+    ch15MinseokCompleted,
+    ch15Dec12CheckedX,
+    ch15Dec12CheckedIg,
+    ch15GradSceneCompleted,
+    ch15GradScenePhase,
+    ch15Dec12FadeTransition,
+    ch15TrialPdfOpen,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  useEffect(() => {
+    if (ch15GradScenePhase !== 'subtitles') return;
+    if (ch15GradSceneStep >= CH15_GRAD_SUBTITLES.length - 1) return;
+
+    const currentBeat = CH15_GRAD_SUBTITLES[ch15GradSceneStep];
+    const timer = setTimeout(() => {
+      setCh15GradSceneStep((prev) =>
+        Math.min(prev + 1, CH15_GRAD_SUBTITLES.length - 1)
+      );
+    }, getNarrationBeatDurationMs(currentBeat?.text));
+
+    return () => clearTimeout(timer);
+  }, [ch15GradScenePhase, ch15GradSceneStep]);
+
+  const handleFinishCh15GradScene = () => {
+    setCh15GradScenePhase(null);
+    setCh15GradSceneCompleted(true);
+    setActiveApp(null);
+    advancePhoneTime('17:15', true);
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15
+          ? { ...ch, subtitle: 'Saturday, December 12 · 17:15' }
+          : ch
+      )
+    );
+  };
+
+  // Chapter 15 Step 5: After Graduation courtyard narration finishes, advance to 22:00 as Minseok asks for the graduation/dinner photos
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15GradSceneCompleted ||
+      ch15NightDispatched ||
+      ch15GradScenePhase ||
+      ch15NightFadeTransition ||
+      ch15Dec12FadeTransition ||
+      ch15TrialPdfOpen ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15NightFadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch15NightFadeTriggeredRef.current) return;
+      ch15NightFadeTriggeredRef.current = true;
+      setCh15NightFadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        advancePhoneTime('22:00', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, December 12 · 22:00' }
+              : ch
+          )
+        );
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        const isViewingMinseok =
+          activeAppRef.current === 'whatsapp' &&
+          activeChatIdRef.current === 'minseok';
+
+        setChats((prev) => {
+          const existing = prev.find((c) => c.id === 'minseok');
+          if (!existing) {
+            const created: WhatsAppChat = {
+              id: 'minseok',
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              lastTime: 'Saturday, 22:00',
+              unread: isViewingMinseok ? 0 : CH15_MINSEOK_NIGHT_OPENING.length,
+              isTyping: false,
+              messages: CH15_MINSEOK_NIGHT_OPENING,
+              script: CH15_MINSEOK_NIGHT_SCRIPT,
+              scriptIndex: 0,
+            };
+            return [created, ...prev];
+          }
+          const existingIds = new Set(existing.messages.map((m) => m.id));
+          const appended = CH15_MINSEOK_NIGHT_OPENING.filter(
+            (m) => !existingIds.has(m.id)
+          );
+          const updated: WhatsAppChat = {
+            ...existing,
+            name: 'Minseok',
+            subtitle: 'Online',
+            number: '+82 10-6821-4900',
+            avatarUrl: minseokAvatar ?? existing.avatarUrl,
+            lastTime: 'Saturday, 22:00',
+            unread: isViewingMinseok ? 0 : existing.unread + appended.length,
+            isTyping: false,
+            messages: [...existing.messages, ...appended],
+            script: CH15_MINSEOK_NIGHT_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [updated, ...prev.filter((c) => c.id !== 'minseok')];
+        });
+
+        setCh15NightDispatched(true);
+        if (!isViewingMinseok) {
+          setLockNotifications((prev) =>
+            prev.some((n) => n.id === CH15_MINSEOK_NIGHT_NOTIFICATION.id)
+              ? prev
+              : [CH15_MINSEOK_NIGHT_NOTIFICATION, ...prev]
+          );
+          setBannerNotifications((prev) =>
+            prev.some((n) => n.id === CH15_MINSEOK_NIGHT_NOTIFICATION.id)
+              ? prev
+              : [CH15_MINSEOK_NIGHT_NOTIFICATION, ...prev].slice(0, 2)
+          );
+        }
+      }, 1100);
+
+      const revealTimer = setTimeout(() => {
+        setCh15NightFadeTransition(false);
+      }, 2200);
+
+      ch15TimersRef.current.push(applyTimer, revealTimer);
+    }, 1050);
+
+    ch15TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15GradSceneCompleted,
+    ch15NightDispatched,
+    ch15GradScenePhase,
+    ch15NightFadeTransition,
+    ch15Dec12FadeTransition,
+    ch15TrialPdfOpen,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  const ch15MinseokNightCompleted = Boolean(
+    selectedChapter === 15 &&
+      ch15NightDispatched &&
+      ch10MinseokWaChat &&
+      ch10MinseokWaChat.script?.[0]?.id === CH15_MINSEOK_NIGHT_SCRIPT[0].id &&
+      !ch10MinseokWaChat.isTyping &&
+      (ch10MinseokWaChat.scriptIndex ?? 0) >= CH15_MINSEOK_NIGHT_SCRIPT.length
+  );
+
+  useEffect(() => {
+    if (selectedChapter !== 15 || !ch15MinseokNightCompleted) return;
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15 && !ch15HyunjunTriggeredRef.current
+          ? { ...ch, subtitle: 'Saturday, December 12 · 22:11' }
+          : ch
+      )
+    );
+  }, [selectedChapter, ch15MinseokNightCompleted]);
+
+  // Chapter 15 Step 6: After Minseok's night chat finishes, prompt Sanghyeok to congratulate Hyunjoon (22:15)
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15MinseokNightCompleted ||
+      ch15HyunjunDispatched ||
+      ch15HyunjunThoughtOpen ||
+      ch15HyunjunThoughtDone ||
+      ch15NightFadeTransition ||
+      ch15GradScenePhase ||
+      ch15Dec12FadeTransition ||
+      ch15TrialPdfOpen ||
+      (activeApp !== null && activeApp !== 'whatsapp') ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15HyunjunTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitDelay = activeApp === null ? 950 : 1700;
+    const waitTimer = setTimeout(() => {
+      if (ch15HyunjunTriggeredRef.current) return;
+      ch15HyunjunTriggeredRef.current = true;
+      advancePhoneTime('22:15', true);
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 15
+            ? { ...ch, subtitle: 'Saturday, December 12 · 22:15' }
+            : ch
+        )
+      );
+      const hyunjunAvatar = CHARACTER_ACCOUNTS.find(
+        (a) => a.id === 'hyunjun'
+      )?.avatarUrl;
+      setChats((prev) => {
+        const existing = prev.find((c) => c.id === 'hyunjun');
+        if (!existing) {
+          const created: WhatsAppChat = {
+            id: 'hyunjun',
+            name: 'Hyunjoon',
+            subtitle: 'Online',
+            number: '+82 10-8812-3041',
+            avatarUrl: hyunjunAvatar,
+            lastTime: 'Saturday, 22:15',
+            unread: 0,
+            isTyping: false,
+            messages: [],
+            script: CH15_HYUNJUN_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [created, ...prev];
+        }
+        const updated: WhatsAppChat = {
+          ...existing,
+          name: 'Hyunjoon',
+          subtitle: 'Online',
+          number: '+82 10-8812-3041',
+          avatarUrl: hyunjunAvatar ?? existing.avatarUrl,
+          isTyping: false,
+          script: CH15_HYUNJUN_SCRIPT,
+          scriptIndex: 0,
+        };
+        return [updated, ...prev.filter((c) => c.id !== 'hyunjun')];
+      });
+      setCh15HyunjunDispatched(true);
+      setCh15HyunjunThoughtOpen(true);
+    }, waitDelay);
+
+    ch15TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15MinseokNightCompleted,
+    ch15HyunjunDispatched,
+    ch15HyunjunThoughtOpen,
+    ch15HyunjunThoughtDone,
+    ch15NightFadeTransition,
+    ch15GradScenePhase,
+    ch15Dec12FadeTransition,
+    ch15TrialPdfOpen,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  const ch15HyunjunCompleted = Boolean(
+    selectedChapter === 15 &&
+      ch15HyunjunDispatched &&
+      hyunjunChat &&
+      hyunjunChat.script?.[0]?.id === CH15_HYUNJUN_SCRIPT[0].id &&
+      !hyunjunChat.isTyping &&
+      (hyunjunChat.scriptIndex ?? 0) >= CH15_HYUNJUN_SCRIPT.length
+  );
+
+  useEffect(() => {
+    if (selectedChapter !== 15 || !ch15HyunjunCompleted) return;
+    if (!ch15Dec23CarTriggeredRef.current) {
+      advancePhoneTime('22:20', true);
+    }
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15 && !ch15Dec23CarTriggeredRef.current
+          ? { ...ch, subtitle: 'Saturday, December 12 · 22:20' }
+          : ch
+      )
+    );
+  }, [selectedChapter, ch15HyunjunCompleted]);
+
+  // Chapter 15 Step 7: After finishing Hyunjoon's chat and returning to the Home Screen, advance to Dec 23 at 14:00 with the car narration
+  const handleStartCh15Dec23CarScene = () => {
+    if (ch15Dec23CarTriggeredRef.current) return;
+    ch15Dec23CarTriggeredRef.current = true;
+    setActiveApp(null);
+    setCh15Dec23CarScenePhase('intro');
+    setCh15Dec23CarSceneStep(0);
+
+    const timeTimer = setTimeout(() => {
+      setCh15Dec23Dispatched(true);
+      advancePhoneTime('14:00', true);
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 15
+            ? { ...ch, subtitle: 'Wednesday, December 23 · 14:00' }
+            : ch
+        )
+      );
+    }, 650);
+
+    const subtitlesTimer = setTimeout(() => {
+      setCh15Dec23CarScenePhase('subtitles');
+    }, 2200);
+
+    ch15TimersRef.current.push(timeTimer, subtitlesTimer);
+  };
+
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15HyunjunCompleted ||
+      ch15Dec23CarCompleted ||
+      ch15Dec23CarScenePhase ||
+      ch15HyunjunThoughtOpen ||
+      ch15NightFadeTransition ||
+      ch15GradScenePhase ||
+      ch15Dec12FadeTransition ||
+      ch15TrialPdfOpen ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15Dec23CarTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      handleStartCh15Dec23CarScene();
+    }, 850);
+
+    ch15TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15HyunjunCompleted,
+    ch15Dec23CarCompleted,
+    ch15Dec23CarScenePhase,
+    ch15HyunjunThoughtOpen,
+    ch15NightFadeTransition,
+    ch15GradScenePhase,
+    ch15Dec12FadeTransition,
+    ch15TrialPdfOpen,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  useEffect(() => {
+    if (ch15Dec23CarScenePhase !== 'subtitles') return;
+    if (ch15Dec23CarSceneStep >= CH15_DEC23_CAR_SUBTITLES.length - 1) return;
+
+    const currentBeat = CH15_DEC23_CAR_SUBTITLES[ch15Dec23CarSceneStep];
+    const timer = setTimeout(() => {
+      setCh15Dec23CarSceneStep((prev) =>
+        Math.min(prev + 1, CH15_DEC23_CAR_SUBTITLES.length - 1)
+      );
+    }, getNarrationBeatDurationMs(currentBeat?.text));
+
+    return () => clearTimeout(timer);
+  }, [ch15Dec23CarScenePhase, ch15Dec23CarSceneStep]);
+
+  // Ambient traffic-on-wet-road audio during Chapter 15 Dec 23 car narration
+  useEffect(() => {
+    const isDec23CarSceneActive =
+      selectedChapter === 15 &&
+      Boolean(ch15Dec23CarScenePhase) &&
+      !isLocked &&
+      !chapterTransition &&
+      !soundMuted;
+
+    if (!isDec23CarSceneActive) {
+      dec23CarTrafficAmbienceRef.current?.stop();
+      dec23CarTrafficAmbienceRef.current = null;
+      return;
+    }
+
+    if (!dec23CarTrafficAmbienceRef.current) {
+      dec23CarTrafficAmbienceRef.current = startDec23CarTrafficAmbience(0.28);
+    }
+  }, [
+    selectedChapter,
+    ch15Dec23CarScenePhase,
+    isLocked,
+    chapterTransition,
+    soundMuted,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      dec23CarTrafficAmbienceRef.current?.stop();
+      dec23CarTrafficAmbienceRef.current = null;
+    };
+  }, []);
+
+  const handleFinishCh15Dec23CarScene = () => {
+    setCh15Dec23CarScenePhase(null);
+    setCh15Dec23CarCompleted(true);
+    setCh15Dec23Dispatched(true);
+    setActiveApp(null);
+    advancePhoneTime('14:15', true);
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15
+          ? { ...ch, subtitle: 'Wednesday, December 23 · 14:15' }
+          : ch
+      )
+    );
+  };
+
+  // Chapter 15 Step 8: After the Dec 23 car narration finishes, receive Wangho's messages asking where Sanghyeok and Suhwan are (14:16)
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15Dec23CarCompleted ||
+      ch15WanghoDec23Dispatched ||
+      ch15Dec23CarScenePhase ||
+      (activeApp !== null && activeApp !== 'whatsapp') ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15WanghoDec23TriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitDelay = activeApp === null ? 950 : 1500;
+    const waitTimer = setTimeout(() => {
+      if (ch15WanghoDec23TriggeredRef.current) return;
+      ch15WanghoDec23TriggeredRef.current = true;
+      advancePhoneTime('14:16', true);
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 15
+            ? { ...ch, subtitle: 'Wednesday, December 23 · 14:16' }
+            : ch
+        )
+      );
+      const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+        (a) => a.id === 'wangho'
+      )?.avatarUrl;
+      const isViewingWangho =
+        activeAppRef.current === 'whatsapp' &&
+        activeChatIdRef.current === 'unknown';
+
+      setChats((prev) => {
+        const existing = prev.find((c) => c.id === 'unknown');
+        if (!existing) {
+          const created: WhatsAppChat = {
+            id: 'unknown',
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            lastTime: 'Wednesday, 14:16',
+            unread: isViewingWangho ? 0 : CH15_WANGHO_DEC23_OPENING.length,
+            isTyping: false,
+            messages: CH15_WANGHO_DEC23_OPENING,
+            script: CH15_WANGHO_DEC23_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [created, ...prev];
+        }
+        const existingIds = new Set(existing.messages.map((m) => m.id));
+        const appended = CH15_WANGHO_DEC23_OPENING.filter(
+          (m) => !existingIds.has(m.id)
+        );
+        const updated: WhatsAppChat = {
+          ...existing,
+          name: 'Wangho',
+          subtitle: 'Verified Contact · Protected Ally',
+          number: '+82 10-0000-0404',
+          avatarUrl: wanghoAvatar ?? existing.avatarUrl,
+          lastTime: 'Wednesday, 14:16',
+          unread: isViewingWangho ? 0 : existing.unread + appended.length,
+          isTyping: false,
+          messages: [...existing.messages, ...appended],
+          script: CH15_WANGHO_DEC23_SCRIPT,
+          scriptIndex: 0,
+        };
+        return [updated, ...prev.filter((c) => c.id !== 'unknown')];
+      });
+
+      setCh15WanghoDec23Dispatched(true);
+      if (!isViewingWangho) {
+        setLockNotifications((prev) =>
+          prev.some((n) => n.id === CH15_WANGHO_DEC23_NOTIFICATION.id)
+            ? prev
+            : [CH15_WANGHO_DEC23_NOTIFICATION, ...prev]
+        );
+        setBannerNotifications((prev) =>
+          prev.some((n) => n.id === CH15_WANGHO_DEC23_NOTIFICATION.id)
+            ? prev
+            : [CH15_WANGHO_DEC23_NOTIFICATION, ...prev].slice(0, 2)
+        );
+      }
+    }, waitDelay);
+
+    ch15TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15Dec23CarCompleted,
+    ch15WanghoDec23Dispatched,
+    ch15Dec23CarScenePhase,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  const ch15WanghoDec23Completed = Boolean(
+    selectedChapter === 15 &&
+      ch15WanghoDec23Dispatched &&
+      ch10UnknownChat &&
+      ch10UnknownChat.script?.[0]?.id === CH15_WANGHO_DEC23_SCRIPT[0].id &&
+      !ch10UnknownChat.isTyping &&
+      (ch10UnknownChat.scriptIndex ?? 0) >= CH15_WANGHO_DEC23_SCRIPT.length
+  );
+
+  useEffect(() => {
+    if (selectedChapter !== 15 || !ch15WanghoDec23Completed) return;
+    if (!ch15VisitationTriggeredRef.current) {
+      advancePhoneTime('14:25', true);
+    }
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15 && !ch15VisitationTriggeredRef.current
+          ? { ...ch, subtitle: 'Wednesday, December 23 · 14:25' }
+          : ch
+      )
+    );
+  }, [selectedChapter, ch15WanghoDec23Completed]);
+
+  // Chapter 15 Step 9: After Wangho's Dec 23 chat finishes and Sanghyeok returns to the Home Screen, trigger the final visitation narration (14:30, no photo)
+  const handleStartCh15VisitationScene = () => {
+    if (ch15VisitationTriggeredRef.current) return;
+    ch15VisitationTriggeredRef.current = true;
+    setActiveApp(null);
+    setCh15VisitationScenePhase('intro');
+    setCh15VisitationSceneStep(0);
+
+    const timeTimer = setTimeout(() => {
+      advancePhoneTime('14:30', true);
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 15
+            ? { ...ch, subtitle: 'Wednesday, December 23 · 14:30' }
+            : ch
+        )
+      );
+    }, 650);
+
+    const subtitlesTimer = setTimeout(() => {
+      setCh15VisitationScenePhase('subtitles');
+    }, 2200);
+
+    ch15TimersRef.current.push(timeTimer, subtitlesTimer);
+  };
+
+  useEffect(() => {
+    if (
+      selectedChapter !== 15 ||
+      !ch15WanghoDec23Completed ||
+      ch15VisitationSceneCompleted ||
+      ch15VisitationScenePhase ||
+      ch15Dec23CarScenePhase ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch15VisitationTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      handleStartCh15VisitationScene();
+    }, 850);
+
+    ch15TimersRef.current.push(waitTimer);
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch15WanghoDec23Completed,
+    ch15VisitationSceneCompleted,
+    ch15VisitationScenePhase,
+    ch15Dec23CarScenePhase,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  useEffect(() => {
+    if (ch15VisitationScenePhase !== 'subtitles') return;
+    if (ch15VisitationSceneStep >= CH15_VISITATION_SUBTITLES.length - 1) return;
+
+    const currentBeat = CH15_VISITATION_SUBTITLES[ch15VisitationSceneStep];
+    const timer = setTimeout(() => {
+      setCh15VisitationSceneStep((prev) =>
+        Math.min(prev + 1, CH15_VISITATION_SUBTITLES.length - 1)
+      );
+    }, getNarrationBeatDurationMs(currentBeat?.text));
+
+    return () => clearTimeout(timer);
+  }, [ch15VisitationScenePhase, ch15VisitationSceneStep]);
+
+  const handleFinishCh15VisitationScene = () => {
+    ch15EndTriggeredRef.current = true;
+    setCh15VisitationScenePhase(null);
+    setCh15VisitationSceneCompleted(true);
+    setActiveApp(null);
+    advancePhoneTime('15:00', true);
+    setChapters((prev) =>
+      prev.map((ch) =>
+        ch.id === 15
+          ? { ...ch, subtitle: 'Wednesday, December 23 · Completed' }
+          : ch
+      )
+    );
+    setCh15EndOverlayOpen(true);
+  };
+
   const narrationMemos = useMemo<NarrationMemoItem[]>(() => {
     const list: NarrationMemoItem[] = [];
+    if (
+      (selectedChapter !== null && selectedChapter > 15) ||
+      (selectedChapter === 15 && ch15VisitationSceneCompleted)
+    ) {
+      list.push(CH15_VISITATION_NARRATION_MEMO);
+    }
+    if (
+      (selectedChapter !== null && selectedChapter > 15) ||
+      (selectedChapter === 15 && ch15Dec23CarCompleted)
+    ) {
+      list.push(CH15_DEC23_CAR_NARRATION_MEMO);
+    }
+    if (
+      (selectedChapter !== null && selectedChapter > 15) ||
+      (selectedChapter === 15 && ch15GradSceneCompleted)
+    ) {
+      list.push(CH15_GRAD_NARRATION_MEMO);
+    }
     if (
       (selectedChapter !== null && selectedChapter > 14) ||
       (selectedChapter === 14 && ch14ParkSceneCompleted)
@@ -16637,6 +18065,7 @@ export default function App() {
     ch13WoodsBackstoryPart2SceneCompleted,
     ch13WoodsBackstoryPart3SceneCompleted,
     ch13WoodsSplitSceneCompleted,
+    ch15GradSceneCompleted,
   ]);
 
   const minhyungChat = chats.find((c) => c.id === 'minhyung');
@@ -16682,7 +18111,7 @@ export default function App() {
       ? [
           {
             id: 't2-hyunjun',
-            label: 'Talk with Hyunjun in WhatsApp (09:20)',
+            label: 'Talk with Hyunjoon in WhatsApp (09:20)',
             completed: repliedToHyunjun,
           },
           {
@@ -16725,7 +18154,7 @@ export default function App() {
           },
           {
             id: 't3-record',
-            label: 'Record Hyunjun & Moon in the living room (Voice Memos)',
+            label: 'Record Hyunjoon & Moon in the living room (Voice Memos)',
             completed: capturedLivingRoomRecording,
           },
           {
@@ -16744,12 +18173,12 @@ export default function App() {
           },
           {
             id: 't4-group',
-            label: "Check Hyunjun's panic messages in Dorm 304 (Group)",
+            label: "Check Hyunjoon's panic messages in Dorm 304 (Group)",
             completed: readDormGroupCh4,
           },
           {
             id: 't4-hyunjun',
-            label: 'Ask Hyunjun privately in WhatsApp if he suspects anyone',
+            label: 'Ask Hyunjoon privately in WhatsApp if he suspects anyone',
             completed: ch4ClueRevealed,
           },
           {
@@ -16815,7 +18244,7 @@ export default function App() {
           },
           {
             id: 't6-hyunjun-morning',
-            label: "Talk with Hyunjun about Moon & his travel ban (08:22)",
+            label: "Talk with Hyunjoon about Moon & his travel ban (08:22)",
             completed: ch6HyunjunMorningCompleted,
           },
           {
@@ -16861,7 +18290,7 @@ export default function App() {
           {
             id: 't6-hyunjun-minseok-address',
             label:
-              "Ask Hyunjun where Minseok lives & head over with Minhyung's things (17:10)",
+              "Ask Hyunjoon where Minseok lives & head over with Minhyung's things (17:10)",
             completed: ch6HyunjunMinseokCompleted,
           },
           {
@@ -16891,7 +18320,7 @@ export default function App() {
           },
           {
             id: 't7-hyunjun-lunch',
-            label: "Reply to Hyunjun's lunch message on WhatsApp (10:07)",
+            label: "Reply to Hyunjoon's lunch message on WhatsApp (10:07)",
             completed: ch7HyunjunLunchCompleted,
           },
           {
@@ -16950,7 +18379,7 @@ export default function App() {
           },
           {
             id: 't8-hyunjun-chat',
-            label: 'Calm down Hyunjun on WhatsApp after the campus woods murders (12:00)',
+            label: 'Calm down Hyunjoon on WhatsApp after the campus woods murders (12:00)',
             completed: ch8HyunjunCompleted,
           },
           {
@@ -16987,7 +18416,7 @@ export default function App() {
           {
             id: 't9-hyunjun-guards',
             label:
-              "Reply to Hyunjun's WhatsApp message about the police guards patrolling the dorms (08:37)",
+              "Reply to Hyunjoon's WhatsApp message about the police guards patrolling the dorms (08:37)",
             completed: ch9HyunjunGuardsCompleted,
           },
           {
@@ -17208,7 +18637,7 @@ export default function App() {
           {
             id: 't12-check-x',
             label:
-              "Check X to see Wangho, Minseok, Hyunjun, Jihoon, and Wooje's reactions to Dohyeon's death",
+              "Check X to see Wangho, Minseok, Hyunjoon, Jihoon, and Wooje's reactions to Dohyeon's death",
             completed: ch12CheckedX,
           },
           {
@@ -17224,9 +18653,15 @@ export default function App() {
             completed: ch12WoojeHouseSceneCompleted,
           },
           {
+            id: 't12-kang-jaewon-mail',
+            label:
+              "Read Inspector Kang's forwarded email from Shin Jaewon before heading to the precinct (16:05)",
+            completed: ch12KangMailRead,
+          },
+          {
             id: 't12-spy-hyunjun',
             label:
-              "Open the 17:00 Spy alert and read Hyunjun's furious accusation to Minseok",
+              "Open the 17:00 Spy alert and read Hyunjoon's furious accusation to Minseok",
             completed: ch12SpyHyunjunCompleted,
           },
           {
@@ -17393,7 +18828,7 @@ export default function App() {
           },
           {
             id: 't14-hyunjun-evening',
-            label: "Reply to Hyunjun's message in WhatsApp (18:20)",
+            label: "Reply to Hyunjoon's message in WhatsApp (18:20)",
             completed: ch14HyunjunCompleted,
           },
           {
@@ -17405,6 +18840,66 @@ export default function App() {
             id: 't14-wangho-evening',
             label: 'Check in on Wangho in WhatsApp (19:30)',
             completed: ch14WanghoCompleted,
+          },
+        ]
+      : selectedChapter === 15
+      ? [
+          {
+            id: 't15-social-check',
+            label: 'Check what everyone is doing on X and Instagram (10:00)',
+            completed: ch15SocialChecked || ch15WanghoDispatched,
+          },
+          {
+            id: 't15-wangho-chat',
+            label: 'Message Wangho on WhatsApp (10:15)',
+            completed: ch15WanghoCompleted,
+          },
+          {
+            id: 't15-suhwan-chat',
+            label: 'Reply to Suhwan in WhatsApp (19:15)',
+            completed: ch15SuhwanCompleted,
+          },
+          {
+            id: 't15-minseok-graduation',
+            label: 'Reply to Minseok on graduation morning (Dec 12 · 08:30)',
+            completed: ch15MinseokCompleted,
+          },
+          {
+            id: 't15-dec12-social-check',
+            label: 'Check graduation day posts and stories on X and Instagram (Dec 12)',
+            completed:
+              (ch15Dec12CheckedX && ch15Dec12CheckedIg) ||
+              ch15GradSceneCompleted,
+          },
+          {
+            id: 't15-grad-narration',
+            label: 'Attend the graduation ceremony & talk with Suhwan (Dec 12 · 17:00)',
+            completed: ch15GradSceneCompleted,
+          },
+          {
+            id: 't15-minseok-night',
+            label: 'Reply to Minseok about the graduation photos (Dec 12 · 22:00)',
+            completed: ch15MinseokNightCompleted,
+          },
+          {
+            id: 't15-hyunjun-chat',
+            label: 'Congratulate Hyunjoon on graduating in WhatsApp (Dec 12 · 22:15)',
+            completed: ch15HyunjunCompleted,
+          },
+          {
+            id: 't15-dec23-car-narration',
+            label: 'Drive Suhwan to the capital facility (Dec 23 · 14:00)',
+            completed: ch15Dec23CarCompleted,
+          },
+          {
+            id: 't15-wangho-dec23-chat',
+            label: 'Reply to Wangho in WhatsApp (Dec 23 · 14:16)',
+            completed: ch15WanghoDec23Completed,
+          },
+          {
+            id: 't15-visitation-narration',
+            label: 'Watch Suhwan and Jaehyuk’s final visitation (Dec 23 · 14:30)',
+            completed: ch15VisitationSceneCompleted,
           },
         ]
       : [];
@@ -17462,8 +18957,13 @@ export default function App() {
           sender: step.sender,
           text: step.text,
           time: step.time || lastTime,
+          ...(step.dateLabel ? { dateLabel: step.dateLabel } : {}),
           read: step.sender === 'me' ? true : undefined,
           ...(step.imageUrl ? { imageUrl: step.imageUrl } : {}),
+          ...(step.imageUrls ? { imageUrls: step.imageUrls } : {}),
+          ...(step.blurredPhotoLabel
+            ? { blurredPhotoLabel: step.blurredPhotoLabel }
+            : {}),
           ...(step.articleAttachment
             ? { articleAttachment: step.articleAttachment }
             : {}),
@@ -19166,12 +20666,118 @@ export default function App() {
         handleFinishCh12WoojeHouseScene();
         setActiveApp(null);
         break;
+      case 't12-kang-jaewon-mail':
+        ch12SpySuhwanTriggeredRef.current = true;
+        ch12SpyJihoonTriggeredRef.current = true;
+        ch12MorningFadeTriggeredRef.current = true;
+        ch12TenAmCallTriggeredRef.current = true;
+        ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
+        setSpyAppInstalled(true);
+        setCh12SpySuhwanDispatched(true);
+        setCh12SpyJihoonDispatched(true);
+        setCh12MorningDispatched(true);
+        setCh12NewsPopupOpen(false);
+        setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
+        setCh12WoojeHouseScenePhase(null);
+        handleFinishCh12WoojeHouseScene();
+        completeSpyChatNow(
+          'minseok-suhwan',
+          CH12_MINSEOK_SUHWAN_OPENING,
+          CH12_MINSEOK_SUHWAN_SCRIPT
+        );
+        completeSpyChatNow(
+          'minseok-jihoon',
+          CH12_MINSEOK_JIHOON_OPENING,
+          CH12_MINSEOK_JIHOON_SCRIPT
+        );
+        setDeadCharacters((prev) => {
+          const next = [...prev];
+          if (!next.includes('dohyeon')) next.push('dohyeon');
+          if (!next.includes('jinseong')) next.push('jinseong');
+          return next;
+        });
+        dispatchedNewsIdsRef.current.add('nov1-woods-murders');
+        setPostedNewsIds((prev) =>
+          prev.includes('nov1-woods-murders')
+            ? prev
+            : [...prev, 'nov1-woods-murders']
+        );
+        setCh12ReadNov1News(true);
+        setCh12CheckedX(true);
+        setCh12MinseokCallDispatched(true);
+        setCh12MinseokCallCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
+        setActiveTriggers((prev) =>
+          prev.includes('ch12_kang_jaewon_mail')
+            ? prev
+            : [...prev, 'ch12_kang_jaewon_mail']
+        );
+        setJournalEntries((prev) =>
+          prev.map((entry) =>
+            entry.id === CH12_JOURNAL_ENTRY.id &&
+            !entry.body.includes(CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM)
+              ? {
+                  ...entry,
+                  body: `${entry.body}\n\n${CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM}`,
+                }
+              : entry
+          )
+        );
+        setActiveCall(null);
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH12_MINSEOK_MISSED_CALL_NOTIFICATION.id &&
+              n.id !== CH12_KANG_JAEWON_NOTIFICATION.id &&
+              n.id !== CH12_NOV1_BREAKING_NOTIFICATION.id &&
+              n.id !== 'notif-emergency-nov1-woods-murders'
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH12_MINSEOK_MISSED_CALL_NOTIFICATION.id &&
+              n.id !== CH12_KANG_JAEWON_NOTIFICATION.id &&
+              n.id !== CH12_NOV1_BREAKING_NOTIFICATION.id &&
+              n.id !== 'notif-emergency-nov1-woods-murders'
+          )
+        );
+        upsertCallLog({
+          id: 'call-log-ch12-minseok',
+          name: CH12_MINSEOK_CALL_SCRIPT.name,
+          subtitle: CH12_MINSEOK_CALL_SCRIPT.subtitle,
+          number: CH12_MINSEOK_CALL_SCRIPT.number,
+          status: 'Incoming',
+          time: '10:00',
+          dateLabel: 'Sunday, Nov 1',
+          durationLabel: '01:16',
+          lines: CH12_MINSEOK_CALL_SCRIPT.lines,
+        });
+        advancePhoneTime('16:05', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 12
+              ? { ...ch, subtitle: 'Sunday, November 1 · 16:05' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
       case 't12-spy-hyunjun':
         ch12SpySuhwanTriggeredRef.current = true;
         ch12SpyJihoonTriggeredRef.current = true;
         ch12MorningFadeTriggeredRef.current = true;
         ch12TenAmCallTriggeredRef.current = true;
         ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
         ch12EveningFadeTriggeredRef.current = true;
         setSpyAppInstalled(true);
         setCh12SpySuhwanDispatched(true);
@@ -19179,9 +20785,17 @@ export default function App() {
         setCh12MorningDispatched(true);
         setCh12NewsPopupOpen(false);
         setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
         setCh12EveningFadeTransition(false);
         setCh12WoojeHouseScenePhase(null);
         setCh12WoojeHouseSceneCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
         completeSpyChatNow(
           'minseok-suhwan',
           CH12_MINSEOK_SUHWAN_OPENING,
@@ -19220,6 +20834,7 @@ export default function App() {
           prev.filter(
             (n) =>
               n.id !== CH12_MINSEOK_MISSED_CALL_NOTIFICATION.id &&
+              n.id !== CH12_KANG_JAEWON_NOTIFICATION.id &&
               n.id !== CH12_SPY_HYUNJUN_NOTIFICATION.id &&
               n.id !== CH12_NOV1_BREAKING_NOTIFICATION.id &&
               n.id !== 'notif-emergency-nov1-woods-murders'
@@ -19229,6 +20844,7 @@ export default function App() {
           prev.filter(
             (n) =>
               n.id !== CH12_MINSEOK_MISSED_CALL_NOTIFICATION.id &&
+              n.id !== CH12_KANG_JAEWON_NOTIFICATION.id &&
               n.id !== CH12_SPY_HYUNJUN_NOTIFICATION.id &&
               n.id !== CH12_NOV1_BREAKING_NOTIFICATION.id &&
               n.id !== 'notif-emergency-nov1-woods-murders'
@@ -19254,6 +20870,7 @@ export default function App() {
         ch12MorningFadeTriggeredRef.current = true;
         ch12TenAmCallTriggeredRef.current = true;
         ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
         ch12EveningFadeTriggeredRef.current = true;
         ch12SuhwanEveningFadeTriggeredRef.current = true;
         setSpyAppInstalled(true);
@@ -19262,10 +20879,18 @@ export default function App() {
         setCh12MorningDispatched(true);
         setCh12NewsPopupOpen(false);
         setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
         setCh12EveningFadeTransition(false);
         setCh12SuhwanEveningFadeTransition(false);
         setCh12WoojeHouseScenePhase(null);
         setCh12WoojeHouseSceneCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
         completeSpyChatNow(
           'minseok-suhwan',
           CH12_MINSEOK_SUHWAN_OPENING,
@@ -19345,6 +20970,7 @@ export default function App() {
         ch12MorningFadeTriggeredRef.current = true;
         ch12TenAmCallTriggeredRef.current = true;
         ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
         ch12EveningFadeTriggeredRef.current = true;
         ch12SuhwanEveningFadeTriggeredRef.current = true;
         ch12SpyKyuTriggeredRef.current = true;
@@ -19354,10 +20980,18 @@ export default function App() {
         setCh12MorningDispatched(true);
         setCh12NewsPopupOpen(false);
         setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
         setCh12EveningFadeTransition(false);
         setCh12SuhwanEveningFadeTransition(false);
         setCh12WoojeHouseScenePhase(null);
         setCh12WoojeHouseSceneCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
         completeSpyChatNow(
           'minseok-suhwan',
           CH12_MINSEOK_SUHWAN_OPENING,
@@ -19445,6 +21079,7 @@ export default function App() {
         ch12MorningFadeTriggeredRef.current = true;
         ch12TenAmCallTriggeredRef.current = true;
         ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
         ch12EveningFadeTriggeredRef.current = true;
         ch12SuhwanEveningFadeTriggeredRef.current = true;
         ch12SpyKyuTriggeredRef.current = true;
@@ -19455,10 +21090,18 @@ export default function App() {
         setCh12MorningDispatched(true);
         setCh12NewsPopupOpen(false);
         setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
         setCh12EveningFadeTransition(false);
         setCh12SuhwanEveningFadeTransition(false);
         setCh12WoojeHouseScenePhase(null);
         setCh12WoojeHouseSceneCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
         completeSpyChatNow(
           'minseok-suhwan',
           CH12_MINSEOK_SUHWAN_OPENING,
@@ -19560,6 +21203,7 @@ export default function App() {
         ch12MorningFadeTriggeredRef.current = true;
         ch12TenAmCallTriggeredRef.current = true;
         ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
         ch12EveningFadeTriggeredRef.current = true;
         ch12SuhwanEveningFadeTriggeredRef.current = true;
         ch12SpyKyuTriggeredRef.current = true;
@@ -19571,11 +21215,19 @@ export default function App() {
         setCh12MorningDispatched(true);
         setCh12NewsPopupOpen(false);
         setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
         setCh12EveningFadeTransition(false);
         setCh12SuhwanEveningFadeTransition(false);
         setCh12SuhwanLateFadeTransition(false);
         setCh12WoojeHouseScenePhase(null);
         setCh12WoojeHouseSceneCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
         completeSpyChatNow(
           'minseok-suhwan',
           CH12_MINSEOK_SUHWAN_OPENING,
@@ -19686,6 +21338,7 @@ export default function App() {
         ch12MorningFadeTriggeredRef.current = true;
         ch12TenAmCallTriggeredRef.current = true;
         ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
         ch12EveningFadeTriggeredRef.current = true;
         ch12SuhwanEveningFadeTriggeredRef.current = true;
         ch12SpyKyuTriggeredRef.current = true;
@@ -19698,12 +21351,20 @@ export default function App() {
         setCh12MorningDispatched(true);
         setCh12NewsPopupOpen(false);
         setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
         setCh12EveningFadeTransition(false);
         setCh12SuhwanEveningFadeTransition(false);
         setCh12SuhwanLateFadeTransition(false);
         setCh12WanghoCallFadeTransition(false);
         setCh12WoojeHouseScenePhase(null);
         setCh12WoojeHouseSceneCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
         completeSpyChatNow(
           'minseok-suhwan',
           CH12_MINSEOK_SUHWAN_OPENING,
@@ -19853,6 +21514,7 @@ export default function App() {
         ch12MorningFadeTriggeredRef.current = true;
         ch12TenAmCallTriggeredRef.current = true;
         ch12WoojeHouseSceneTriggeredRef.current = true;
+        ch12KangMailFadeTriggeredRef.current = true;
         ch12EveningFadeTriggeredRef.current = true;
         ch12SuhwanEveningFadeTriggeredRef.current = true;
         ch12SpyKyuTriggeredRef.current = true;
@@ -19865,12 +21527,20 @@ export default function App() {
         setCh12MorningDispatched(true);
         setCh12NewsPopupOpen(false);
         setCh12TenAmFadeTransition(false);
+        setCh12KangMailFadeTransition(false);
         setCh12EveningFadeTransition(false);
         setCh12SuhwanEveningFadeTransition(false);
         setCh12SuhwanLateFadeTransition(false);
         setCh12WanghoCallFadeTransition(false);
         setCh12WoojeHouseScenePhase(null);
         setCh12WoojeHouseSceneCompleted(true);
+        setMails((prev) => [
+          { ...CH12_KANG_JAEWON_MAIL, unread: false },
+          ...prev.filter((m) => m.id !== CH12_KANG_JAEWON_MAIL.id),
+        ]);
+        setCh12KangMailDispatched(true);
+        setCh12KangMailRead(true);
+        setCh12KangMailClosed(true);
         completeSpyChatNow(
           'minseok-suhwan',
           CH12_MINSEOK_SUHWAN_OPENING,
@@ -22555,7 +24225,7 @@ export default function App() {
           CH14_HYUNJUN_SCRIPT,
           CH14_HYUNJUN_OPENING,
           {
-            name: 'Hyunjun',
+            name: 'Hyunjoon',
             subtitle: 'Online',
             number: '+82 10-8812-3041',
             avatarUrl: hyunjunAvatar,
@@ -22669,7 +24339,7 @@ export default function App() {
             CH14_HYUNJUN_SCRIPT,
             CH14_HYUNJUN_OPENING,
             {
-              name: 'Hyunjun',
+              name: 'Hyunjoon',
               subtitle: 'Online',
               number: '+82 10-8812-3041',
               avatarUrl: hyunjunAvatar,
@@ -22797,7 +24467,7 @@ export default function App() {
             CH14_HYUNJUN_SCRIPT,
             CH14_HYUNJUN_OPENING,
             {
-              name: 'Hyunjun',
+              name: 'Hyunjoon',
               subtitle: 'Online',
               number: '+82 10-8812-3041',
               avatarUrl: hyunjunAvatar,
@@ -22863,6 +24533,1349 @@ export default function App() {
           )
         );
         setActiveApp(null);
+        break;
+      }
+      case 't15-social-check': {
+        clearCh15Timers();
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = false;
+        ch15SuhwanFadeTriggeredRef.current = false;
+        ch15Dec12FadeTriggeredRef.current = false;
+        ch15GradSceneTriggeredRef.current = false;
+        ch15NightFadeTriggeredRef.current = false;
+        ch15HyunjunTriggeredRef.current = false;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(false);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(false);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(false);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(false);
+        setCh15Dec12CheckedX(false);
+        setCh15Dec12CheckedIg(false);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(0);
+        setCh15GradSceneCompleted(false);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(false);
+        setCh15HyunjunDispatched(false);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(false);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        advancePhoneTime('10:00', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, November 28 · 25 Days Later' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-wangho-chat': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = false;
+        ch15Dec12FadeTriggeredRef.current = false;
+        ch15GradSceneTriggeredRef.current = false;
+        ch15NightFadeTriggeredRef.current = false;
+        ch15HyunjunTriggeredRef.current = false;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(false);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(false);
+        setCh15Dec12CheckedX(false);
+        setCh15Dec12CheckedIg(false);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(0);
+        setCh15GradSceneCompleted(false);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(false);
+        setCh15HyunjunDispatched(false);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(false);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+          name: 'Wangho',
+          subtitle: 'Verified Contact · Protected Ally',
+          number: '+82 10-0000-0404',
+          avatarUrl: wanghoAvatar,
+          fallbackTime: 'Saturday, 10:31',
+        });
+        advancePhoneTime('10:31', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, November 28 · 10:31' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-suhwan-chat': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = false;
+        ch15GradSceneTriggeredRef.current = false;
+        ch15NightFadeTriggeredRef.current = false;
+        ch15HyunjunTriggeredRef.current = false;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(false);
+        setCh15Dec12CheckedX(false);
+        setCh15Dec12CheckedIg(false);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(0);
+        setCh15GradSceneCompleted(false);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(false);
+        setCh15HyunjunDispatched(false);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(false);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+          name: 'Suhwan',
+          subtitle: 'Online',
+          number: '+82 10-4489-1120',
+          avatarUrl: suhwanAvatar,
+          fallbackTime: 'Saturday, 19:33',
+        });
+        setLockNotifications((prev) =>
+          prev.filter((n) => n.id !== CH15_SUHWAN_NOTIFICATION.id)
+        );
+        setBannerNotifications((prev) =>
+          prev.filter((n) => n.id !== CH15_SUHWAN_NOTIFICATION.id)
+        );
+        advancePhoneTime('19:33', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, November 28 · 19:33' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-minseok-graduation': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = false;
+        ch15NightFadeTriggeredRef.current = false;
+        ch15HyunjunTriggeredRef.current = false;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(false);
+        setCh15Dec12CheckedIg(false);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(0);
+        setCh15GradSceneCompleted(false);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(false);
+        setCh15HyunjunDispatched(false);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(false);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        completeScriptedChatNow(
+          'minseok',
+          CH15_MINSEOK_SCRIPT,
+          CH15_MINSEOK_OPENING,
+          {
+            name: 'Minseok',
+            subtitle: 'Online',
+            number: '+82 10-6821-4900',
+            avatarUrl: minseokAvatar,
+            fallbackTime: 'Saturday, 08:35',
+          }
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('08:35', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, December 12 · 08:35' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-dec12-social-check': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = false;
+        ch15NightFadeTriggeredRef.current = false;
+        ch15HyunjunTriggeredRef.current = false;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(true);
+        setCh15Dec12CheckedIg(true);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(0);
+        setCh15GradSceneCompleted(false);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(false);
+        setCh15HyunjunDispatched(false);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(false);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        if (!ch15MinseokCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_SCRIPT,
+            CH15_MINSEOK_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 08:35',
+            }
+          );
+        }
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('08:35', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, December 12 · 08:35' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-grad-narration': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = true;
+        ch15NightFadeTriggeredRef.current = false;
+        ch15HyunjunTriggeredRef.current = false;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(true);
+        setCh15Dec12CheckedIg(true);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(CH15_GRAD_SUBTITLES.length - 1);
+        setCh15GradSceneCompleted(true);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(false);
+        setCh15HyunjunDispatched(false);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(false);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        if (!ch15MinseokCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_SCRIPT,
+            CH15_MINSEOK_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 08:35',
+            }
+          );
+        }
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('17:15', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, December 12 · 17:15' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-minseok-night': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = true;
+        ch15NightFadeTriggeredRef.current = true;
+        ch15HyunjunTriggeredRef.current = false;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(true);
+        setCh15Dec12CheckedIg(true);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(CH15_GRAD_SUBTITLES.length - 1);
+        setCh15GradSceneCompleted(true);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(true);
+        setCh15HyunjunDispatched(false);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(false);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        if (!ch15MinseokCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_SCRIPT,
+            CH15_MINSEOK_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 08:35',
+            }
+          );
+        }
+        completeScriptedChatNow(
+          'minseok',
+          CH15_MINSEOK_NIGHT_SCRIPT,
+          CH15_MINSEOK_NIGHT_OPENING,
+          {
+            name: 'Minseok',
+            subtitle: 'Online',
+            number: '+82 10-6821-4900',
+            avatarUrl: minseokAvatar,
+            fallbackTime: 'Saturday, 22:11',
+          }
+        );
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('22:11', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, December 12 · 22:11' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-hyunjun-chat': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        const hyunjunAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'hyunjun'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = true;
+        ch15NightFadeTriggeredRef.current = true;
+        ch15HyunjunTriggeredRef.current = true;
+        ch15Dec23CarTriggeredRef.current = false;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(true);
+        setCh15Dec12CheckedIg(true);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(CH15_GRAD_SUBTITLES.length - 1);
+        setCh15GradSceneCompleted(true);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(true);
+        setCh15HyunjunDispatched(true);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(true);
+        setCh15Dec23Dispatched(false);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(0);
+        setCh15Dec23CarCompleted(false);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        if (!ch15MinseokCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_SCRIPT,
+            CH15_MINSEOK_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 08:35',
+            }
+          );
+        }
+        if (!ch15MinseokNightCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_NIGHT_SCRIPT,
+            CH15_MINSEOK_NIGHT_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 22:11',
+            }
+          );
+        }
+        completeScriptedChatNow('hyunjun', CH15_HYUNJUN_SCRIPT, [], {
+          name: 'Hyunjoon',
+          subtitle: 'Online',
+          number: '+82 10-8812-3041',
+          avatarUrl: hyunjunAvatar,
+          fallbackTime: 'Saturday, 22:20',
+        });
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('22:20', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Saturday, December 12 · 22:20' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-dec23-car-narration': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        const hyunjunAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'hyunjun'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = true;
+        ch15NightFadeTriggeredRef.current = true;
+        ch15HyunjunTriggeredRef.current = true;
+        ch15Dec23CarTriggeredRef.current = true;
+        ch15WanghoDec23TriggeredRef.current = false;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(true);
+        setCh15Dec12CheckedIg(true);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(CH15_GRAD_SUBTITLES.length - 1);
+        setCh15GradSceneCompleted(true);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(true);
+        setCh15HyunjunDispatched(true);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(true);
+        setCh15Dec23Dispatched(true);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(CH15_DEC23_CAR_SUBTITLES.length - 1);
+        setCh15Dec23CarCompleted(true);
+        setCh15WanghoDec23Dispatched(false);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        if (!ch15MinseokCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_SCRIPT,
+            CH15_MINSEOK_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 08:35',
+            }
+          );
+        }
+        if (!ch15MinseokNightCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_NIGHT_SCRIPT,
+            CH15_MINSEOK_NIGHT_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 22:11',
+            }
+          );
+        }
+        if (!ch15HyunjunCompleted) {
+          completeScriptedChatNow('hyunjun', CH15_HYUNJUN_SCRIPT, [], {
+            name: 'Hyunjoon',
+            subtitle: 'Online',
+            number: '+82 10-8812-3041',
+            avatarUrl: hyunjunAvatar,
+            fallbackTime: 'Saturday, 22:20',
+          });
+        }
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('14:15', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Wednesday, December 23 · 14:15' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-wangho-dec23-chat': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        const hyunjunAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'hyunjun'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = true;
+        ch15NightFadeTriggeredRef.current = true;
+        ch15HyunjunTriggeredRef.current = true;
+        ch15Dec23CarTriggeredRef.current = true;
+        ch15WanghoDec23TriggeredRef.current = true;
+        ch15VisitationTriggeredRef.current = false;
+        ch15EndTriggeredRef.current = false;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(true);
+        setCh15Dec12CheckedIg(true);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(CH15_GRAD_SUBTITLES.length - 1);
+        setCh15GradSceneCompleted(true);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(true);
+        setCh15HyunjunDispatched(true);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(true);
+        setCh15Dec23Dispatched(true);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(CH15_DEC23_CAR_SUBTITLES.length - 1);
+        setCh15Dec23CarCompleted(true);
+        setCh15WanghoDec23Dispatched(true);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(0);
+        setCh15VisitationSceneCompleted(false);
+        setCh15EndOverlayOpen(false);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        if (!ch15MinseokCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_SCRIPT,
+            CH15_MINSEOK_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 08:35',
+            }
+          );
+        }
+        if (!ch15MinseokNightCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_NIGHT_SCRIPT,
+            CH15_MINSEOK_NIGHT_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 22:11',
+            }
+          );
+        }
+        if (!ch15HyunjunCompleted) {
+          completeScriptedChatNow('hyunjun', CH15_HYUNJUN_SCRIPT, [], {
+            name: 'Hyunjoon',
+            subtitle: 'Online',
+            number: '+82 10-8812-3041',
+            avatarUrl: hyunjunAvatar,
+            fallbackTime: 'Saturday, 22:20',
+          });
+        }
+        completeScriptedChatNow(
+          'unknown',
+          CH15_WANGHO_DEC23_SCRIPT,
+          CH15_WANGHO_DEC23_OPENING,
+          {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Wednesday, 14:25',
+          }
+        );
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('14:25', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Wednesday, December 23 · 14:25' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        break;
+      }
+      case 't15-visitation-narration': {
+        clearCh15Timers();
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'wangho'
+        )?.avatarUrl;
+        const suhwanAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'suhwan'
+        )?.avatarUrl;
+        const minseokAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'minseok'
+        )?.avatarUrl;
+        const hyunjunAvatar = CHARACTER_ACCOUNTS.find(
+          (a) => a.id === 'hyunjun'
+        )?.avatarUrl;
+        setExploredApps((prev) => {
+          const next = new Set(prev);
+          next.add('x');
+          next.add('instagram');
+          return next;
+        });
+        ch15WanghoThoughtShownRef.current = true;
+        ch15SuhwanFadeTriggeredRef.current = true;
+        ch15Dec12FadeTriggeredRef.current = true;
+        ch15GradSceneTriggeredRef.current = true;
+        ch15NightFadeTriggeredRef.current = true;
+        ch15HyunjunTriggeredRef.current = true;
+        ch15Dec23CarTriggeredRef.current = true;
+        ch15WanghoDec23TriggeredRef.current = true;
+        ch15VisitationTriggeredRef.current = true;
+        ch15EndTriggeredRef.current = true;
+        setCh15WanghoDispatched(true);
+        setCh15WanghoThoughtOpen(false);
+        setCh15WanghoThoughtDone(true);
+        setCh15SuhwanFadeTransition(false);
+        setCh15SuhwanDispatched(true);
+        setCh15Dec12FadeTransition(false);
+        setCh15Dec12Dispatched(true);
+        setCh15Dec12CheckedX(true);
+        setCh15Dec12CheckedIg(true);
+        setCh15GradScenePhase(null);
+        setCh15GradSceneStep(CH15_GRAD_SUBTITLES.length - 1);
+        setCh15GradSceneCompleted(true);
+        setCh15NightFadeTransition(false);
+        setCh15NightDispatched(true);
+        setCh15HyunjunDispatched(true);
+        setCh15HyunjunThoughtOpen(false);
+        setCh15HyunjunThoughtDone(true);
+        setCh15Dec23Dispatched(true);
+        setCh15Dec23CarScenePhase(null);
+        setCh15Dec23CarSceneStep(CH15_DEC23_CAR_SUBTITLES.length - 1);
+        setCh15Dec23CarCompleted(true);
+        setCh15WanghoDec23Dispatched(true);
+        setCh15VisitationScenePhase(null);
+        setCh15VisitationSceneStep(CH15_VISITATION_SUBTITLES.length - 1);
+        setCh15VisitationSceneCompleted(true);
+        if (!ch15WanghoCompleted) {
+          completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
+            name: 'Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            number: '+82 10-0000-0404',
+            avatarUrl: wanghoAvatar,
+            fallbackTime: 'Saturday, 10:31',
+          });
+        }
+        if (!ch15SuhwanCompleted) {
+          completeScriptedChatNow('suhwan', CH15_SUHWAN_SCRIPT, CH15_SUHWAN_OPENING, {
+            name: 'Suhwan',
+            subtitle: 'Online',
+            number: '+82 10-4489-1120',
+            avatarUrl: suhwanAvatar,
+            fallbackTime: 'Saturday, 19:33',
+          });
+        }
+        if (!ch15MinseokCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_SCRIPT,
+            CH15_MINSEOK_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 08:35',
+            }
+          );
+        }
+        if (!ch15MinseokNightCompleted) {
+          completeScriptedChatNow(
+            'minseok',
+            CH15_MINSEOK_NIGHT_SCRIPT,
+            CH15_MINSEOK_NIGHT_OPENING,
+            {
+              name: 'Minseok',
+              subtitle: 'Online',
+              number: '+82 10-6821-4900',
+              avatarUrl: minseokAvatar,
+              fallbackTime: 'Saturday, 22:11',
+            }
+          );
+        }
+        if (!ch15HyunjunCompleted) {
+          completeScriptedChatNow('hyunjun', CH15_HYUNJUN_SCRIPT, [], {
+            name: 'Hyunjoon',
+            subtitle: 'Online',
+            number: '+82 10-8812-3041',
+            avatarUrl: hyunjunAvatar,
+            fallbackTime: 'Saturday, 22:20',
+          });
+        }
+        if (!ch15WanghoDec23Completed) {
+          completeScriptedChatNow(
+            'unknown',
+            CH15_WANGHO_DEC23_SCRIPT,
+            CH15_WANGHO_DEC23_OPENING,
+            {
+              name: 'Wangho',
+              subtitle: 'Verified Contact · Protected Ally',
+              number: '+82 10-0000-0404',
+              avatarUrl: wanghoAvatar,
+              fallbackTime: 'Wednesday, 14:25',
+            }
+          );
+        }
+        setChats((prev) =>
+          prev.map((c) => {
+            if (c.id !== 'unknown' && c.id !== 'suhwan') return c;
+            return {
+              ...c,
+              messages: c.messages.map((m) =>
+                !m.dateLabel && m.time?.startsWith('Saturday')
+                  ? { ...m, dateLabel: 'Saturday, Nov 28' }
+                  : m
+              ),
+            };
+          })
+        );
+        setLockNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
+          )
+        );
+        setBannerNotifications((prev) =>
+          prev.filter(
+            (n) =>
+              n.id !== CH15_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
+          )
+        );
+        advancePhoneTime('15:00', true);
+        setChapters((prev) =>
+          prev.map((ch) =>
+            ch.id === 15
+              ? { ...ch, subtitle: 'Wednesday, December 23 · Completed' }
+              : ch
+          )
+        );
+        setActiveApp(null);
+        setCh15EndOverlayOpen(true);
         break;
       }
       default:
@@ -23294,9 +26307,18 @@ export default function App() {
               sender: 'me',
               text,
               time: nowTime,
+              ...(isScriptedMeStep && currentStep?.dateLabel
+                ? { dateLabel: currentStep.dateLabel }
+                : {}),
               read: true,
               ...(isScriptedMeStep && currentStep?.imageUrl
                 ? { imageUrl: currentStep.imageUrl }
+                : {}),
+              ...(isScriptedMeStep && currentStep?.imageUrls
+                ? { imageUrls: currentStep.imageUrls }
+                : {}),
+              ...(isScriptedMeStep && currentStep?.blurredPhotoLabel
+                ? { blurredPhotoLabel: currentStep.blurredPhotoLabel }
                 : {}),
               ...(isScriptedMeStep && currentStep?.articleAttachment
                 ? { articleAttachment: currentStep.articleAttachment }
@@ -23376,7 +26398,9 @@ export default function App() {
               n.id !== CH10_MINSEOK_SPY_NOTIFICATION.id &&
               n.id !== CH11_MINSEOK_KYU_ALERT_NOTIFICATION.id &&
               n.id !== CH13_MINSEOK_NIGHT_NOTIFICATION.id &&
-              n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id
+              n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
           )
         );
         setBannerNotifications((prev) =>
@@ -23385,7 +26409,9 @@ export default function App() {
               n.id !== CH10_MINSEOK_SPY_NOTIFICATION.id &&
               n.id !== CH11_MINSEOK_KYU_ALERT_NOTIFICATION.id &&
               n.id !== CH13_MINSEOK_NIGHT_NOTIFICATION.id &&
-              n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id
+              n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NOTIFICATION.id &&
+              n.id !== CH15_MINSEOK_NIGHT_NOTIFICATION.id
           )
         );
       }
@@ -23402,7 +26428,8 @@ export default function App() {
               n.id !== CH9_WANGHO_DNA_NOTIFICATION.id &&
               n.id !== CH10_WANGHO_NIGHT_NOTIFICATION.id &&
               n.id !== CH11_WANGHO_NIGHT_NOTIFICATION.id &&
-              n.id !== CH12_WANGHO_NIGHT_NOTIFICATION.id
+              n.id !== CH12_WANGHO_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
           )
         );
         setBannerNotifications((prev) =>
@@ -23416,16 +26443,25 @@ export default function App() {
               n.id !== CH9_WANGHO_DNA_NOTIFICATION.id &&
               n.id !== CH10_WANGHO_NIGHT_NOTIFICATION.id &&
               n.id !== CH11_WANGHO_NIGHT_NOTIFICATION.id &&
-              n.id !== CH12_WANGHO_NIGHT_NOTIFICATION.id
+              n.id !== CH12_WANGHO_NIGHT_NOTIFICATION.id &&
+              n.id !== CH15_WANGHO_DEC23_NOTIFICATION.id
           )
         );
       }
       if (targetId === 'suhwan') {
         setLockNotifications((prev) =>
-          prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+          prev.filter(
+            (n) =>
+              n.id !== CH14_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_SUHWAN_NOTIFICATION.id
+          )
         );
         setBannerNotifications((prev) =>
-          prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+          prev.filter(
+            (n) =>
+              n.id !== CH14_SUHWAN_NOTIFICATION.id &&
+              n.id !== CH15_SUHWAN_NOTIFICATION.id
+          )
         );
       }
     };
@@ -23461,7 +26497,12 @@ export default function App() {
                   sender: 'them',
                   text: step.text,
                   time: msgTime,
+                  ...(step.dateLabel ? { dateLabel: step.dateLabel } : {}),
                   ...(step.imageUrl ? { imageUrl: step.imageUrl } : {}),
+                  ...(step.imageUrls ? { imageUrls: step.imageUrls } : {}),
+                  ...(step.blurredPhotoLabel
+                    ? { blurredPhotoLabel: step.blurredPhotoLabel }
+                    : {}),
                   ...(step.articleAttachment
                     ? { articleAttachment: step.articleAttachment }
                     : {}),
@@ -23504,8 +26545,13 @@ export default function App() {
       sender: step.sender,
       text: step.text,
       time: step.time || currentChat?.lastTime || phoneTime,
+      ...(step.dateLabel ? { dateLabel: step.dateLabel } : {}),
       read: step.sender === 'me' ? true : undefined,
       ...(step.imageUrl ? { imageUrl: step.imageUrl } : {}),
+      ...(step.imageUrls ? { imageUrls: step.imageUrls } : {}),
+      ...(step.blurredPhotoLabel
+        ? { blurredPhotoLabel: step.blurredPhotoLabel }
+        : {}),
       ...(step.articleAttachment
         ? { articleAttachment: step.articleAttachment }
         : {}),
@@ -23591,7 +26637,8 @@ export default function App() {
             n.id !== CH10_MINSEOK_SPY_NOTIFICATION.id &&
             n.id !== CH11_MINSEOK_KYU_ALERT_NOTIFICATION.id &&
             n.id !== CH13_MINSEOK_NIGHT_NOTIFICATION.id &&
-            n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id
+            n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id &&
+            n.id !== CH15_MINSEOK_NOTIFICATION.id
         )
       );
       setBannerNotifications((prev) =>
@@ -23600,7 +26647,8 @@ export default function App() {
             n.id !== CH10_MINSEOK_SPY_NOTIFICATION.id &&
             n.id !== CH11_MINSEOK_KYU_ALERT_NOTIFICATION.id &&
             n.id !== CH13_MINSEOK_NIGHT_NOTIFICATION.id &&
-            n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id
+            n.id !== CH13_MINSEOK_DORM_NOTIFICATION.id &&
+            n.id !== CH15_MINSEOK_NOTIFICATION.id
         )
       );
     }
@@ -23640,10 +26688,18 @@ export default function App() {
 
     if (chatId === 'suhwan') {
       setLockNotifications((prev) =>
-        prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+        prev.filter(
+          (n) =>
+            n.id !== CH14_SUHWAN_NOTIFICATION.id &&
+            n.id !== CH15_SUHWAN_NOTIFICATION.id
+        )
       );
       setBannerNotifications((prev) =>
-        prev.filter((n) => n.id !== CH14_SUHWAN_NOTIFICATION.id)
+        prev.filter(
+          (n) =>
+            n.id !== CH14_SUHWAN_NOTIFICATION.id &&
+            n.id !== CH15_SUHWAN_NOTIFICATION.id
+        )
       );
     }
   };
@@ -23824,7 +26880,7 @@ export default function App() {
           number: endedCall.number,
           status: 'Outgoing',
           time: phoneTime,
-          dateLabel: `${weekdayLabel}, ${selectedChapter !== null && selectedChapter >= 12 ? 'Nov' : 'Oct'} ${dayNumber}`,
+          dateLabel: `${weekdayLabel}, ${selectedChapter === 15 && (ch15Dec12Dispatched || ch15Dec23Dispatched) ? 'Dec' : selectedChapter !== null && selectedChapter >= 12 ? 'Nov' : 'Oct'} ${dayNumber}`,
           durationLabel:
             endedCall.status === 'Connected'
               ? formatCallDuration(endedCall.startedAt)
@@ -24179,6 +27235,7 @@ export default function App() {
     clearCh12Timers();
     clearCh13Timers();
     clearCh14Timers();
+    clearCh15Timers();
     clearDmReplyTimers();
     setIsLocked(
       chapterId !== 5 &&
@@ -24312,6 +27369,7 @@ export default function App() {
             'ch12_checked_x',
             'ch12_minseok_call',
             'ch12_wooje_house',
+            'ch12_kang_jaewon_mail',
             'ch12_spy_hyunjun',
             'ch12_spy_suhwan_evening',
             'ch12_spy_kyu',
@@ -24389,6 +27447,7 @@ export default function App() {
             'ch12_checked_x',
             'ch12_minseok_call',
             'ch12_wooje_house',
+            'ch12_kang_jaewon_mail',
             'ch12_spy_hyunjun',
             'ch12_spy_suhwan_evening',
             'ch12_spy_kyu',
@@ -24460,6 +27519,7 @@ export default function App() {
             'ch12_checked_x',
             'ch12_minseok_call',
             'ch12_wooje_house',
+            'ch12_kang_jaewon_mail',
             'ch12_spy_hyunjun',
             'ch12_spy_suhwan_evening',
             'ch12_spy_kyu',
@@ -25064,6 +28124,10 @@ export default function App() {
     setCh12WoojeHouseScenePhase(null);
     setCh12WoojeHouseSceneStep(0);
     setCh12WoojeHouseSceneCompleted(false);
+    setCh12KangMailFadeTransition(false);
+    setCh12KangMailDispatched(false);
+    setCh12KangMailRead(false);
+    setCh12KangMailClosed(false);
     setCh12EveningFadeTransition(false);
     setCh12SpyHyunjunDispatched(false);
     setCh12SuhwanEveningFadeTransition(false);
@@ -25139,6 +28203,33 @@ export default function App() {
     setCh14WanghoThoughtOpen(false);
     setCh14WanghoThoughtDone(false);
     setCh14EndOverlayOpen(false);
+    setCh15WanghoDispatched(false);
+    setCh15WanghoThoughtOpen(false);
+    setCh15WanghoThoughtDone(false);
+    setCh15SuhwanFadeTransition(false);
+    setCh15SuhwanDispatched(false);
+    setCh15TrialPdfOpen(false);
+    setCh15Dec12FadeTransition(false);
+    setCh15Dec12Dispatched(false);
+    setCh15Dec12CheckedX(false);
+    setCh15Dec12CheckedIg(false);
+    setCh15GradScenePhase(null);
+    setCh15GradSceneStep(0);
+    setCh15GradSceneCompleted(false);
+    setCh15NightFadeTransition(false);
+    setCh15NightDispatched(false);
+    setCh15HyunjunDispatched(false);
+    setCh15HyunjunThoughtOpen(false);
+    setCh15HyunjunThoughtDone(false);
+    setCh15Dec23Dispatched(false);
+    setCh15Dec23CarScenePhase(null);
+    setCh15Dec23CarSceneStep(0);
+    setCh15Dec23CarCompleted(false);
+    setCh15WanghoDec23Dispatched(false);
+    setCh15VisitationScenePhase(null);
+    setCh15VisitationSceneStep(0);
+    setCh15VisitationSceneCompleted(false);
+    setCh15EndOverlayOpen(false);
     setXActiveProfileId(null);
     setXTweetAnimating(false);
     ch10MorningFadeTriggeredRef.current = false;
@@ -25174,6 +28265,7 @@ export default function App() {
     ch12MorningFadeTriggeredRef.current = false;
     ch12TenAmCallTriggeredRef.current = false;
     ch12WoojeHouseSceneTriggeredRef.current = false;
+    ch12KangMailFadeTriggeredRef.current = false;
     ch12EveningFadeTriggeredRef.current = false;
     ch12SuhwanEveningFadeTriggeredRef.current = false;
     ch12SpyKyuTriggeredRef.current = false;
@@ -25209,6 +28301,16 @@ export default function App() {
     ch14KangMailTriggeredRef.current = false;
     ch14WanghoFadeTriggeredRef.current = false;
     ch14EndTriggeredRef.current = false;
+    ch15WanghoThoughtShownRef.current = false;
+    ch15SuhwanFadeTriggeredRef.current = false;
+    ch15Dec12FadeTriggeredRef.current = false;
+    ch15GradSceneTriggeredRef.current = false;
+    ch15NightFadeTriggeredRef.current = false;
+    ch15HyunjunTriggeredRef.current = false;
+    ch15Dec23CarTriggeredRef.current = false;
+    ch15WanghoDec23TriggeredRef.current = false;
+    ch15VisitationTriggeredRef.current = false;
+    ch15EndTriggeredRef.current = false;
     if (chapterId === 10) {
       setRecorderInitialRecordingId(CH10_INTERROGATION_RECORDING.id);
       setRecorderAutoPlayInitial(true);
@@ -25689,7 +28791,7 @@ export default function App() {
         },
         {
           id: 'hyunjun',
-          name: ch8HyunjunChat?.name ?? 'Hyunjun',
+          name: ch8HyunjunChat?.name ?? 'Hyunjoon',
           subtitle: ch8HyunjunChat?.subtitle ?? 'Dorm 304 · Private conversation',
           number: ch8HyunjunChat?.number ?? '+82 10-8812-3041',
           avatarUrl: ch8HyunjunChat?.avatarUrl ?? hyunjunAvatar,
@@ -25749,6 +28851,9 @@ export default function App() {
           ...(chapterId >= 15
             ? [{ ...CH14_KANG_THANKING_MAIL, unread: false }]
             : []),
+          ...(chapterId >= 13
+            ? [{ ...CH12_KANG_JAEWON_MAIL, unread: false }]
+            : []),
           ...(chapterId >= 12
             ? [
                 {
@@ -25796,6 +28901,7 @@ export default function App() {
               m.id !== CH8_KANG_KEYS_MAIL_SCRIPT.id &&
               m.id !== CH9_KANG_KEYS_REPLY_MAIL.id &&
               m.id !== CH11_KANG_FATHER_MAIL_SCRIPT.id &&
+              m.id !== CH12_KANG_JAEWON_MAIL.id &&
               m.id !== CH14_KANG_THANKING_MAIL.id
           )
         : INITIAL_MAILS;
@@ -26286,7 +29392,12 @@ export default function App() {
                   weekdayLabel={weekdayLabel}
                   dayNumber={dayNumber}
                   monthLabel={
-                    selectedChapter >= 12 ? 'November 2026' : 'October 2026'
+                    selectedChapter === 15 &&
+                    (ch15Dec12Dispatched || ch15Dec23Dispatched)
+                      ? 'December 2026'
+                      : selectedChapter >= 12
+                      ? 'November 2026'
+                      : 'October 2026'
                   }
                   chapterNumber={selectedChapter}
                   journalEntries={journalEntries}
@@ -26477,7 +29588,11 @@ export default function App() {
                         chats={
                           activePhoneOwner === 'minseok' ? minseokChats : chats
                         }
-                        currentChapter={selectedChapter}
+                        currentChapter={
+                          selectedChapter === 15 && ch15Dec12Dispatched
+                            ? 16
+                            : selectedChapter
+                        }
                         readOnly={activePhoneOwner === 'minseok'}
                         theme={activePhoneOwner === 'minseok' ? 'light' : 'dark'}
                         activeChatId={activeChatId}
@@ -26545,6 +29660,8 @@ export default function App() {
                             pdfId === 'wangho-dna-pdf-2'
                           ) {
                             setWanghoDnaPdfPage(pdfId);
+                          } else if (pdfId === 'ch15-jaehyuk-trial-pdf') {
+                            setCh15TrialPdfOpen(true);
                           }
                         }}
                         spyAppInstalled={spyAppInstalled}
@@ -26729,7 +29846,11 @@ export default function App() {
                         readOnly={activePhoneOwner === 'minseok'}
                         initialTab={photosInitialTab}
                         monthLabel={
-                          selectedChapter >= 12 ? 'November 2026' : 'October 2026'
+                          selectedChapter === 15 && ch15Dec12Dispatched
+                            ? 'December 2026'
+                            : selectedChapter >= 12
+                            ? 'November 2026'
+                            : 'October 2026'
                         }
                         onOpenCamera={() => handleOpenApp('camera')}
                         onToggleFav={(id) => {
@@ -26943,6 +30064,37 @@ export default function App() {
                                 : [CH9_JOURNAL_ENTRY, ...prev]
                             );
                           }
+                          if (id === CH12_KANG_JAEWON_MAIL.id) {
+                            setCh12KangMailRead(true);
+                            setLockNotifications((prev) =>
+                              prev.filter(
+                                (n) => n.id !== CH12_KANG_JAEWON_NOTIFICATION.id
+                              )
+                            );
+                            setBannerNotifications((prev) =>
+                              prev.filter(
+                                (n) => n.id !== CH12_KANG_JAEWON_NOTIFICATION.id
+                              )
+                            );
+                            setActiveTriggers((prev) =>
+                              prev.includes('ch12_kang_jaewon_mail')
+                                ? prev
+                                : [...prev, 'ch12_kang_jaewon_mail']
+                            );
+                            setJournalEntries((prev) =>
+                              prev.map((entry) =>
+                                entry.id === CH12_JOURNAL_ENTRY.id &&
+                                !entry.body.includes(
+                                  CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM
+                                )
+                                  ? {
+                                      ...entry,
+                                      body: `${entry.body}\n\n${CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM}`,
+                                    }
+                                  : entry
+                              )
+                            );
+                          }
                           if (id === CH14_KANG_THANKING_MAIL.id) {
                             setCh14KangMailRead(true);
                             setLockNotifications((prev) =>
@@ -26979,6 +30131,9 @@ export default function App() {
                           if (id === CH9_KANG_KEYS_REPLY_MAIL.id) {
                             triggerCh9HyunjunGuards();
                           }
+                          if (id === CH12_KANG_JAEWON_MAIL.id) {
+                            setCh12KangMailClosed(true);
+                          }
                           if (id === CH14_KANG_THANKING_MAIL.id) {
                             setCh14KangMailClosed(true);
                           }
@@ -27013,7 +30168,11 @@ export default function App() {
                     {activeApp === 'calendar' && (
                       <CalendarApp
                         events={events}
-                        chapterNumber={selectedChapter}
+                        chapterNumber={
+                          selectedChapter === 15 && ch15Dec12Dispatched
+                            ? 16
+                            : selectedChapter
+                        }
                         currentDay={dayNumber}
                         onAddEvent={(day, title, time, location) =>
                           setEvents((prev) => [
@@ -27021,7 +30180,12 @@ export default function App() {
                             {
                               id: `ev-${Date.now()}`,
                               day,
-                              month: selectedChapter >= 12 ? 'nov' : 'oct',
+                              month:
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 'dec'
+                                  : selectedChapter >= 12
+                                  ? 'nov'
+                                  : 'oct',
                               title,
                               time,
                               location,
@@ -27117,13 +30281,21 @@ export default function App() {
                     {activeApp === 'x' && (
                       <XApp
                         activeUserAccountId={activePhoneOwner}
-                        currentChapter={selectedChapter}
+                        currentChapter={
+                          selectedChapter === 15 && ch15Dec12Dispatched
+                            ? 16
+                            : selectedChapter
+                        }
                         readOnly={activePhoneOwner === 'minseok'}
                         posts={tweets
                           .filter((p) => {
+                            const effectiveSocialChapter =
+                              selectedChapter === 15 && ch15Dec12Dispatched
+                                ? 16
+                                : selectedChapter;
                             if (!p.chapters || p.chapters.length === 0) {
                               return p.createdChapter !== undefined
-                                ? selectedChapter >= p.createdChapter
+                                ? effectiveSocialChapter >= p.createdChapter
                                 : true;
                             }
                             if (p.chapters.length === 1 && p.chapters[0] === 5) {
@@ -27162,19 +30334,23 @@ export default function App() {
                             }
                             const firstChapter =
                               p.createdChapter ?? Math.min(...p.chapters);
-                            return selectedChapter >= firstChapter;
+                            return effectiveSocialChapter >= firstChapter;
                           })
                           .sort(
                             (a, b) =>
                               getPostRelativeSortMinutes(
                                 a.time,
                                 a.createdChapter,
-                                selectedChapter
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 16
+                                  : selectedChapter
                               ) -
                               getPostRelativeSortMinutes(
                                 b.time,
                                 b.createdChapter,
-                                selectedChapter
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 16
+                                  : selectedChapter
                               )
                           )
                           .map((p) => ({
@@ -27182,14 +30358,18 @@ export default function App() {
                             time: formatPostRelativeDay(
                               p.time,
                               p.createdChapter,
-                              selectedChapter
+                              selectedChapter === 15 && ch15Dec12Dispatched
+                                ? 16
+                                : selectedChapter
                             ),
                             comments: p.comments?.map((c) => ({
                               ...c,
                               time: formatPostRelativeDay(
                                 c.time,
                                 c.createdChapter ?? p.createdChapter,
-                                selectedChapter
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 16
+                                  : selectedChapter
                               ),
                             })),
                           }))}
@@ -27365,7 +30545,11 @@ export default function App() {
                                         author: 'Lee Sanghyeok',
                                         handle: '@sanghyeok_lee',
                                         time: 'today',
-                                        createdChapter: selectedChapter,
+                                        createdChapter:
+                                          selectedChapter === 15 &&
+                                          ch15Dec12Dispatched
+                                            ? 16
+                                            : selectedChapter,
                                         text,
                                       },
                                     ],
@@ -27383,7 +30567,10 @@ export default function App() {
                               author: 'Lee Sanghyeok',
                               handle: '@sanghyeok_lee',
                               time: 'today',
-                              createdChapter: selectedChapter,
+                              createdChapter:
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 16
+                                  : selectedChapter,
                               text,
                               likes: 0,
                               liked: false,
@@ -27441,7 +30628,11 @@ export default function App() {
                               mood,
                               date:
                                 selectedChapter === 15
-                                  ? 'Saturday, Nov 28'
+                                  ? ch15Dec23Dispatched
+                                    ? 'Wednesday, Dec 23'
+                                    : ch15Dec12Dispatched
+                                    ? 'Saturday, Dec 12'
+                                    : 'Saturday, Nov 28'
                                   : selectedChapter === 14
                                   ? 'Tuesday, Nov 3'
                                   : selectedChapter === 13
@@ -27476,13 +30667,21 @@ export default function App() {
                     {activeApp === 'instagram' && (
                       <InstagramApp
                         activeUserAccountId={activePhoneOwner}
-                        currentChapter={selectedChapter}
+                        currentChapter={
+                          selectedChapter === 15 && ch15Dec12Dispatched
+                            ? 16
+                            : selectedChapter
+                        }
                         readOnly={activePhoneOwner === 'minseok'}
                         posts={igPosts
                           .filter((p) => {
+                            const effectiveSocialChapter =
+                              selectedChapter === 15 && ch15Dec12Dispatched
+                                ? 16
+                                : selectedChapter;
                             if (!p.chapters || p.chapters.length === 0) {
                               return p.createdChapter !== undefined
-                                ? selectedChapter >= p.createdChapter
+                                ? effectiveSocialChapter >= p.createdChapter
                                 : true;
                             }
                             if (p.chapters.length === 1 && p.chapters[0] === 13) {
@@ -27493,19 +30692,23 @@ export default function App() {
                             }
                             const firstChapter =
                               p.createdChapter ?? Math.min(...p.chapters);
-                            return selectedChapter >= firstChapter;
+                            return effectiveSocialChapter >= firstChapter;
                           })
                           .sort(
                             (a, b) =>
                               getPostRelativeSortMinutes(
                                 a.time,
                                 a.createdChapter,
-                                selectedChapter
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 16
+                                  : selectedChapter
                               ) -
                               getPostRelativeSortMinutes(
                                 b.time,
                                 b.createdChapter,
-                                selectedChapter
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 16
+                                  : selectedChapter
                               )
                           )
                           .map((p) => ({
@@ -27513,14 +30716,18 @@ export default function App() {
                             time: formatPostRelativeDay(
                               p.time,
                               p.createdChapter,
-                              selectedChapter
+                              selectedChapter === 15 && ch15Dec12Dispatched
+                                ? 16
+                                : selectedChapter
                             ),
                             comments: p.comments?.map((c) => ({
                               ...c,
                               time: formatPostRelativeDay(
                                 c.time,
                                 c.createdChapter ?? p.createdChapter,
-                                selectedChapter
+                                selectedChapter === 15 && ch15Dec12Dispatched
+                                  ? 16
+                                  : selectedChapter
                               ),
                             })),
                           }))}
@@ -27624,6 +30831,60 @@ export default function App() {
                                 time: 'Tue · 19:00',
                                 seen: Boolean(
                                   viewedStoryIds[CH7_TWINSKULLS_CAMPFIRE_STORY.id]
+                                ),
+                              },
+                            ];
+                          }
+                          if (selectedChapter === 15) {
+                            if (ch15Dec12Dispatched) {
+                              return [
+                                {
+                                  ...CH15_DEC12_WANGHO_MEMORIAL_STORY,
+                                  seen: Boolean(
+                                    viewedStoryIds[
+                                      CH15_DEC12_WANGHO_MEMORIAL_STORY.id
+                                    ]
+                                  ),
+                                },
+                                {
+                                  ...CH15_DEC12_HYUNJUN_GRAD_STORY,
+                                  seen: Boolean(
+                                    viewedStoryIds[
+                                      CH15_DEC12_HYUNJUN_GRAD_STORY.id
+                                    ]
+                                  ),
+                                },
+                              ];
+                            }
+                            return [
+                              {
+                                ...CH15_SUHWAN_CATS_STORY,
+                                seen: Boolean(
+                                  viewedStoryIds[CH15_SUHWAN_CATS_STORY.id]
+                                ),
+                              },
+                              {
+                                ...CH15_WOOJE_BIKE_STORY,
+                                seen: Boolean(
+                                  viewedStoryIds[CH15_WOOJE_BIKE_STORY.id]
+                                ),
+                              },
+                              {
+                                ...CH15_MINSEOK_PIZZA_STORY,
+                                seen: Boolean(
+                                  viewedStoryIds[CH15_MINSEOK_PIZZA_STORY.id]
+                                ),
+                              },
+                              {
+                                ...CH15_MINGYU_PLUSH_STORY,
+                                seen: Boolean(
+                                  viewedStoryIds[CH15_MINGYU_PLUSH_STORY.id]
+                                ),
+                              },
+                              {
+                                ...CH15_SIWOO_FOOD_STORY,
+                                seen: Boolean(
+                                  viewedStoryIds[CH15_SIWOO_FOOD_STORY.id]
                                 ),
                               },
                             ];
@@ -27744,7 +31005,11 @@ export default function App() {
                                         author: 'Lee Sanghyeok',
                                         handle: 'lee.sanghyeok',
                                         time: 'today',
-                                        createdChapter: selectedChapter,
+                                        createdChapter:
+                                          selectedChapter === 15 &&
+                                          ch15Dec12Dispatched
+                                            ? 16
+                                            : selectedChapter,
                                         text,
                                       },
                                     ],
@@ -28573,7 +31838,7 @@ export default function App() {
                       </span>
                     </div>
                     <p className="mt-2.5 text-[15px] leading-relaxed font-medium text-white italic">
-                      &ldquo;Moon and Hyunjun are talking in the living room, maybe I should record this.&rdquo;
+                      &ldquo;Moon and Hyunjoon are talking in the living room, maybe I should record this.&rdquo;
                     </p>
                   </div>
                   <div className="flex min-h-[46px] items-center justify-center gap-2 border-t border-white/10 bg-red-500/12 px-4 text-[13.5px] font-semibold text-red-400">
@@ -28993,7 +32258,7 @@ export default function App() {
             )}
           </AnimatePresence>
 
-          {/* Chapter 6 Fade-to-Black Transition -> Two Hours Later (17:10) Asking Hyunjun Where Minseok Lives */}
+          {/* Chapter 6 Fade-to-Black Transition -> Two Hours Later (17:10) Asking Hyunjoon Where Minseok Lives */}
           <AnimatePresence>
             {ch6MinseokVisitFadeTransition && (
               <motion.div
@@ -29013,7 +32278,7 @@ export default function App() {
                   fallbackDeltaMinutes={120}
                 />
                 <p className="mt-2 max-w-[245px] text-[13px] leading-relaxed text-zinc-400">
-                  Still no reply from Minseok on Instagram. I need to talk with Hyunjun...
+                  Still no reply from Minseok on Instagram. I need to talk with Hyunjoon...
                 </p>
               </motion.div>
             )}
@@ -29116,11 +32381,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -29290,11 +32553,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -29488,7 +32749,7 @@ export default function App() {
             )}
           </AnimatePresence>
 
-          {/* Chapter 8 Fade-to-Black Transition -> 12:00 PM Breaking News & Hyunjun Chat */}
+          {/* Chapter 8 Fade-to-Black Transition -> 12:00 PM Breaking News & Hyunjoon Chat */}
           <AnimatePresence>
             {ch8NoonFadeTransition && (
               <motion.div
@@ -29665,13 +32926,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-rose-300'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -29718,7 +32975,33 @@ export default function App() {
             )}
           </AnimatePresence>
 
-          {/* Chapter 12 Fade-to-Black Transition -> Sunday Afternoon (17:00) Hyunjun Spy Alert */}
+          {/* Chapter 12 Fade-to-Black Transition -> Sunday Afternoon (16:05) Inspector Kang Forwarded Email */}
+          <AnimatePresence>
+            {ch12KangMailFadeTransition && (
+              <motion.div
+                key="ch12-kang-mail-fade-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                  Later That Afternoon · Nov 1
+                </span>
+                <AnimatedTransitionClock
+                  targetTime="16:05"
+                  currentPhoneTime={phoneTime}
+                  fallbackDeltaMinutes={340}
+                />
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                  Hours later, Inspector Kang forwards an urgent email from Shin Jaewon...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 12 Fade-to-Black Transition -> Sunday Afternoon (17:00) Hyunjoon Spy Alert */}
           <AnimatePresence>
             {ch12EveningFadeTransition && (
               <motion.div
@@ -29735,10 +33018,10 @@ export default function App() {
                 <AnimatedTransitionClock
                   targetTime="17:00"
                   currentPhoneTime={phoneTime}
-                  fallbackDeltaMinutes={360}
+                  fallbackDeltaMinutes={55}
                 />
                 <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
-                  Hours later, Spy intercepts an urgent message on Minseok&apos;s phone...
+                  After reviewing the documents with Inspector Kang at the precinct, Spy intercepts an urgent message on Minseok&apos;s phone...
                 </p>
               </motion.div>
             )}
@@ -29900,6 +33183,533 @@ export default function App() {
             )}
           </AnimatePresence>
 
+          {/* Chapter 15 Fade-to-Black Transition -> Saturday Evening (19:15) Suhwan Reaches Out */}
+          <AnimatePresence>
+            {ch15SuhwanFadeTransition && (
+              <motion.div
+                key="ch15-suhwan-fade-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                  Later That Evening · Nov 28
+                </span>
+                <AnimatedTransitionClock
+                  targetTime="19:15"
+                  currentPhoneTime={phoneTime}
+                  fallbackDeltaMinutes={524}
+                />
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                  Evening settles in as a message from Suhwan lights up Sanghyeok&apos;s phone...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 15 Fade-to-Black Transition -> Two Weeks Later (Dec 12 · 08:30) Minseok's Graduation Morning */}
+          <AnimatePresence>
+            {ch15Dec12FadeTransition && (
+              <motion.div
+                key="ch15-dec12-fade-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                  Two Weeks Later · Dec 12
+                </span>
+                <AnimatedTransitionClock
+                  targetTime="08:30"
+                  currentPhoneTime={phoneTime}
+                  overnight
+                  fallbackDeltaMinutes={777}
+                />
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                  Graduation morning dawns bright and clear as Minseok texts Sanghyeok on the road...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 15 Fade-to-Black Transition -> Graduation Night (Dec 12 · 22:00) Minseok Photos Chat */}
+          <AnimatePresence>
+            {ch15NightFadeTransition && (
+              <motion.div
+                key="ch15-night-fade-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                  Later That Night · Dec 12
+                </span>
+                <AnimatedTransitionClock
+                  targetTime="22:00"
+                  currentPhoneTime={phoneTime}
+                  fallbackDeltaMinutes={285}
+                />
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                  Celebration dinner winds down as Minseok texts Sanghyeok for the photos...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 15 Blurred-Backdrop Narration Overlay — Graduation Courtyard with Suhwan (Dec 12 · 17:00) */}
+          <AnimatePresence>
+            {ch15GradScenePhase && (
+              <motion.div
+                key="ch15-grad-scene-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                onClick={() => {
+                  if (ch15GradScenePhase !== 'subtitles') return;
+                  if (ch15GradSceneStep < CH15_GRAD_SUBTITLES.length - 1) {
+                    setCh15GradSceneStep((prev) => prev + 1);
+                  } else {
+                    handleFinishCh15GradScene();
+                  }
+                }}
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
+                  ch15GradScenePhase === 'subtitles'
+                    ? 'cursor-pointer justify-between pt-14 pb-11'
+                    : 'items-center justify-center'
+                }`}
+              >
+                {ch15GradScenePhase === 'intro' ? (
+                  <>
+                    <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                      Later That Afternoon · Dec 12
+                    </span>
+                    <AnimatedTransitionClock
+                      targetTime="17:00"
+                      currentPhoneTime={phoneTime}
+                      fallbackDeltaMinutes={505}
+                    />
+                    <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                      The graduation ceremony lets out into the sunlit courtyard...
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.75, ease: 'easeOut' }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                    >
+                      <img
+                        src={resolveAssetUrl(CH15_GRAD_BACKGROUND_IMAGE)}
+                        alt=""
+                        className="h-full w-full scale-105 object-cover opacity-95 blur-[4px] brightness-[0.82] select-none"
+                      />
+                      <div className="absolute inset-0 bg-black/25" />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.18)_25%,rgba(0,0,0,0.58)_95%)]" />
+                    </motion.div>
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
+                        17:00 · {ch15GradSceneStep + 1} /{' '}
+                        {CH15_GRAD_SUBTITLES.length}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={ch15GradSceneStep === 0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCh15GradSceneStep((prev) =>
+                              Math.max(0, prev - 1)
+                            );
+                          }}
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                        >
+                          <ChevronLeft className="h-3 w-3" />
+                          <span>Back</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleFinishCh15GradScene();
+                          }}
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
+                        >
+                          Skip
+                        </button>
+                      </div>
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                      {(() => {
+                        const beat = CH15_GRAD_SUBTITLES[ch15GradSceneStep];
+                        if (!beat) return null;
+                        return (
+                          <motion.div
+                            key={beat.id}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.35, ease: 'easeOut' }}
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
+                          >
+                            {beat.kind === 'dialogue' && beat.speaker && (
+                              <span
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
+                              >
+                                {beat.speaker}
+                              </span>
+                            )}
+                            <p
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
+                                beat.kind === 'narration'
+                                  ? 'font-normal text-zinc-100 italic'
+                                  : 'font-medium text-white'
+                              }`}
+                            >
+                              {beat.text}
+                            </p>
+                          </motion.div>
+                        );
+                      })()}
+                    </AnimatePresence>
+
+                    <div className="relative z-10 flex flex-col items-center gap-3">
+                      <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
+                        {CH15_GRAD_SUBTITLES.map((item, idx) => (
+                          <span
+                            key={item.id}
+                            className={`h-1 rounded-full transition-all ${
+                              idx === ch15GradSceneStep
+                                ? 'w-4 bg-white/90'
+                                : idx < ch15GradSceneStep
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                        {ch15GradSceneStep < CH15_GRAD_SUBTITLES.length - 1
+                          ? 'Tap anywhere to continue'
+                          : 'Tap anywhere to finish'}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 15 Blurred-Backdrop Narration Overlay — Dec 23 (14:00) Car Ride to the Capital Facility */}
+          <AnimatePresence>
+            {ch15Dec23CarScenePhase && (
+              <motion.div
+                key="ch15-dec23-car-scene-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                onClick={() => {
+                  if (ch15Dec23CarScenePhase !== 'subtitles') return;
+                  if (
+                    ch15Dec23CarSceneStep <
+                    CH15_DEC23_CAR_SUBTITLES.length - 1
+                  ) {
+                    setCh15Dec23CarSceneStep((prev) => prev + 1);
+                  } else {
+                    handleFinishCh15Dec23CarScene();
+                  }
+                }}
+                className={`absolute inset-0 z-[59] flex flex-col overflow-hidden bg-black px-7 text-center select-none ${
+                  ch15Dec23CarScenePhase === 'subtitles'
+                    ? 'cursor-pointer justify-between pt-14 pb-11'
+                    : 'items-center justify-center'
+                }`}
+              >
+                {ch15Dec23CarScenePhase === 'intro' ? (
+                  <>
+                    <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                      Eleven Days Later · Dec 23
+                    </span>
+                    <AnimatedTransitionClock
+                      targetTime="14:00"
+                      currentPhoneTime={phoneTime}
+                      overnight
+                      fallbackDeltaMinutes={940}
+                    />
+                    <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                      Distant hills and city outskirts slide past as Sanghyeok drives Suhwan toward the capital...
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.75, ease: 'easeOut' }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                    >
+                      <img
+                        src={resolveAssetUrl(CH15_DEC23_CAR_BACKGROUND_IMAGE)}
+                        alt=""
+                        className="h-full w-full scale-105 object-cover opacity-95 blur-[4px] brightness-[0.82] select-none"
+                      />
+                      <div className="absolute inset-0 bg-black/25" />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.18)_25%,rgba(0,0,0,0.58)_95%)]" />
+                    </motion.div>
+
+                    <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200/90">
+                      <span className="rounded-md bg-black/40 px-2 py-0.5 font-mono tracking-[0.18em] uppercase tabular-nums backdrop-blur-xs">
+                        14:00 · {ch15Dec23CarSceneStep + 1} /{' '}
+                        {CH15_DEC23_CAR_SUBTITLES.length}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={ch15Dec23CarSceneStep === 0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCh15Dec23CarSceneStep((prev) =>
+                              Math.max(0, prev - 1)
+                            );
+                          }}
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/25 bg-black/45 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                        >
+                          <ChevronLeft className="h-3 w-3" />
+                          <span>Back</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleFinishCh15Dec23CarScene();
+                          }}
+                          className="rounded-md border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
+                        >
+                          Skip
+                        </button>
+                      </div>
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                      {(() => {
+                        const beat =
+                          CH15_DEC23_CAR_SUBTITLES[ch15Dec23CarSceneStep];
+                        if (!beat) return null;
+                        return (
+                          <motion.div
+                            key={beat.id}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.35, ease: 'easeOut' }}
+                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
+                          >
+                            {beat.kind === 'dialogue' && beat.speaker && (
+                              <span
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
+                              >
+                                {beat.speaker}
+                              </span>
+                            )}
+                            <p
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
+                                beat.kind === 'narration'
+                                  ? 'font-normal text-zinc-100 italic'
+                                  : 'font-medium text-white'
+                              }`}
+                            >
+                              {beat.text}
+                            </p>
+                          </motion.div>
+                        );
+                      })()}
+                    </AnimatePresence>
+
+                    <div className="relative z-10 flex flex-col items-center gap-3">
+                      <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
+                        {CH15_DEC23_CAR_SUBTITLES.map((item, idx) => (
+                          <span
+                            key={item.id}
+                            className={`h-1 rounded-full transition-all ${
+                              idx === ch15Dec23CarSceneStep
+                                ? 'w-4 bg-white/90'
+                                : idx < ch15Dec23CarSceneStep
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-300/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                        {ch15Dec23CarSceneStep <
+                        CH15_DEC23_CAR_SUBTITLES.length - 1
+                          ? 'Tap anywhere to continue'
+                          : 'Tap anywhere to finish'}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 15 Black-Screen Narration Overlay — Dec 23 (14:30) Final Visitation Room (No Photo) */}
+          <AnimatePresence>
+            {ch15VisitationScenePhase && (
+              <motion.div
+                key="ch15-visitation-scene-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                onClick={() => {
+                  if (ch15VisitationScenePhase !== 'subtitles') return;
+                  if (
+                    ch15VisitationSceneStep <
+                    CH15_VISITATION_SUBTITLES.length - 1
+                  ) {
+                    setCh15VisitationSceneStep((prev) => prev + 1);
+                  } else {
+                    handleFinishCh15VisitationScene();
+                  }
+                }}
+                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                  ch15VisitationScenePhase === 'subtitles'
+                    ? 'cursor-pointer justify-between pt-14 pb-11'
+                    : 'items-center justify-center'
+                }`}
+              >
+                {ch15VisitationScenePhase === 'intro' ? (
+                  <>
+                    <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                      Capital Medical Facility · Dec 23
+                    </span>
+                    <AnimatedTransitionClock
+                      targetTime="14:30"
+                      currentPhoneTime={phoneTime}
+                      fallbackDeltaMinutes={5}
+                    />
+                    <p className="mt-2 max-w-[260px] text-[13px] leading-relaxed text-zinc-400">
+                      Inside the secure ward, Suhwan steps into the visitation room to face Jaehyuk alone...
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                        14:30 · {ch15VisitationSceneStep + 1} /{' '}
+                        {CH15_VISITATION_SUBTITLES.length}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={ch15VisitationSceneStep === 0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCh15VisitationSceneStep((prev) =>
+                              Math.max(0, prev - 1)
+                            );
+                          }}
+                          className="inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                        >
+                          <ChevronLeft className="h-3 w-3" />
+                          <span>Back</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleFinishCh15VisitationScene();
+                          }}
+                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                        >
+                          Skip
+                        </button>
+                      </div>
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                      {(() => {
+                        const beat =
+                          CH15_VISITATION_SUBTITLES[ch15VisitationSceneStep];
+                        if (!beat) return null;
+                        return (
+                          <motion.div
+                            key={beat.id}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.35, ease: 'easeOut' }}
+                            className="my-auto flex flex-col items-center px-1"
+                          >
+                            {beat.kind === 'dialogue' && beat.speaker && (
+                              <span
+                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
+                              >
+                                {beat.speaker}
+                              </span>
+                            )}
+                            <p
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                                beat.kind === 'narration'
+                                  ? 'font-normal text-zinc-300 italic'
+                                  : 'font-medium text-white'
+                              }`}
+                            >
+                              {beat.text}
+                            </p>
+                          </motion.div>
+                        );
+                      })()}
+                    </AnimatePresence>
+
+                    <div className="flex flex-col items-center gap-3">
+                      <div className="flex max-w-[270px] flex-wrap items-center justify-center gap-1">
+                        {CH15_VISITATION_SUBTITLES.map((item, idx) => (
+                          <span
+                            key={item.id}
+                            className={`h-1 rounded-full transition-all ${
+                              idx === ch15VisitationSceneStep
+                                ? 'w-4 bg-white/90'
+                                : idx < ch15VisitationSceneStep
+                                ? 'w-1 bg-white/45'
+                                : 'w-1 bg-white/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                        {ch15VisitationSceneStep <
+                        CH15_VISITATION_SUBTITLES.length - 1
+                          ? 'Tap anywhere to continue'
+                          : 'Tap anywhere to finish'}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Chapter 14 Fade-to-Black Transition -> Tuesday Evening (19:30) Check-in with Wangho */}
           <AnimatePresence>
             {ch14WanghoFadeTransition && (
@@ -30050,14 +33860,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Minseok' ||
-                                      beat.speaker === 'Ryu Minseok'
-                                    ? 'text-orange-300'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -30201,22 +34006,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Jaehyuk'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-amber-300'
-                                    : beat.speaker === 'Suhwan'
-                                    ? 'text-sky-300'
-                                    : beat.speaker === 'Minseok' ||
-                                      beat.speaker === 'Ryu Minseok'
-                                    ? 'text-orange-300'
-                                    : beat.speaker === 'Mingyu'
-                                    ? 'text-emerald-300'
-                                    : 'text-rose-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -30364,21 +34156,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Jaehyuk'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-amber-300'
-                                    : beat.speaker === 'Suhwan'
-                                    ? 'text-sky-300'
-                                    : beat.speaker === 'Minseok'
-                                    ? 'text-orange-300'
-                                    : beat.speaker === 'Mingyu'
-                                    ? 'text-emerald-300'
-                                    : 'text-rose-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -30533,19 +34313,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Jaehyuk'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-amber-300'
-                                    : beat.speaker === 'Suhwan'
-                                    ? 'text-sky-300'
-                                    : beat.speaker === 'Mingyu'
-                                    ? 'text-emerald-300'
-                                    : 'text-rose-300'
-                                }`}
+                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -30702,19 +34472,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Jaehyuk'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-amber-300'
-                                    : beat.speaker === 'Suhwan'
-                                    ? 'text-sky-300'
-                                    : beat.speaker === 'Mingyu'
-                                    ? 'text-emerald-300'
-                                    : 'text-rose-300'
-                                }`}
+                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -30864,19 +34624,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Jaehyuk'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-amber-300'
-                                    : beat.speaker === 'Suhwan'
-                                    ? 'text-sky-300'
-                                    : beat.speaker === 'Siwoo'
-                                    ? 'text-rose-300'
-                                    : 'text-emerald-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -31023,15 +34773,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker === 'Mingyu'
-                                    ? 'text-emerald-300'
-                                    : beat.speaker === 'Siwoo'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Suhwan'
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -31179,15 +34923,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Bunny Killer'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-amber-300'
-                                    : 'text-emerald-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -31333,7 +35071,11 @@ export default function App() {
                             className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
-                              <span className="font-special-elite mb-2.5 text-[12px] tracking-[0.16em] text-sky-400 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                              <span
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
+                              >
                                 {beat.speaker}
                               </span>
                             )}
@@ -31477,13 +35219,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Wangho'
-                                    ? 'text-rose-300'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -31681,13 +35419,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker.startsWith('Moon')
-                                    ? 'text-rose-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -31878,7 +35612,7 @@ export default function App() {
               )}
           </AnimatePresence>
 
-          {/* Sanghyeok Inner Thought Popup — Chapter 8 (22:02+) Clicking Hyunjun's Chat in WhatsApp */}
+          {/* Sanghyeok Inner Thought Popup — Chapter 8 (22:02+) Clicking Hyunjoon's Chat in WhatsApp */}
           <AnimatePresence>
             {ch8HyunjunAsleepThoughtOpen &&
               !isLocked &&
@@ -32084,11 +35818,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -32270,11 +36002,9 @@ export default function App() {
                       >
                         {beat.kind === 'dialogue' && beat.speaker && (
                           <span
-                            className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                              beat.speaker.startsWith('Lee Sanghyeok')
-                                ? 'text-sky-400'
-                                : 'text-amber-300'
-                            }`}
+                            className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                              beat.speaker
+                            )}`}
                           >
                             {beat.speaker}
                           </span>
@@ -32410,11 +36140,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -32482,7 +36210,7 @@ export default function App() {
                   October 29 · 22:28
                 </p>
                 <p className="font-special-elite mt-5 max-w-[265px] text-[13.5px] leading-relaxed text-zinc-300">
-                  Returning to Dorm 304 after updating his Journal, Sanghyeok finds the guards gone and a dark pool of blood across the living room—before Hyunjun accuses him at the door and Jinseong exposes a lie neither roommate can explain.
+                  Returning to Dorm 304 after updating his Journal, Sanghyeok finds the guards gone and a dark pool of blood across the living room—before Hyunjoon accuses him at the door and Jinseong exposes a lie neither roommate can explain.
                 </p>
                 <div className="mt-8 flex w-full max-w-[235px] flex-col gap-2.5">
                   <button
@@ -32773,7 +36501,7 @@ export default function App() {
                     }}
                     className="min-h-[44px] w-full rounded-xl bg-white px-4 text-[13px] font-semibold text-black transition-colors hover:bg-zinc-200"
                   >
-                    Advance to Chapter 15 (25 Days Later)
+                    Advance to Epilogue (25 Days Later)
                   </button>
                   <button
                     type="button"
@@ -32791,6 +36519,57 @@ export default function App() {
                     className="min-h-[40px] w-full rounded-xl border border-white/10 bg-transparent px-4 text-[12.5px] font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
                   >
                     Keep Exploring Phone
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* End of Chapter 15 / Story Finale Overlay */}
+          <AnimatePresence>
+            {ch15EndOverlayOpen && (
+              <motion.div
+                key="ch15-end-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.75, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[60] flex flex-col items-center justify-center overflow-y-auto bg-black px-7 py-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.28em] text-zinc-500 uppercase">
+                  End of Chapter 15 · The Finale
+                </span>
+                <h2 className="font-special-elite mt-3 text-[24px] tracking-tight text-white">
+                  Into the Sunlight
+                </h2>
+                <p className="mt-1 text-[12px] font-medium tracking-[0.14em] text-zinc-500 uppercase">
+                  December 23 · 15:00
+                </p>
+                <p className="font-special-elite mt-5 max-w-[270px] text-[13px] leading-relaxed text-zinc-300">
+                  The long shadow  is finally laid to rest. .
+                </p>
+                <div className="mt-5 w-full max-w-[265px] rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                  <p className="text-[12px] leading-relaxed text-zinc-300">
+                    Thank you for playing and following this story all the way to the end. It means a lot to me &lt;3 - Sidney &lt;3 .
+                  </p>
+                </div>
+                <div className="mt-6 flex w-full max-w-[235px] flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setCh15EndOverlayOpen(false)}
+                    className="min-h-[44px] w-full rounded-xl bg-white px-4 text-[13px] font-semibold text-black transition-colors hover:bg-zinc-200"
+                  >
+                    Keep Exploring Phone
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCh15EndOverlayOpen(false);
+                      setSelectedChapter(null);
+                    }}
+                    className="min-h-[42px] w-full rounded-xl border border-white/15 bg-white/10 px-4 text-[13px] font-medium text-white transition-colors hover:bg-white/15"
+                  >
+                    Return to Main Menu
                   </button>
                 </div>
               </motion.div>
@@ -33379,11 +37158,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -33762,11 +37539,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -33911,11 +37686,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -34351,17 +38124,9 @@ export default function App() {
                           >
                             {beat.kind === 'dialogue' && beat.speaker && (
                               <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                                  beat.speaker.startsWith('Lee Sanghyeok')
-                                    ? 'text-sky-400'
-                                    : beat.speaker === 'Bunny Killer'
-                                    ? 'text-red-400'
-                                    : beat.speaker === 'Dohyeon'
-                                    ? 'text-violet-300'
-                                    : beat.speaker === 'Kyu'
-                                    ? 'text-teal-300'
-                                    : 'text-amber-300'
-                                }`}
+                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                                  beat.speaker
+                                )}`}
                               >
                                 {beat.speaker}
                               </span>
@@ -34682,6 +38447,128 @@ export default function App() {
               )}
           </AnimatePresence>
 
+          {/* Sanghyeok Inner Thought Popup — Chapter 15 Message Wangho After Checking X & Instagram */}
+          <AnimatePresence>
+            {ch15WanghoThoughtOpen &&
+              !isLocked &&
+              !chapterTransition && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute inset-0 z-[57] flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full max-w-[310px] overflow-hidden rounded-[22px] border border-white/15 bg-[#15171e]/98 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)]"
+                  >
+                    <div className="px-5 pt-5 pb-4">
+                      <div className="flex items-center justify-between gap-2 text-zinc-400">
+                        <div className="flex items-center gap-2">
+                          <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
+                          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+                            Lee Sanghyeok
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCh15WanghoThoughtOpen(false);
+                            setCh15WanghoThoughtDone(true);
+                          }}
+                          aria-label="Close thought"
+                          className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <p className="mt-2.5 text-[14.5px] leading-relaxed font-medium text-white italic">
+                        &ldquo;Now that I&apos;ve checked up on how everyone is doing, I should send Wangho a message.&rdquo;
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCh15WanghoThoughtOpen(false);
+                        setCh15WanghoThoughtDone(true);
+                        setActiveChatId('unknown');
+                        handleOpenApp('whatsapp');
+                      }}
+                      className="flex w-full min-h-[46px] items-center justify-center gap-2 border-t border-white/10 bg-emerald-500/18 px-4 text-[13px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/28 hover:text-white"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>Message Wangho</span>
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+          </AnimatePresence>
+
+          {/* Sanghyeok Inner Thought Popup — Chapter 15 Message Hyunjoon After Minseok's Night Chat */}
+          <AnimatePresence>
+            {ch15HyunjunThoughtOpen &&
+              !isLocked &&
+              !chapterTransition && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute inset-0 z-[57] flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full max-w-[310px] overflow-hidden rounded-[22px] border border-white/15 bg-[#15171e]/98 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)]"
+                  >
+                    <div className="px-5 pt-5 pb-4">
+                      <div className="flex items-center justify-between gap-2 text-zinc-400">
+                        <div className="flex items-center gap-2">
+                          <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
+                          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+                            Lee Sanghyeok
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCh15HyunjunThoughtOpen(false);
+                            setCh15HyunjunThoughtDone(true);
+                          }}
+                          aria-label="Close thought"
+                          className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <p className="mt-2.5 text-[14.5px] leading-relaxed font-medium text-white italic">
+                        &ldquo;Before turning in for the night, I should message Hyunjoon and congratulate him again on graduating.&rdquo;
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCh15HyunjunThoughtOpen(false);
+                        setCh15HyunjunThoughtDone(true);
+                        setActiveChatId('hyunjun');
+                        handleOpenApp('whatsapp');
+                      }}
+                      className="flex w-full min-h-[46px] items-center justify-center gap-2 border-t border-white/10 bg-emerald-500/18 px-4 text-[13px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/28 hover:text-white"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>Message Hyunjoon</span>
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+          </AnimatePresence>
+
           {/* Sanghyeok Popup — Chapter 14 After Minseok Chat: Everything Is Over Now -> Delete Spy App */}
           <AnimatePresence>
             {ch14OverPopupOpen &&
@@ -34759,6 +38646,18 @@ export default function App() {
                 isDownloaded={savedPdfDownloaded}
                 onDownload={() => setSavedPdfDownloaded(true)}
                 onClose={() => setWanghoDnaPdfPage(null)}
+              />
+            )}
+          </AnimatePresence>
+
+          {/* In-Phone Zoomable Preliminary Judicial Summary PDF Viewer (Chapter 15 Suhwan Chat) */}
+          <AnimatePresence>
+            {ch15TrialPdfOpen && (
+              <ImagePdfViewerModal
+                pages={CH15_JAEHYUK_TRIAL_PDF_PAGES}
+                initialPageId="ch15-jaehyuk-trial-pdf"
+                subtitle="Seoul Central District Court · Case No. 2026-CR-08942"
+                onClose={() => setCh15TrialPdfOpen(false)}
               />
             )}
           </AnimatePresence>
@@ -35081,7 +38980,9 @@ export default function App() {
                       className="flex flex-col items-center"
                     >
                       <h2 className="font-special-elite text-[34px] tracking-tight text-white">
-                        Chapter {chapterTransition.targetChapter}
+                        {chapterTransition.targetChapter === 15
+                          ? 'Epilogue'
+                          : `Chapter ${chapterTransition.targetChapter}`}
                       </h2>
                       {transitionTargetInfo && (
                         <p className="font-special-elite mt-1.5 text-[14px] text-zinc-400">

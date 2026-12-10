@@ -136,8 +136,9 @@ export function loadProfileAvatars(): Record<string, string> {
     avatars.dorm304 = avatars.dorm304 ?? avatars.dorm_304;
     avatars.republica = avatars.republica ?? avatars.dorm_304;
   }
-  if (avatars.hyunjun || avatars.hyeonjun) {
-    avatars.hyunjun = avatars.hyunjun ?? avatars.hyeonjun;
+  if (avatars.hyunjoon || avatars.hyunjun || avatars.hyeonjun) {
+    avatars.hyunjun = avatars.hyunjun ?? avatars.hyunjoon ?? avatars.hyeonjun;
+    avatars.hyunjoon = avatars.hyunjoon ?? avatars.hyunjun;
   }
 
   return avatars;
@@ -315,9 +316,13 @@ const EXPLICIT_CALENDAR_DATE_RE =
 
 function getChapterDayUtcMs(chapter: number): number {
   const normalized = Math.max(1, Math.floor(chapter));
-  if (normalized >= 15) {
+  if (normalized >= 16) {
+    // Ch 15 Dec 12 progression = Dec 12, 2026
+    return Date.UTC(2026, 11, 12 + (normalized - 16));
+  }
+  if (normalized === 15) {
     // Ch 15 = Nov 28, 2026 (25 days after Ch 14 Nov 3)
-    return Date.UTC(2026, 10, 28 + (normalized - 15));
+    return Date.UTC(2026, 10, 28);
   }
   // Ch 1 = Oct 22, 2026; Ch 2 = Oct 23; Ch 3 = Oct 24; Ch 4 & Ch 5 = Oct 25;
   // Ch 6 = Oct 26; Ch 7 = Oct 27; ... Ch 11 = Oct 31; Ch 12 = Nov 1; Ch 13 = Nov 2; Ch 14 = Nov 3

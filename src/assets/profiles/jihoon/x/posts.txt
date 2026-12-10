@@ -2,14 +2,28 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 16
+Time: 8m
+Likes: 62
+Reposts: 8
+Image: /assets/aistudio/jihoonxpostdec12_79be91fe.jpg
+Text: graduation day 🎓
+Comments:
+kyu | Kyu | @kyu_gg | 6m | Proud of you, Jihoon.
+minseok | Minseok | @minseok_keria | 4m | THE CAP ACTUALLY FITS US!!
+suhwan | Suhwan | @suhwan_gg | 2m | congratulations hyung!!
+mingyu | Mingyu | @jmingyu_fm | 1m | lmao
+
+---
+
 Chapter: 15
 Time: 26m
 Likes: 35
 Reposts: 2
 Image: none
-Text: Almost got my graduation clearance held up over a single library book from sophomore year that Kyu hyung apparently used as a monitor stand for six months. Everything is finally signed off though—see you guys on the stage next week.
+Text: Almost got my graduation clearance held up over a single library book  that Kyu hyung apparently used as a monitor stand for six months. 
 Comments:
-kyu | Kyu | @kyu_gg | 20m | It kept the dual screen level and you hadn't opened it since 2023. Congrats anyway, kid.
+kyu | Kyu | @kyu_gg | 20m | It kept the dual screen level and you hadn't opened it since then Congrats anyway, kid.
 minseok | Minseok | @minseok_keria | 17m | LITERALLY SAW THAT BOOK UNDER HIS MONITOR LAST MONTH LOL
 suhwan | Suhwan | @suhwan_gg | 13m | congrats hyung. save me a spot in the front row for photos
 
@@ -20,7 +34,7 @@ Time: 8h
 Likes: 29
 Reposts: 1
 Image: none
-Text: Quiet November nights actually feel quiet again. Haven't stayed up in ranked until 3 AM since last month, might even go grab coffee with Minseok and Mingyu before rehearsal like normal students.
+Text: everything feels so quiet now might even go grab coffee with Minseok and Mingyu before class like normal students
 Comments:
 mingyu | Mingyu | @jmingyu_fm | 6h | wait since when do you voluntarily wake up before noon for coffee
 wooje | Wooje | @wooje_z | 5h | invite me and suhwan hyung too!!
@@ -32,7 +46,7 @@ Time: 14m
 Likes: 28
 Reposts: 3
 Image: none
-Text: I keep staring at the ceiling waiting to wake up from this. Knowing it was someone from our own circle—someone we checked on, ate with, laughed beside—feels like a hole opened up in my chest. It doesn't feel like relief at all, just grief on top of grief. Rest in peace to Dohyeon, Minhyung, Moon, and every single victim. 🤍
+Text: I keep staring at the ceiling waiting to wake up from this. Knowing it was someone from our own circle feels like a hole opened up in my chest. It doesn't feel like relief at all, just grief on top of grief. 
 
 ---
 Chapter: 12
@@ -40,7 +54,7 @@ Time: 9m
 Likes: 13
 Reposts: 4
 Image: none
-Text: Dohyeon didn't just "slip" on unstable terrain. Stop feeding everyone bullshit headlines. Two more people are dead and the police still don't have a single fucking clue what they're doing.
+Text: Stop feeding everyone bullshit headlines. Two more people are dead and the police still don't have a single fucking clue what they're doing.
 
 ---
 
@@ -49,9 +63,8 @@ Time: 9m
 Likes: 7
 Reposts: 2
 Image: none
-Text: things are pretty fucked up right now. lock your doors and stop walking around by yourself.
-Comments:
-mingyu | Mingyu | @jmingyu_fm | 6m | seriously. stay off the side streets today.
+Text: things are pretty fucked up right now. 
+
 
 ---
 
@@ -72,7 +85,7 @@ Reposts: 1
 Image: none
 Text: wtf is happening. if someone is playing a game right now it stopped being funny two days ago.
 Comments:
-wooje | Wooje | @wooje_z | 19m | hyung are you okay?? text me back
+wooje | Wooje | @wooje_z | 19m | hyung are you okay??
 
 ---
 Chapter: 7

@@ -159,91 +159,6 @@ const ConfidentialStampBlock: React.FC = () => (
   </div>
 );
 
-const CornerBloodPatches: React.FC = () => (
-  <div
-    aria-hidden="true"
-    className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
-  >
-    {/* Top-left corner */}
-    <svg
-      viewBox="0 0 90 90"
-      fill="none"
-      className="absolute -top-1 -left-1 h-16 w-16 opacity-65 sm:h-20 sm:w-20"
-    >
-      <path
-        d="M0 0H42C36 7 31 11 26 14C22 17 24 23 18 27C13 30 9 27 6 33C4 38 2 44 0 48V0Z"
-        fill="#4A0D0D"
-      />
-      <path
-        d="M0 0H26C22 6 17 10 13 15C9 20 8 24 0 28V0Z"
-        fill="#2E0606"
-        opacity="0.75"
-      />
-      <circle cx="31" cy="19" r="2.2" fill="#541010" opacity="0.8" />
-      <circle cx="14" cy="36" r="1.5" fill="#4A0D0D" opacity="0.7" />
-      <circle cx="48" cy="7" r="1.3" fill="#541010" opacity="0.6" />
-    </svg>
-
-    {/* Top-right corner */}
-    <svg
-      viewBox="0 0 90 90"
-      fill="none"
-      className="absolute -top-1 -right-1 h-14 w-14 opacity-60 sm:h-18 sm:w-18"
-    >
-      <path
-        d="M90 0H54C58 6 65 9 67 16C69 22 64 25 70 30C76 34 84 36 90 42V0Z"
-        fill="#4A0D0D"
-      />
-      <path
-        d="M90 0H68C71 7 76 12 80 18C84 23 87 26 90 29V0Z"
-        fill="#2E0606"
-        opacity="0.75"
-      />
-      <circle cx="57" cy="18" r="1.7" fill="#541010" opacity="0.75" />
-      <circle cx="76" cy="40" r="1.4" fill="#4A0D0D" opacity="0.65" />
-    </svg>
-
-    {/* Bottom-left corner */}
-    <svg
-      viewBox="0 0 90 90"
-      fill="none"
-      className="absolute -bottom-1 -left-1 h-14 w-14 opacity-60 sm:h-18 sm:w-18"
-    >
-      <path
-        d="M0 90V52C6 56 10 61 15 63C21 65 24 62 27 68C30 74 34 83 41 90H0Z"
-        fill="#4A0D0D"
-      />
-      <path
-        d="M0 90V68C7 71 12 75 17 80C21 84 24 87 27 90H0Z"
-        fill="#2E0606"
-        opacity="0.75"
-      />
-      <circle cx="22" cy="59" r="1.8" fill="#541010" opacity="0.7" />
-      <circle cx="38" cy="79" r="1.3" fill="#4A0D0D" opacity="0.65" />
-    </svg>
-
-    {/* Bottom-right corner */}
-    <svg
-      viewBox="0 0 90 90"
-      fill="none"
-      className="absolute -right-1 -bottom-1 h-16 w-16 opacity-65 sm:h-20 sm:w-20"
-    >
-      <path
-        d="M90 90H48C53 84 59 81 63 75C67 69 65 65 71 61C77 57 83 55 90 48V90Z"
-        fill="#4A0D0D"
-      />
-      <path
-        d="M90 90H64C68 83 73 78 78 72C82 67 86 64 90 61V90Z"
-        fill="#2E0606"
-        opacity="0.75"
-      />
-      <circle cx="58" cy="70" r="2" fill="#541010" opacity="0.75" />
-      <circle cx="77" cy="51" r="1.4" fill="#4A0D0D" opacity="0.7" />
-      <circle cx="44" cy="83" r="1.2" fill="#541010" opacity="0.6" />
-    </svg>
-  </div>
-);
-
 const FolderWatermark: React.FC = () => {
   const src = resolveAssetUrl('/assets/aistudio/TEMPLATE_JAI_b8241553.png');
   if (!src) return null;
@@ -294,8 +209,6 @@ export const ChapterSelectScreen: React.FC<ChapterSelectScreenProps> = ({
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent"
       />
-
-      <CornerBloodPatches />
 
       {/* Master Manila Folder Stack */}
       <motion.div
@@ -379,8 +292,8 @@ export const ChapterSelectScreen: React.FC<ChapterSelectScreenProps> = ({
             </div>
 
             <div className="mt-2 flex items-baseline justify-between gap-2">
-              <h1 className="font-special-elite text-[23px] leading-tight tracking-tight text-[#171512]">
-                RABBIT
+              <h1 className="font-special-elite text-[20px] leading-snug tracking-tight text-[#171512]">
+                The long shadow over Gyeong-Gwan
               </h1>
               <span className="font-special-elite shrink-0 text-[11px] tracking-[0.12em] text-[#564B38] uppercase tabular-nums">
                 {chapters.length} {chapters.length === 1 ? 'Day' : 'Days'}

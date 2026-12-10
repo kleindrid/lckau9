@@ -2,16 +2,29 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 16
+Time: 18m
+Likes: 49
+Reposts: 6
+Image: /assets/aistudio/mingyuxpostdec12_94b57f48.jpg
+Text: I COULDNT SLEEP TONIGHT SO IM GOING ON STAGE ON 2 HRS OF SLEEP
+Comments:
+siwoo | Siwoo | @sihaos | 14m | why did you post a selfie
+jihoon | Jihoon | @jihoonjjjj | 10m | literally both of us right now
+minseok | Minseok | @minseok_keria | 6m | DONT FALL ASLEEP ON STAGE MINGYU
+
+---
+
 Chapter: 15
 Time: 22m
 Likes: 32
 Reposts: 3
 Image: none
-Text: final engineering capstone clearance signed!! only took four years, three fried circuit boards, and siwoo hyung yelling at me through the drywall every time I wired a guitar pedal at midnight
+Text: final engineering capstone clearance signed!! only took four years and three fried circuit boards
 Comments:
 siwoo | Siwoo | @sihaos | 18m | DO NOT CALL THAT ELECTRICAL ENGINEERING THAT WAS JUST NOISE POLLUTION
 minseok | Minseok | @minseok_keria | 14m | CONGRATS MINGYU!! see you at rehearsal next week!!
-hyunjun | Hyunjun | @hyunjunchoi | 11m | didn't realize your soldering iron counted for academic credit lol congrats man
+hyunjun | Hyunjoon | @hyunjoonchoi | 11m | didn't realize your soldering iron counted for academic credit lol congrats man
 
 ---
 
@@ -22,7 +35,7 @@ Reposts: 1
 Image: none
 Text: tried ironing my graduation gown sleeves before next week's ceremony and now my room smells faintly like burnt polyester and roasted garlic. adulting off to a strong start
 Comments:
-jihoon | Jihoon | @jihoonjjjj | 5h | steam it in the bathroom like a normal person
+jihoon | Jihoon | @jihoonjjjj | 5h | wtf how?
 siwoo | Siwoo | @sihaos | 4h | leave the iron alone before you burn down our deposit
 
 ---
@@ -32,7 +45,7 @@ Time: 16m
 Likes: 24
 Reposts: 5
 Image: none
-Text: Seeing Park's name on the breaking alert this morning made my hands go completely numb. I keep reading the same lines over and over trying to make it make sense—how could someone we sat across from, someone we trusted, be behind all of this? I just feel hollow and heartbroken for everyone we lost. 🕯️
+Text: I just feel hollow and heartbroken. I really liked you. 
 
 ---
 Chapter: 10
@@ -40,9 +53,8 @@ Time: 11m
 Likes: 6
 Reposts: 2
 Image: none
-Text: Waking up to rumors about Dorm 304 and people getting pulled into Central Precinct before sunrise, and meanwhile neither my roommate nor Jaehyuk hyung has opened a single text since last night. Feel like I'm going crazy waiting for someone to just answer.
-Comments:
-jihoon | Jihoon | @jihoonjjjj | 6m | Don't leave the apartment alone today. Text me if you hear anything from him.
+Text: Feel like I'm going crazy waiting for someone to just answer.
+
 
 ---
 Chapter: 10
@@ -50,7 +62,7 @@ Time: 35m
 Likes: 5
 Reposts: 1
 Image: none
-Text: Everybody keeps whispering names around campus like they're playing detective instead of realizing real people are vanishing right next door to us.
+Text: boo
 
 ---
 Chapter: 8, 9, 10

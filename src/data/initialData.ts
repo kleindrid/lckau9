@@ -90,106 +90,106 @@ export const CHAPTERS: ChapterInfo[] = [
   {
     id: 1,
     code: 'Chapter 01',
-    title: 'Day 01',
-    subtitle: 'Thursday, October 22 · Unlocked',
+    title: 'Undercover',
+    subtitle: 'Thursday, October 22',
     unlocked: true,
   },
   {
     id: 2,
     code: 'Chapter 02',
-    title: 'Day 02',
-    subtitle: 'Friday, October 23 · Unlocked',
+    title: 'Crowd',
+    subtitle: 'Friday, October 23',
     unlocked: true,
   },
   {
     id: 3,
     code: 'Chapter 03',
-    title: 'Day 03',
-    subtitle: 'Saturday, October 24 · Unlocked',
+    title: 'Victim',
+    subtitle: 'Saturday, October 24',
     unlocked: true,
   },
   {
     id: 4,
     code: 'Chapter 04',
-    title: 'Day 04',
-    subtitle: 'Sunday, October 25 · Unlocked',
+    title: 'Clues',
+    subtitle: 'Sunday, October 25',
     unlocked: true,
   },
   {
     id: 5,
     code: 'Chapter 05',
-    title: 'Day 05',
-    subtitle: 'Sunday, October 25 · Afternoon · Unlocked',
+    title: 'Ally?',
+    subtitle: 'Sunday, October 25',
     unlocked: true,
   },
   {
     id: 6,
     code: 'Chapter 06',
-    title: 'Day 06',
+    title: 'Family',
     subtitle: 'Monday, October 26',
     unlocked: true,
   },
   {
     id: 7,
     code: 'Chapter 07',
-    title: 'Day 07',
+    title: 'Wounds',
     subtitle: 'Tuesday, October 27',
     unlocked: true,
   },
   {
     id: 8,
     code: 'Chapter 08',
-    title: 'Day 08',
+    title: 'Suspects',
     subtitle: 'Wednesday, October 28',
     unlocked: true,
   },
   {
     id: 9,
     code: 'Chapter 09',
-    title: 'Day 09',
+    title: 'Blood',
     subtitle: 'Thursday, October 29',
     unlocked: true,
   },
   {
     id: 10,
     code: 'Chapter 10',
-    title: 'Day 10',
+    title: 'Detective',
     subtitle: 'Friday, October 30',
     unlocked: true,
   },
   {
     id: 11,
     code: 'Chapter 11',
-    title: 'Day 11',
+    title: 'Death',
     subtitle: 'Saturday, October 31',
     unlocked: true,
   },
   {
     id: 12,
     code: 'Chapter 12',
-    title: 'Day 12',
+    title: 'Answers',
     subtitle: 'Sunday, November 1',
     unlocked: true,
   },
   {
     id: 13,
     code: 'Chapter 13',
-    title: 'Day 13',
+    title: 'Truth',
     subtitle: 'Monday, November 2',
     unlocked: true,
   },
   {
     id: 14,
     code: 'Chapter 14',
-    title: 'Day 14',
+    title: 'After the storm',
     subtitle: 'Tuesday, November 3',
     unlocked: true,
   },
   {
     id: 15,
-    code: 'Chapter 15',
-    title: 'Day 15 · 25 Days Later',
-    subtitle: 'Saturday, November 28 · 25 Days Later',
+    code: 'Epilogue',
+    title: 'Epilogue',
+    subtitle: 'Days Later',
     unlocked: true,
   },
 ];
@@ -256,7 +256,7 @@ export const LIVING_ROOM_RECORDING_SCRIPT: VoiceRecordingItem =
     lines: [
       {
         id: 'lr-1',
-        speaker: 'Hyunjun',
+        speaker: 'Hyunjoon',
         atSeconds: 1,
         text: 'I’ve already told my mom. I’m dropping out of college and getting out of here.',
       },
@@ -268,7 +268,7 @@ export const LIVING_ROOM_RECORDING_SCRIPT: VoiceRecordingItem =
       },
       {
         id: 'lr-3',
-        speaker: 'Hyunjun',
+        speaker: 'Hyunjoon',
         atSeconds: 9,
         text: "I'm going to talk to them at the police station. I have nothing to do with this... (saddened) And I have nothing to do with these deaths. They can't force me to stay here.",
       },
@@ -280,7 +280,7 @@ export const LIVING_ROOM_RECORDING_SCRIPT: VoiceRecordingItem =
       },
       {
         id: 'lr-5',
-        speaker: 'Hyunjun',
+        speaker: 'Hyunjoon',
         atSeconds: 19,
         text: 'Has it ever crossed your mind that it could be him?',
       },
@@ -292,7 +292,7 @@ export const LIVING_ROOM_RECORDING_SCRIPT: VoiceRecordingItem =
       },
       {
         id: 'lr-7',
-        speaker: 'Hyunjun',
+        speaker: 'Hyunjoon',
         atSeconds: 27,
         text: 'Before we went to the party, he stalked (...) all the way down the street.',
       },
@@ -304,7 +304,7 @@ export const LIVING_ROOM_RECORDING_SCRIPT: VoiceRecordingItem =
       },
       {
         id: 'lr-9',
-        speaker: 'Hyunjun',
+        speaker: 'Hyunjoon',
         atSeconds: 35,
         text: "Huh? What's going on? Why are you defending him?",
       },
@@ -316,7 +316,7 @@ export const LIVING_ROOM_RECORDING_SCRIPT: VoiceRecordingItem =
       },
       {
         id: 'lr-11',
-        speaker: 'Hyunjun',
+        speaker: 'Hyunjoon',
         atSeconds: 42,
         text: "I'm going to sleep...",
       },
@@ -364,7 +364,7 @@ export const CH5_BISTRO_RECORDING_SCRIPT: VoiceRecordingItem =
         id: 'bistro-6',
         speaker: 'Lee Sanghyeok',
         atSeconds: 33,
-        text: "An inside badge... Then the person feeding targets to the Bunny Killer knows our movements in real time. Inside Dorm 304, Hyunjun told me Son Siwoo was tailing Minhyung around Dohyeon's party all night, yet Moon kept defending Siwoo behind closed doors.",
+        text: "An inside badge... Then the person feeding targets to the Bunny Killer knows our movements in real time. Inside Dorm 304, Hyunjoon told me Son Siwoo was tailing Minhyung around Dohyeon's party all night, yet Moon kept defending Siwoo behind closed doors.",
       },
       {
         id: 'bistro-7',
@@ -460,7 +460,7 @@ const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = 
     entry: {
       id: 'j6',
       title: 'Day 06 — Precinct Breach',
-      body: "Inspector Kang called from the station at 08:15 while Park Dohyeon was losing control in his office. Dohyeon has been using his father's police badge and credentials to probe local patrol routes on his own, and claimed another victim died last night before a woman interrupted demanding a restraining order against Han Wangho—right before the call dropped. Hyunjun also warned me that Moon has been skipping university classes while police travel restrictions keep everyone inside Gyeong-gwan.",
+      body: "Inspector Kang called from the station at 08:15 while Park Dohyeon was losing control in his office. Dohyeon has been using his father's police badge and credentials to probe local patrol routes on his own, and claimed another victim died last night before a woman interrupted demanding a restraining order against Han Wangho—right before the call dropped. Hyunjoon also warned me that Moon has been skipping university classes while police travel restrictions keep everyone inside Gyeong-gwan.",
       date: 'Monday, Oct 26',
       mood: 'Guarded',
     },
@@ -480,7 +480,7 @@ const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = 
     entry: {
       id: 'j4',
       title: 'Day 04 — Blackout at Dawn',
-      body: 'The Chief Lieutenant and his wife were assassinated in their home before dawn, and every electronic device—including Minhyung’s still-locked phone recovered at the crime scene and the camera he left inside the house that Dohyeon handed over alongside other recordings and a possible passcode—was smashed to pieces before anyone ever had access to the videos on his phone. My precinct lifeline is gone. Hyunjun is ready to flee Dorm 304, but his testimony leaves clear leads: Siwoo followed Minhyung all night at the party, and classmate Ryu Minseok was always seen with him.',
+      body: 'The Chief Lieutenant and his wife were assassinated in their home before dawn, and every electronic device—including Minhyung’s still-locked phone recovered at the crime scene and the camera he left inside the house that Dohyeon handed over alongside other recordings and a possible passcode—was smashed to pieces before anyone ever had access to the videos on his phone. My precinct lifeline is gone. Hyunjoon is ready to flee Dorm 304, but his testimony leaves clear leads: Siwoo followed Minhyung all night at the party, and classmate Ryu Minseok was always seen with him.',
       date: 'Sunday, Oct 25',
       mood: 'Urgent',
     },
@@ -490,7 +490,7 @@ const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = 
     entry: {
       id: 'j3',
       title: 'Day 03 — Behind Locked Doors',
-      body: 'Police patrols are sweeping Gyeong-gwan after another attack. Moon is openly watching every move I make in the hallway, and Hyunjun keeps his duffel bag packed by the door. Holding my cover steady until Chief Lieutenant clears the next step.',
+      body: 'Police patrols are sweeping Gyeong-gwan after another attack. Moon is openly watching every move I make in the hallway, and Hyunjoon keeps his duffel bag packed by the door. Holding my cover steady until Chief Lieutenant clears the next step.',
       date: 'Saturday, Oct 24',
       mood: 'Tense',
     },
@@ -500,7 +500,7 @@ const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = 
     entry: {
       id: 'j2',
       title: 'Day 02 — Morning Market Run',
-      body: 'Walked down Main Street to Downtown Gyeong-gwan after last night’s vehicle arson. Hyunjun asked me to keep the dorm gate bolted from the inside and stick to the main road. Precinct archive files and Dohyeon’s connections point closer to how the 2008 rabbit disguise vanished.',
+      body: 'Walked down Main Street to Downtown Gyeong-gwan after last night’s vehicle arson. Hyunjoon asked me to keep the dorm gate bolted from the inside and stick to the main road. Precinct archive files and Dohyeon’s connections point closer to how the 2008 rabbit disguise vanished.',
       date: 'Friday, Oct 23',
       mood: 'Alert',
     },
@@ -510,7 +510,7 @@ const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = 
     entry: {
       id: 'j1',
       title: 'Day 01 — 04:00 AM Check',
-      body: 'Arrived in Gyeong-gwan and settled into Dorm 304 alongside Hyunjun, Moon, and Lee Minhyung. Weeks after the September 20 AllStar murders and the missing 2008 rabbit costume, the whole city is still shaken by Kim K.’s reporting. Moon is already watching me too closely, and Hyunjun looks ready to bolt.',
+      body: 'Arrived in Gyeong-gwan and settled into Dorm 304 alongside Hyunjoon, Moon, and Lee Minhyung. Weeks after the September 20 AllStar murders and the missing 2008 rabbit costume, the whole city is still shaken by Kim K.’s reporting. Moon is already watching me too closely, and Hyunjoon looks ready to bolt.',
       date: 'Thursday, Oct 22',
       mood: 'Focused',
     },
@@ -648,6 +648,7 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
               CH12_JOURNAL_AFTER_NOV1_NEWS_ADDENDUM,
               CH12_JOURNAL_AFTER_MINSEOK_CALL_ADDENDUM,
               CH12_JOURNAL_AFTER_WOOJE_HOUSE_ADDENDUM,
+              CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM,
               CH12_JOURNAL_AFTER_SPY_HYUNJUN_ADDENDUM,
               CH12_JOURNAL_AFTER_SPY_SUHWAN_EVENING_ADDENDUM,
               CH12_JOURNAL_AFTER_SPY_KYU_ADDENDUM,
@@ -840,6 +841,84 @@ export const CH7_TWINSKULLS_CAMPFIRE_STORY: IgStoryItem = {
   time: '19:00',
 };
 
+export const CH15_SUHWAN_CATS_STORY: IgStoryItem = {
+  id: 'ig-story-suhwan-ch15',
+  accountId: 'suhwan',
+  imageUrl: resolveAssetUrl(
+    '/assets/aistudio/suhwanstorieswanghohyungcats_d3daa752.jpg'
+  )!,
+  caption: "wangho hyung's cats",
+  taggedHandle: '@wangho.han',
+  taggedAccountId: 'wangho',
+  time: '1h',
+};
+
+export const CH15_WOOJE_BIKE_STORY: IgStoryItem = {
+  id: 'ig-story-wooje-ch15',
+  accountId: 'wooje',
+  imageUrl: resolveAssetUrl(
+    '/assets/aistudio/woojestoriestaggingsuhwan_28b11d77.jpg'
+  )!,
+  caption: '',
+  taggedHandle: '@suhwan.p',
+  taggedAccountId: 'suhwan',
+  location: '',
+  time: '2h',
+};
+
+export const CH15_MINSEOK_PIZZA_STORY: IgStoryItem = {
+  id: 'ig-story-minseok-ch15',
+  accountId: 'minseok',
+  imageUrl: resolveAssetUrl(
+    '/assets/aistudio/minseokstoryttaggingkyu_e67e2a9d.jpg'
+  )!,
+  caption: 'a post is not an invite!',
+  taggedHandle: '@kyuhyukim',
+  taggedAccountId: 'kyu',
+  time: '3h',
+};
+
+export const CH15_MINGYU_PLUSH_STORY: IgStoryItem = {
+  id: 'ig-story-mingyu-ch15',
+  accountId: 'mingyu',
+  imageUrl: resolveAssetUrl(
+    '/assets/aistudio/mingyustorytagginjihoon_ce2584c7.jpg'
+  )!,
+  caption: 'found his twin',
+  taggedHandle: '@jihoonjjjj',
+  taggedAccountId: 'jihoon',
+  time: '4h',
+};
+
+export const CH15_SIWOO_FOOD_STORY: IgStoryItem = {
+  id: 'ig-story-siwoo-ch15',
+  accountId: 'siwoo',
+  imageUrl: resolveAssetUrl('/assets/aistudio/siwooinstastories_b6c129ec.jpg')!,
+  caption: '',
+  time: '5h',
+};
+
+export const CH15_DEC12_HYUNJUN_GRAD_STORY: IgStoryItem = {
+  id: 'ig-story-hyunjun-ch15-dec12',
+  accountId: 'hyunjun',
+  imageUrl: resolveAssetUrl(
+    '/assets/aistudio/hyunjunstorieschap15dec12_88eb59f0.jpg'
+  )!,
+  caption: 'graduation day 🎓',
+  location: 'Gyeong-gwan University',
+  time: '14m',
+};
+
+export const CH15_DEC12_WANGHO_MEMORIAL_STORY: IgStoryItem = {
+  id: 'ig-story-wangho-ch15-dec12',
+  accountId: 'wangho',
+  imageUrl: resolveAssetUrl(
+    '/assets/aistudio/wanghostoriesdec12youwillalwaysbeloved_a714551a.jpg'
+  )!,
+  caption: 'you will always be loved. 🤍',
+  time: '25m',
+};
+
 export const CH5_INSPECTOR_CALL_SCRIPT: {
   id: string;
   name: string;
@@ -954,13 +1033,13 @@ export const CH6_JOURNAL_AFTER_WANGHO_ADDENDUM =
 
 export const CH6_JOURNAL_AFTER_SAFARI_ADDENDUM =
   loadJournalAddendumById('ch6_safari') ??
-  "Update (10:56): Searched online for the 2008 missing children records in South Korea. Archived bulletins describe a woman seen carrying a bundled toddler near the rail overpass two days after the attack—and an irregular late birth filing in November 2008 tied to a former Old District household worker. Wangho's suspicion about that resident can't be dismissed anymore.";
+  "Update (10:56): Searched online for the 2008 missing children records in South Korea. Archived bulletins describe a woman seen carrying a bundled toddler near the rail overpass two days after the attack. Wangho's suspicion about that resident can't be dismissed anymore.";
 
 export const CH6_BABY_CASE_WANGHO_ADDENDUM =
   "- Geumjae Connection (Ch. 6 · 10:52): Han Wangho confirmed Geumjae's mother is the neighbor trying to file a restraining order against him at the precinct. Age aligns (Geumjae is 20), and Wangho suspects Geumjae's adoptive mother may have ties to the 2008 perpetrator.";
 
 export const CH6_BABY_CASE_SAFARI_ADDENDUM =
-  '- Safari Archive & Reports (Ch. 6 · 10:56): Cold Case #GG-0814 + GGPD Field Report log a witness seeing a woman carry a crying toddler in a wool blanket near the rail overpass 420m from the scent trail, plus a delayed November 2008 home-birth filing under a relocated guardian who once worked domestic shifts in the Old District and returned this semester.';
+  '- Safari Archive & Reports (Ch. 6 · 10:56): Cold Case #GG-0814 + GGPD Field Report log a witness seeing a woman carry a crying toddler in a wool blanket near the rail overpass 420m from the scent trail toward the late provincial bus platform.';
 
 export const CH6_INSPECTOR_BROTHER_MAIL_SCRIPT: MailScriptedCompose =
   loadComposeMailById('ch6-mail-kang-brother') ?? {
@@ -991,7 +1070,7 @@ export const CH6_HYUNJUN_MINSEOK_ADDRESS_SCRIPT: ScriptedChatStep[] = [
     id: 'ch6-hj-addr-1',
     sender: 'me',
     time: '17:10',
-    text: 'Hey Hyunjun, ddo you happen to know where Minseok lives?',
+    text: 'Hey Hyunjoon, ddo you happen to know where Minseok lives?',
   },
   {
     id: 'ch6-hj-addr-2',
@@ -1024,10 +1103,10 @@ export const CH6_HYUNJUN_MINSEOK_ADDRESS_SCRIPT: ScriptedChatStep[] = [
 
 export const CH6_JOURNAL_AFTER_KANG_HYUNJUN_ADDENDUM =
   loadJournalAddendumById('ch6_kang_hyunjun') ??
-  "Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother, then liked two of Minseok's Instagram posts and sent him a polite DM explaining I was Minhyung's dormmate and had some things he left behind. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the Bunny Killer. Two hours passed with still no reply from Minseok, so I asked Hyunjun where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.";
+  "Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother, then liked two of Minseok's Instagram posts and sent him a polite DM explaining I was Minhyung's dormmate and had some things he left behind. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the Bunny Killer. Two hours passed with still no reply from Minseok, so I asked Hyunjoon where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.";
 
 export const CH6_NOTE_AFTER_KANG_HYUNJUN_ADDENDUM =
-  "- Ch. 6 Afternoon (17:13): Geumjae's X & Instagram have zero photos of him. Inspector Kang confirmed no sealed records exist on Wangho's brother beyond public files, noted Wangho has been following Geumjae's family demanding a DNA test, and reiterated our top priority is identifying the Bunny Killer. Messaged Minseok politely on IG about Minhyung's belongings (no reply after 2 hours). Hyunjun confirmed Minseok lives at Seongnam Side-Street House off Seongnam-ro with Jung Jihoon and Kim Hyukkyu; going over now to drop off Minhyung's things.";
+  "- Ch. 6 Afternoon (17:13): Geumjae's X & Instagram have zero photos of him. Inspector Kang confirmed no sealed records exist on Wangho's brother beyond public files, noted Wangho has been following Geumjae's family demanding a DNA test, and reiterated our top priority is identifying the Bunny Killer. Messaged Minseok politely on IG about Minhyung's belongings (no reply after 2 hours). Hyunjoon confirmed Minseok lives at Seongnam Side-Street House off Seongnam-ro with Jung Jihoon and Kim Hyukkyu; going over now to drop off Minhyung's things.";
 
 export type { BlackScreenSubtitleBeat };
 
@@ -1048,7 +1127,7 @@ export const CH6_KYU_DOORSTEP_SUBTITLES: BlackScreenSubtitleBeat[] =
 
 export const CH6_JOURNAL_AFTER_KYU_ADDENDUM =
   loadJournalAddendumById('ch6_kyu') ??
-  'Update (17:45): Reached the Seongnam side-street house Hyunjun gave me, only for Kim Hyukkyu (Kyu) to answer the door. He refused to take anything from a stranger at first until I explained I was Minhyung’s dormmate, posed no danger, and offered to meet elsewhere at another time. Kyu then admitted Minseok has been missing since yesterday, he suspects Minseok fled with Kwanghee after an intense fight between them, and says he has no idea where Minseok is or whether he’ll ever come back.';
+  'Update (17:45): Reached the Seongnam side-street house Hyunjoon gave me, only for Kim Hyukkyu (Kyu) to answer the door. He refused to take anything from a stranger at first until I explained I was Minhyung’s dormmate, posed no danger, and offered to meet elsewhere at another time. Kyu then admitted Minseok has been missing since yesterday, he suspects Minseok fled with Kwanghee after an intense fight between them, and says he has no idea where Minseok is or whether he’ll ever come back.';
 
 export const CH6_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
   {
@@ -1679,7 +1758,7 @@ export const CH8_HYUNJUN_FALLBACK_SCRIPT: ScriptedChatStep[] = [
     id: 'ch8-hj-step-6',
     sender: 'me',
     time: '12:03',
-    text: 'Hyunjun, listen to me—breathe. Close the news feed and stay away from the windows. Do not go anywhere near the campus woods.',
+    text: 'Hyunjoon, listen to me—breathe. Close the news feed and stay away from the windows. Do not go anywhere near the campus woods.',
   },
   {
     id: 'ch8-hj-step-7',
@@ -1709,7 +1788,7 @@ export const CH8_JOURNAL_AFTER_MINSEOK_ADDENDUM =
 
 export const CH8_JOURNAL_AFTER_TWINSKULLS_ADDENDUM =
   loadJournalAddendumById('ch8_twinskulls') ??
-  "Update (12:04): At noon, Hyunjun messaged me in a panic with a breaking news link—the TwinSkulls influencers were brutally murdered inside a tent in the woods right behind campus while livestreaming. The Bunny Killer appeared suddenly and killed them inside the tent off-camera, and the stream stayed live for a few minutes before the platform took it completely down. Police found their bodies with precise stab wounds this morning; both died on the scene. Hyunjun is terrified the Bunny Killer isn't even hiding anymore and will destroy this city—told him I'm heading back to Dorm 304 in a few minutes and to lock the door and calm down.";
+  "Update (12:04): At noon, Hyunjoon messaged me in a panic with a breaking news link—the TwinSkulls influencers were brutally murdered inside a tent in the woods right behind campus while livestreaming. The Bunny Killer appeared suddenly and killed them inside the tent off-camera, and the stream stayed live for a few minutes before the platform took it completely down. Police found their bodies with precise stab wounds this morning; both died on the scene. Hyunjoon is terrified the Bunny Killer isn't even hiding anymore and will destroy this city—told him I'm heading back to Dorm 304 in a few minutes and to lock the door and calm down.";
 
 export const CH8_DORM_MOON_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch8-dorm-moon') ?? {
@@ -1719,7 +1798,7 @@ export const CH8_DORM_MOON_NARRATION_MEMO: NarrationMemoItem =
     location: 'Dorm 304 · Living Room',
     dateTime: 'Wed, Oct 28 · 15:00',
     summary:
-      'Returning to Dorm 304 exhausted at 15:00, Sanghyeok and Hyunjun are confronted by Moon, who accuses them of being the Bunny Killer, reveals he went to the police about a red car outside last night, and announces he is moving out.',
+      'Returning to Dorm 304 exhausted at 15:00, Sanghyeok and Hyunjoon are confronted by Moon, who accuses them of being the Bunny Killer, reveals he went to the police about seeing the Bunny Killer through the window trying to get into the dorm last night, and announces he is moving out.',
     beats: [],
   };
 
@@ -1728,7 +1807,7 @@ export const CH8_DORM_MOON_SUBTITLES: BlackScreenSubtitleBeat[] =
 
 export const CH8_JOURNAL_AFTER_MOON_ADDENDUM =
   loadJournalAddendumById('ch8_dorm_moon') ??
-  "Update (15:10): Got back to Dorm 304 exhausted and collapsed onto the living room sofa while Hyunjun worked on his laptop—until Moon stormed through the front door around 3 PM in complete paranoia. He accused one of us of killing Minhyung and revealed he went to the police station to report seeing a red car pull up outside the dorm last night before driving off once the driver spotted him inside. Moon insisted the Bunny Killer only uses Dorm 304 to change clothes, pointed straight at our skipped classes and late absences, and declared he already found a new place and is heading to the university to transfer out today. Hyunjun broke down crying in panic; I kept my face cold and brushed Moon off as rattled, though what he told the precinct makes keeping my cover tight twice as urgent.";
+  "Update (15:10): Got back to Dorm 304 exhausted and collapsed onto the living room sofa while Hyunjoon worked on his laptop—until Moon stormed through the front door around 3 PM in complete paranoia. He accused one of us of killing Minhyung and revealed he went to the police station to report looking through the window last night and seeing the Bunny Killer outside trying to get into the dorm before turning back once he spotted Moon inside. Moon insisted the Bunny Killer only uses Dorm 304 to change clothes, pointed straight at our skipped classes and late absences, and declared he already found a new place and is heading to the university to transfer out today. Hyunjoon broke down crying in panic; I kept my face cold and brushed Moon off as rattled, though what he told the precinct makes keeping my cover tight twice as urgent.";
 
 export const CH8_KANG_KEYS_MAIL_SCRIPT: MailScriptedCompose =
   loadComposeMailById('ch8-mail-kang-dorm-keys') ?? {
@@ -1996,7 +2075,7 @@ export const CH9_JOURNAL_ENTRY: JournalEntry =
 
 export const CH9_JOURNAL_AFTER_HYUNJUN_GUARDS_ADDENDUM =
   loadJournalAddendumById('ch9_hyunjun_guards') ??
-  "Update (08:39): As soon as I closed Kang's email, Hyunjun messaged me on WhatsApp asking if I saw the police guards stationed around the college dorms—especially patrolling our block. Told him he should feel safer now, though he admitted they creep him out and make him feel like he's being watched all day.";
+  "Update (08:39): As soon as I closed Kang's email, Hyunjoon messaged me on WhatsApp asking if I saw the police guards stationed around the college dorms—especially patrolling our block. Told him he should feel safer now, though he admitted they creep him out and make him feel like he's being watched all day.";
 
 export const CH9_MINSEOK_IG_DM_OPENING: DirectMessageThread['messages'] = [
   {
@@ -2057,7 +2136,7 @@ export const CH9_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
 
 export const CH9_JOURNAL_AFTER_MINSEOK_DM_ADDENDUM =
   loadJournalAddendumById('ch9_minseok_dm') ??
-  "Update (08:44): Right after talking with Hyunjun, Minseok DMed me on Instagram asking if I'd left Dorm 304 yet and if I could grab some of Minhyung's clothes too—claiming Minhyung's mom called to say his family can't collect his things during the quarantine and worried police will confiscate everything soon. Told him I'll see what I can bring to campus and set our meeting spot at the Technology Center library.";
+  "Update (08:44): Right after talking with Hyunjoon, Minseok DMed me on Instagram asking if I'd left Dorm 304 yet and if I could grab some of Minhyung's clothes too—claiming Minhyung's mom called to say his family can't collect his things during the quarantine and worried police will confiscate everything soon. Told him I'll see what I can bring to campus and set our meeting spot at the Technology Center library.";
 
 export const CH9_LIBRARY_RIDE_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch9-library-ride') ?? {
@@ -2223,7 +2302,7 @@ export const CH9_DORM_BODY_NARRATION_MEMO: NarrationMemoItem =
     location: 'Dormitory Block 304',
     dateTime: 'Thu, Oct 29 · 22:00',
     summary:
-      'Sanghyeok returns to Dorm 304 at night and finds the hallway empty, the door ajar, and a heavy pool of blood inside. He flees outside, encounters Hyunjun who enters and accuses him, and then Jinseong who arrives and reveals they both skipped classes.',
+      'Sanghyeok returns to Dorm 304 at night and finds the hallway empty, the door ajar, and a heavy pool of blood inside. He flees outside, encounters Hyunjoon who enters and accuses him, and then Jinseong who arrives and reveals they both skipped classes.',
     beats: [],
   };
 
@@ -2241,7 +2320,7 @@ export const CH10_INTERROGATION_RECORDING: VoiceRecordingItem =
         id: 'ch10-rec-1',
         speaker: 'Audio File · Interrogation Log',
         atSeconds: 0,
-        text: '[AUDIO FILE — INTERROGATION LOG]\nDate/Time: Friday, 03:42 AM\nLocation: Central Precinct — Interview Room 02\nPresent: Inspector Kang, Investigative Agent, Choi Hyunjun, Lee Sanghyeok, Park Jinseong',
+        text: '[AUDIO FILE — INTERROGATION LOG]\nDate/Time: Friday, 03:42 AM\nLocation: Central Precinct — Interview Room 02\nPresent: Inspector Kang, Investigative Agent, Choi Hyunjoon, Lee Sanghyeok, Park Jinseong',
       },
     ],
   };
@@ -2487,7 +2566,7 @@ export const CH10_JOURNAL_ENTRY: JournalEntry = {
   title: 'Day 10 — Unmasked',
   date: 'Friday, Oct 30',
   mood: 'Exposed · On Edge',
-  body: "Left Central Precinct after the 03:42 AM interrogation in Interview Room 02. Moon gave a statement accusing me before vanishing from Dorm 304, Hyunjun claimed I hide a box in my room only for the searching officer to find nothing, and Jinseong pointed out that both Hyunjun and I skipped class—while Hyunjun insisted he was interning at the lab until late. At 09:45, I messaged Wangho to ask how he was holding up, then went to tell Minseok what happened on Instagram—only to see his latest post captioned 'Did you like my photos, detective?' In DMs, he admitted he saw my police badge when I dropped my wallet the first time I brought Minhyung's things and that he had been stalking me for weeks. When I told him Moon was a victim too, he broke down demanding revenge; I talked him down and reluctantly agreed to let him help on the condition that he tells me everything about his friends and cooperates. Still with no reply from Wangho, I checked X—only to see him having a surprisingly calm morning with Geumjae while panic spreads across campus.",
+  body: "Left Central Precinct after the 03:42 AM interrogation in Interview Room 02. Moon gave a statement accusing me before vanishing from Dorm 304, Hyunjoon claimed I hide a box in my room only for the searching officer to find nothing, and Jinseong pointed out that both Hyunjoon and I skipped class—while Hyunjoon insisted he was interning at the lab until late. At 09:45, I messaged Wangho to ask how he was holding up, then went to tell Minseok what happened on Instagram—only to see his latest post captioned 'Did you like my photos, detective?' In DMs, he admitted he saw my police badge when I dropped my wallet the first time I brought Minhyung's things and that he had been stalking me for weeks. When I told him Moon was a victim too, he broke down demanding revenge; I talked him down and reluctantly agreed to let him help on the condition that he tells me everything about his friends and cooperates. Still with no reply from Wangho, I checked X—only to see him having a surprisingly calm morning with Geumjae while panic spreads across campus.",
 };
 
 export const CH10_WOOJE_IG_DM_OPENING: DirectMessageThread['messages'] = [
@@ -2875,7 +2954,7 @@ export const CH10_JOURNAL_AFTER_MINSEOK_SUHWAN_ADDENDUM =
   "18:42 Update: Messaged Minseok on Instagram to let him know Suhwan was arrested right in front of his grandmother and Jaehyuk. Minseok said Wooje had just texted him saying Suhwan had vanished. When he asked what I needed to know about his friends and offered access to his phone, he dropped his WhatsApp number so he could send everything directly.";
 
 export const CH10_JOURNAL_AFTER_MINSEOK_PDF_ADDENDUM =
-  "18:52 Update: Moved over to WhatsApp with Minseok. Within minutes he sent over a compiled PDF covering Jihoon, Kyu, Hyunjun, Wooje, Dohyeon, Suhwan, and Jaehyuk—laying out how they met, how close they actually are, their routines, schedules, and who hangs out with who.";
+  "18:52 Update: Moved over to WhatsApp with Minseok. Within minutes he sent over a compiled PDF covering Jihoon, Kyu, Hyunjoon, Wooje, Dohyeon, Suhwan, and Jaehyuk—laying out how they met, how close they actually are, their routines, schedules, and who hangs out with who.";
 
 export const CH10_WANGHO_NIGHT_OPENING: WhatsAppMessage[] = [
   {
@@ -3488,7 +3567,7 @@ export const CH11_WANGHO_AFTERNOON_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'wh-sh-ch11-14',
     sender: 'me',
-    text: 'Dohyeon, Jaehyuk, Siwoo, Hyunjun, Jinseong...',
+    text: 'Dohyeon, Jaehyuk, Siwoo, Hyunjoon, Jinseong...',
     time: 'Saturday, 16:26',
   },
   {
@@ -3623,7 +3702,7 @@ export const WANGHO_DNA_PDF_PAGES = [
 ];
 
 export const CH11_JOURNAL_AFTER_WANGHO_AFTERNOON_ADDENDUM =
-  "16:40 Update: At 16:15, right as I reached out to Wangho, he messaged at the exact same instant in a panic—Geumjae had just texted him that Shin Eunhee snapped and ordered him to pack his bags to leave town. I calmed Wangho down and explained that Eunhee came by the precinct earlier and that an unmarked police cruiser is already set to tail her every move. When I laid out our suspicion that her biological son from 2002 might still be alive—fitting the age range of Dohyeon, Jaehyuk, Siwoo, Hyunjun, or Jinseong, though anyone can falsify an age on paper—Wangho realized how close to home this hits. Made him promise not to confront Eunhee or Geumjae, keep his doors locked until I get there, and promised that once this nightmare ends we will finally go out somewhere quiet together. Before ending the chat, I asked him to send over the clinic's online DNA test file, and he forwarded both pages of the GGUH Labs full-siblings DNA analysis report.";
+  "16:40 Update: At 16:15, right as I reached out to Wangho, he messaged at the exact same instant in a panic—Geumjae had just texted him that Shin Eunhee snapped and ordered him to pack his bags to leave town. I calmed Wangho down and explained that Eunhee came by the precinct earlier and that an unmarked police cruiser is already set to tail her every move. When I laid out our suspicion that her biological son from 2002 might still be alive—fitting the age range of Dohyeon, Jaehyuk, Siwoo, Hyunjoon, or Jinseong, though anyone can falsify an age on paper—Wangho realized how close to home this hits. Made him promise not to confront Eunhee or Geumjae, keep his doors locked until I get there, and promised that once this nightmare ends we will finally go out somewhere quiet together. Before ending the chat, I asked him to send over the clinic's online DNA test file, and he forwarded both pages of the GGUH Labs full-siblings DNA analysis report.";
 
 export const CH11_MINSEOK_INVESTIGATE_SCRIPT: ScriptedChatStep[] = [
   {
@@ -4605,6 +4684,49 @@ export const CH12_WOOJE_HOUSE_SUBTITLES: BlackScreenSubtitleBeat[] =
 export const CH12_JOURNAL_AFTER_WOOJE_HOUSE_ADDENDUM =
   "10:25 Update: I arrived at Wooje's house with a small bouquet for Wangho. Inside, Jihoon lay staring blankly at the ceiling while Wooje slept under a sedative. In the bedroom, Wangho broke down crying and lashed out at me for hiding the truth yesterday—asking why the Bunny Killer hadn't come after him or me yet if finishing the job was the goal. That question hit like a jolt: across every erratic killing—the band fire, the woman in the car, Hyeonjun exposing the hideout—there was one isolated murder with an unmistakable motive. I ordered Wangho to lock down inside with Minseok, Jihoon, and Wooje without splitting up, gave him the flowers, held him one last time, and walked back out to follow the lead.";
 
+export const CH12_KANG_JAEWON_MAIL: MailItem =
+  loadEmailById('ch12-kang-jaewon-mail', resolveEmailRecording) ?? {
+    id: 'ch12-kang-jaewon-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: "Re: Urgent: Approach Geumjae's Father About Their Biological Son",
+    preview:
+      "I spoke with Shin Jaewon separately as you asked—forwarding his email below. Come down to the precinct right away so we can check the documents together.",
+    body: `Officer Lee Sanghyeok,
+
+I approached Shin Jaewon separately away from Shin Eunhee just as you asked. He just responded with the formal submission below and attached the records he kept aside over the years.
+
+Come down to the precinct right away so we can check the hospital birth records, baby footprints, and childhood photographs together in person before Eunhee pulls the family out of town.
+
+Inspector Kang Minhyeok
+Special Investigation Division · Gyeong-gwan
+
+---------- Forwarded Message ----------
+From: Shin Jaewon <jaewon.shin@naver.com>
+Subject: Documents Submission - Shin Jaewon
+
+To Inspector Kang
+Special Investigation Division
+
+I saw that you have new information regarding my case. I am writing to formally provide the requested records concerning my biological son, Shin Seungmin (formerly registered under my family name prior to his disappearance).
+
+Twenty-two years ago, while our household employed a live-in housekeeper—the woman later identified in connection with the Gyeong-gwan case—my son vanished during a family trip to the coast. What truly happened at the beach that day is something that has haunted me ever since: I made a mistake of briefly stepping away from the shoreline while I was supposed to be watching him near the promenade. Within minutes, Seungmin were gone. Because the tide was rising rapidly and a sudden storm swept the coast that afternoon, local authorities immediately assumed he had wandered into the water and drowned, while believing the housekeeper had simply fled in panic to avoid criminal negligence charges.
+
+From 2002 to 2008, the official investigation treated his disappearance purely as an accidental drowning, focusing entirely on coastal searches and maritime recovery rather than a kidnapping. Despite my repeated pleas to investigate the housekeeper's background and trace her movements, the local police closed the active search after the first year due to a lack of physical evidence. I spent those six years hiring private investigators and following dead-end leads on my own, while my wife, Shin Eunhee, suffered a severe psychological breakdown. She endured immense grief and trauma over his disappearance for those six long years, until we eventually made the decision in 2009 to adopt another child in order to help rebuild our family and give her a reason to move forward.
+
+To cope with the initial loss, her mind settled on the belief that our son had drowned that day. Watching her fragile state, I made the painful decision not to contradict her version of events or press the matter where she could hear it. However, I never believed my son was dead, and I have privately hoped and searched for any trace of him ever since.
+
+I am fully committed to continuing this investigation and uncovering the full truth of what happened to him after that day. Attached to this correspondence, I am submitting his original hospital birth records, baby footprints, and childhood photographs to assist with your official identity verification. Please handle this matter with the utmost discretion regarding my wife's health, as learning the truth under these circumstances would completely shatter her.
+
+Sincerely,
+Shin Jaewon`,
+    time: '16:05',
+    unread: true,
+  };
+
+export const CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM =
+  "16:05 Update: Inspector Kang replied after reaching out to Geumjae's father, Shin Jaewon, separately—forwarding Jaewon's formal submission detailing how their biological son, Shin Seungmin, vanished at the coast twenty-two years ago while the housekeeper was employed by their family, along with hospital birth records, baby footprints, and childhood photographs. Kang asked me to come down to the precinct immediately so we can examine the documents together in person.";
+
 export const CH12_MINSEOK_HYUNJUN_OPENING: WhatsAppMessage[] = [
   {
     id: 'hj-ms-ch11-1',
@@ -4632,7 +4754,7 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'hj-ms-ch11-4',
     sender: 'me',
-    text: 'what do you mean Hyunjun???',
+    text: 'what do you mean Hyunjoon???',
     time: 'Sunday, 17:03',
     delayMs: 1550,
   },
@@ -4674,7 +4796,7 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'hj-ms-ch11-10',
     sender: 'me',
-    text: "this makes no sense, it's not him, I'm sure of it. Hyunjun, there's so much you don't know yet",
+    text: "this makes no sense, it's not him, I'm sure of it. Hyunjoon, there's so much you don't know yet",
     time: 'Sunday, 17:08',
     delayMs: 2150,
   },
@@ -4703,7 +4825,7 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'hj-ms-ch11-14',
     sender: 'me',
-    text: "hyunjun please, just go back home right now, don't do anything stupid out there",
+    text: "hyunjoon please, just go back home right now, don't do anything stupid out there",
     time: 'Sunday, 17:10',
     delayMs: 1750,
   },
@@ -4725,7 +4847,7 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'hj-ms-ch11-17',
     sender: 'me',
-    text: 'hyunjun get out of there RIGHT NOW',
+    text: 'hyunjoon get out of there RIGHT NOW',
     time: 'Sunday, 17:13',
     delayMs: 1550,
   },
@@ -4739,14 +4861,14 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'hj-ms-ch11-19',
     sender: 'me',
-    text: "hyunjun stop, you're being crazy!! get out of there!!",
+    text: "hyunjoon stop, you're being crazy!! get out of there!!",
     time: 'Sunday, 17:15',
     delayMs: 1850,
   },
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_HYUNJUN_ADDENDUM =
-  "17:15 Update: At 17:00, Spy intercepted a frantic exchange between Hyunjun and Minseok. Hyunjun has been tailing me for days—he spotted me at the sharehouse and caught me outside Jaehyuk's front door before chasing me back to campus. Convinced I'm the killer, he sent a dusk photo from the parking lot swearing he meant it—and when Minseok urged him to go home, Hyunjun snapped \"I'M HOME\" and sent a photo from inside my Dorm 304 room showing scattered case files, information sheets, and photos all over the floor. Calling me a stalker and 100% the killer, he suddenly texted that I was back and said he was going to hide and follow me—leaving Minseok calling him crazy while Hyunjun stopped responding completely.";
+  "17:15 Update: At 17:00, Spy intercepted a frantic exchange between Hyunjoon and Minseok. Hyunjoon has been tailing me for days—he spotted me at the sharehouse and caught me outside Jaehyuk's front door before chasing me back to campus. Convinced I'm the killer, he sent a dusk photo from the parking lot swearing he meant it—and when Minseok urged him to go home, Hyunjoon snapped \"I'M HOME\" and sent a photo from inside my Dorm 304 room showing scattered case files, information sheets, and photos all over the floor. Calling me a stalker and 100% the killer, he suddenly texted that I was back and said he was going to hide and follow me—leaving Minseok calling him crazy while Hyunjoon stopped responding completely.";
 
 export const CH12_MINSEOK_SUHWAN_EVENING_OPENING: WhatsAppMessage[] = [
   {
@@ -4769,14 +4891,14 @@ export const CH12_MINSEOK_SUHWAN_EVENING_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-ms-ch11-m3',
     sender: 'them',
-    text: "I'm alive. Jaehyuk picked me up so we could leave town, and then Hyunjun showed up panicking, saying Sanghyeok is the killer.",
+    text: "I'm alive. Jaehyuk picked me up so we could leave town, and then Hyunjoon showed up panicking, saying Sanghyeok is the killer.",
     time: 'Sunday, 19:02',
     delayMs: 2450,
   },
   {
     id: 'ms-sh-ch11-m4',
     sender: 'me',
-    text: 'for gods sake hyunjun is going crazy.',
+    text: 'for gods sake hyunjoon is going crazy.',
     time: 'Sunday, 19:03',
     delayMs: 1450,
     read: true,
@@ -4784,7 +4906,7 @@ export const CH12_MINSEOK_SUHWAN_EVENING_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-ms-ch11-m5',
     sender: 'them',
-    text: 'Hyunjun was spiralling, giving a whole speech about why he suspects him. I told him the killer is Mingyu;',
+    text: 'Hyunjoon was spiralling, giving a whole speech about why he suspects him. I told him the killer is Mingyu;',
     time: 'Sunday, 19:04',
     delayMs: 2250,
   },
@@ -4939,7 +5061,7 @@ export const CH12_MINSEOK_SUHWAN_EVENING_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_SUHWAN_EVENING_ADDENDUM =
-  "19:20 Update: At 19:00, Suhwan got signal again after Jaehyuk brought him a portable battery and texted Minseok. He said Hyunjun had just run into them panicking that I'm the killer, while Suhwan insisted it is Mingyu and declared he is heading straight to Siwoo's place to confront him instead of leaving town. Worse still—Suhwan confessed to Minseok that he was the one who killed Jinseong, claiming Jinseong charged at him with a knife and he acted in self-defense. Shaken, Minseok told him to just be safe before Suhwan promised to text once he arrives.";
+  "19:20 Update: At 19:00, Suhwan got signal again after Jaehyuk brought him a portable battery and texted Minseok. He said Hyunjoon had just run into them panicking that I'm the killer, while Suhwan insisted it is Mingyu and declared he is heading straight to Siwoo's place to confront him instead of leaving town. Worse still—Suhwan confessed to Minseok that he was the one who killed Jinseong, claiming Jinseong charged at him with a knife and he acted in self-defense. Shaken, Minseok told him to just be safe before Suhwan promised to text once he arrives.";
 
 export const CH12_MINSEOK_KYU_OPENING: WhatsAppMessage[] = [
   {
@@ -5105,7 +5227,7 @@ export const CH12_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-wh-ch11-m10',
     sender: 'me',
-    text: 'Ok I will wait.',
+    text: 'Hm? Where you going?',
     time: 'Sunday, 21:40',
   },
   {
@@ -5123,6 +5245,12 @@ export const CH12_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
       statusLabel: 'Live until Monday, 12:40',
       expiresAtLabel: '12:40',
     },
+  },
+  {
+    id: 'sh-wh-ch11-m12',
+    sender: 'me',
+    text: 'Wangho?? Stay at home.',
+    time: 'Sunday, 21:40',
   },
 ];
 
@@ -5157,7 +5285,7 @@ export const CH12_MINSEOK_SUHWAN_LATE_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-ms-ch11-m29',
     sender: 'them',
-    text: "we went back to the counter, and Jaehyuk dropped Hyunjun off at our place. Now I don't know how much longer I'm staying here.",
+    text: "we went back to the counter, and Jaehyuk dropped Hyunjoon off at our place. Now I don't know how much longer I'm staying here.",
     time: 'Sunday, 22:02',
     delayMs: 2450,
   },
@@ -5217,7 +5345,7 @@ export const CH12_MINSEOK_SUHWAN_LATE_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_SUHWAN_LATE_ADDENDUM =
-  "22:08 Update: At 22:00, Suhwan messaged Minseok again saying they went to Siwoo's place—Mingyu wasn't there, and Siwoo refused to say a word, kicking them out and threatening to call the cops. Suhwan said Jaehyuk dropped Hyunjun back at our place while he returned near the counter, and Minseok snapped back that Wangho had already left Wooje's house—leaving just him, Jihoon, and Wooje—while Kyu still wasn't answering at all.";
+  "22:08 Update: At 22:00, Suhwan messaged Minseok again saying they went to Siwoo's place—Mingyu wasn't there, and Siwoo refused to say a word, kicking them out and threatening to call the cops. Suhwan said Jaehyuk dropped Hyunjoon back at our place while he returned near the counter, and Minseok snapped back that Wangho had already left Wooje's house—leaving just him, Jihoon, and Wooje—while Kyu still wasn't answering at all.";
 
 export const CH12_WANGHO_CALL_SCRIPT: {
   id: string;
@@ -5682,7 +5810,7 @@ export const CH13_MINSEOK_DORM_OPENING: WhatsAppMessage[] = [
   {
     id: 'ms-sh-ch12-m16',
     sender: 'them',
-    text: 'omg hyunjun hyung organized your room?',
+    text: 'omg hyunjoon hyung organized your room?',
     time: 'Monday, 01:10',
     read: true,
   },
@@ -6916,7 +7044,7 @@ export const CH14_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-hj-ch14-1',
     sender: 'me',
-    text: "Hi Hyunjun, don't worry about that.",
+    text: "Hi Hyunjoon, don't worry about that.",
     time: 'Tuesday, 18:20',
     read: true,
   },
@@ -7126,7 +7254,7 @@ export const CH14_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-hj-ch14-30',
     sender: 'me',
-    text: 'Good luck on your next journey Hyunjun 🙂',
+    text: 'Good luck on your next journey Hyunjoon 🙂',
     time: 'Tuesday, 18:28',
     read: true,
   },
@@ -7339,87 +7467,283 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
     read: true,
   },
   {
+    id: 'wh-sh-ch14-26a',
+    sender: 'them',
+    text: "Wait... are you guys really sure he's Eunhee's son?",
+    time: 'Tuesday, 19:41',
+    delayMs: 1850,
+  },
+  {
+    id: 'wh-sh-ch14-26b',
+    sender: 'them',
+    text: "I mean, he confessed that Suhwan is my brother, but how are you certain he's her son?",
+    time: 'Tuesday, 19:42',
+    delayMs: 2250,
+  },
+  {
+    id: 'sh-wh-ch14-26c',
+    sender: 'me',
+    text: "The inspector contacted Eunhee's husband, and he sent over some documents and old photos of the boy. It's unmistakably Jaehyuk.",
+    time: 'Tuesday, 19:42',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26d',
+    sender: 'me',
+    text: "He also said he never believed the boy was dead and never gave up looking for him, but since Eunhee was in such a bad state back then, he decided to go along with her version of things.",
+    time: 'Tuesday, 19:42',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-26e',
+    sender: 'them',
+    text: 'When you went into the woods, did you already know it was him?',
+    time: 'Tuesday, 19:43',
+    delayMs: 1950,
+  },
+  {
+    id: 'sh-wh-ch14-26f',
+    sender: 'me',
+    text: "I wasn't 100% certain, but he was my prime suspect.",
+    time: 'Tuesday, 19:43',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26g',
+    sender: 'me',
+    text: 'Ever since you mentioned that Eunhee had a son your age and that the maid used to work at her house, an alarm went off in my head.',
+    time: 'Tuesday, 19:43',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26h',
+    sender: 'me',
+    text: 'Sure, it could have been anything or just a coincidence, but something inside me kept telling me that was it.',
+    time: 'Tuesday, 19:43',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26i',
+    sender: 'me',
+    text: 'Up until then, I was torn between Siwoo and Jaehyuk. When you called me, my suspicions grew even stronger, so I followed you. I was almost sure Siwoo was involved too or that the two of them were acting together somehow.',
+    time: 'Tuesday, 19:44',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-26j',
+    sender: 'them',
+    text: "Why didn't you ever suspect other people in town?",
+    time: 'Tuesday, 19:44',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-wh-ch14-26k',
+    sender: 'me',
+    text: 'I did suspect others, especially Hyunjoon. He was always super nervous and kept disappearing.',
+    time: 'Tuesday, 19:44',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26l',
+    sender: 'me',
+    text: 'But then I started looking for motives behind the killings, and everything began to connect.',
+    time: 'Tuesday, 19:44',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26m',
+    sender: 'me',
+    text: "In Minseok's statement, he said the killer put on a whole act pretending to be the original killer. And then there was Eunhee's case.",
+    time: 'Tuesday, 19:44',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26n',
+    sender: 'me',
+    text: "The killer was picking random victims, sure, but Kwanghee was definitely targeted out of revenge. Trying to break into Kyu's house again only reinforced that, it was personal, tied to revenge.",
+    time: 'Tuesday, 19:45',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26o',
+    sender: 'me',
+    text: 'That meant it had to be linked to the past. That very same night, Minseok told me everything that happened to Suhwan in the night he was arrested.',
+    time: 'Tuesday, 19:45',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26p',
+    sender: 'me',
+    text: "Then, that day at Wooje's house, I realized the only reason the Bunny would kill police officers right in the middle of the road yet let Suhwan escape alive was because he was trying to protect him.",
+    time: 'Tuesday, 19:45',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26q',
+    sender: 'me',
+    text: "I'd already seen some weird posts from Suhwan about his birth certificate, so I started piecing together that he might be your brother.",
+    time: 'Tuesday, 19:45',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26r',
+    sender: 'me',
+    text: "I couldn't accuse anyone outright yet, but if the Bunny was trying to protect Suhwan, and the Bunny was someone linked to the original killer's past and around your age, it could only be one of the two—most likely Jaehyuk.",
+    time: 'Tuesday, 19:45',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26s',
+    sender: 'me',
+    text: "After that, Eunhee's husband confirmed everything, so I had my certainty.",
+    time: 'Tuesday, 19:45',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26t',
+    sender: 'me',
+    text: "I didn't want to just call the police right away because we didn't know where he was and Kyu was already missing. I needed to catch him in a way that kept people safe, and I knew the police wouldn't handle it that way.",
+    time: 'Tuesday, 19:46',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-26u',
+    sender: 'them',
+    text: 'Whoa... hearing it all laid out like that gives me chills.',
+    time: 'Tuesday, 19:46',
+    delayMs: 1950,
+  },
+  {
+    id: 'wh-sh-ch14-26v',
+    sender: 'them',
+    text: 'You really pieced the whole thing together quietly while the rest of us were completely in the dark.',
+    time: 'Tuesday, 19:46',
+    delayMs: 2150,
+  },
+  {
+    id: 'wh-sh-ch14-26w',
+    sender: 'them',
+    text: 'And honestly, thank you for handling it the way you did. If the police had rushed in blind, Me and Hyukkyu might not have made it out.',
+    time: 'Tuesday, 19:46',
+    delayMs: 2450,
+  },
+  {
+    id: 'sh-wh-ch14-26x',
+    sender: 'me',
+    text: 'I just did what needed to be done.',
+    time: 'Tuesday, 19:46',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26y',
+    sender: 'me',
+    text: 'Honestly, the local police were heavily suspicious of Jinseong and Dohyeon the entire time. They kept trying to pin the whole thing on them from the start.',
+    time: 'Tuesday, 19:46',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch14-26z',
+    sender: 'me',
+    text: "I never bought it, though. Looking at the timeline and how personal the attacks were, they had zero motive to do any of this.",
+    time: 'Tuesday, 19:46',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-26za',
+    sender: 'them',
+    text: 'Yeah, it never made sense when people started pointing fingers at them.',
+    time: 'Tuesday, 19:46',
+    delayMs: 1850,
+  },
+  {
+    id: 'wh-sh-ch14-26zb',
+    sender: 'them',
+    text: "I'm just glad you were the one investigating this, Sanghyeok. Nobody else would've looked past the surface like that.",
+    time: 'Tuesday, 19:46',
+    delayMs: 2250,
+  },
+  {
     id: 'wh-sh-ch14-27',
     sender: 'them',
     text: "I never would've imagined... He was always such a quiet, calm person.",
-    time: 'Tuesday, 19:42',
+    time: 'Tuesday, 19:47',
     delayMs: 2000,
   },
   {
     id: 'sh-wh-ch14-28',
     sender: 'me',
     text: "Yeah... He went through a lot. But he's cooperating now, and he's going to pay for everything he did.",
-    time: 'Tuesday, 19:42',
+    time: 'Tuesday, 19:47',
     read: true,
   },
   {
     id: 'wh-sh-ch14-29',
     sender: 'them',
     text: 'Siwoo told me the truth about what happened back then...',
-    time: 'Tuesday, 19:43',
+    time: 'Tuesday, 19:47',
     delayMs: 1850,
   },
   {
     id: 'wh-sh-ch14-30',
     sender: 'them',
     text: 'And it was exactly what you thought, Sanghyeok.',
-    time: 'Tuesday, 19:43',
+    time: 'Tuesday, 19:47',
     delayMs: 1650,
   },
   {
     id: 'wh-sh-ch14-31',
     sender: 'them',
     text: 'Dohyeon was just trying to help him get some money... Kwanghee disappeared before paying Siwoo, so Dohyeon went after him to demand what was owed, but he never came back.',
-    time: 'Tuesday, 19:44',
+    time: 'Tuesday, 19:47',
     delayMs: 2700,
   },
   {
     id: 'wh-sh-ch14-32',
     sender: 'them',
     text: 'Siwoo said he feels so guilty about everything...',
-    time: 'Tuesday, 19:44',
+    time: 'Tuesday, 19:47',
     delayMs: 1650,
   },
   {
     id: 'wh-sh-ch14-33',
     sender: 'them',
     text: "And he's furious at Jaehyuk. He used to help Jaehyuk out whenever he needed it... he can't process how Jaehyuk could do all of this to everyone.",
-    time: 'Tuesday, 19:45',
+    time: 'Tuesday, 19:47',
     delayMs: 2550,
   },
   {
     id: 'sh-wh-ch14-34',
     sender: 'me',
     text: "Tell Siwoo not to carry that guilt. Nobody could have predicted the depth of Jaehyuk's dark side, least of all the people who were kindest to him.",
-    time: 'Tuesday, 19:45',
+    time: 'Tuesday, 19:47',
     read: true,
   },
   {
     id: 'sh-wh-ch14-35',
     sender: 'me',
     text: "It wasn't Siwoo's fault, and it wasn't Dohyeon's either. They were just looking out for each other.",
-    time: 'Tuesday, 19:46',
+    time: 'Tuesday, 19:47',
     read: true,
   },
   {
     id: 'wh-sh-ch14-36',
     sender: 'them',
     text: "I'll tell him... thank you, Sanghyeok.",
-    time: 'Tuesday, 19:46',
+    time: 'Tuesday, 19:48',
     delayMs: 1600,
   },
   {
     id: 'wh-sh-ch14-37',
     sender: 'them',
     text: 'Hey, can I come over and help you pack your things?',
-    time: 'Tuesday, 19:47',
+    time: 'Tuesday, 19:48',
     delayMs: 1750,
   },
   {
     id: 'wh-sh-ch14-38',
     sender: 'them',
     text: "I really need to distract myself for a few hours... if I sit here doing nothing, I know I'm just going to start crying again.",
-    time: 'Tuesday, 19:47',
+    time: 'Tuesday, 19:48',
     delayMs: 2450,
   },
   {
@@ -7432,15 +7756,2104 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH14_JOURNAL_AFTER_WANGHO_EVENING_ADDENDUM =
-  "19:48 Update: After Suhwan and Hyunjun both reached out, I checked in on Wangho before leaving Gyeong-gwan. Geumjae is thinking about studying abroad, Suhwan is staying with Wooje while his house remains sealed, and Siwoo finally told Wangho how Dohyeon had only been trying to help him recover what Kwanghee owed. Wangho asked to come over and help me pack so he wouldn't sit alone with everything.";
+  "19:48 Update: After Suhwan and Hyunjoon both reached out, I checked in on Wangho before leaving Gyeong-gwan. Geumjae is thinking about studying abroad, Suhwan is staying with Wooje while his house remains sealed, and Siwoo finally told Wangho how Dohyeon had only been trying to help him recover what Kwanghee owed. Wangho asked to come over and help me pack so he wouldn't sit alone with everything.";
 
 export const CH15_JOURNAL_ENTRY: JournalEntry = {
   id: 'j15',
   title: 'Day 15 — Twenty-Five Days Later',
   date: 'Saturday, Nov 28',
   mood: 'Quiet · Settling In',
-  body: '10:00 — Saturday, November 28. Twenty-five days have passed since I packed up in Gyeong-gwan and returned to Seoul. Wangho finally left that old house behind and moved into a brighter place with Suhwan slowly settling in beside him, Geumjae got his visa ready to study abroad, and back on campus Minseok, Hyunjun, Jihoon, and Mingyu are preparing to cross the graduation stage next week—remembering the friends who never got to stand beside them. Even Kiin is back to writing about bakery cream buns and crosswalk timers. After everything we lived through, watching them step into ordinary life again feels like the real closure.',
+  body: '10:00 — Saturday, November 28. Twenty-five days have passed since I packed up in Gyeong-gwan and returned to Seoul. Wangho finally left that old house behind and moved into a brighter place with Suhwan slowly settling in beside him, Geumjae got his visa ready to study abroad, and back on campus Minseok, Hyunjoon, Jihoon, and Mingyu are preparing to cross the graduation stage next week—remembering the friends who never got to stand beside them. Even Kiin is back to writing about bakery cream buns and crosswalk timers. After everything we lived through, watching them step into ordinary life again feels like the real closure.',
 };
+
+export const CH15_WANGHO_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-wh-ch15-1',
+    sender: 'me',
+    text: 'Hellooooo',
+    time: 'Saturday, 10:15',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-2',
+    sender: 'me',
+    text: "How's the move going? And how are things with Suhwan and the rest of the guys?",
+    time: 'Saturday, 10:15',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-3',
+    sender: 'them',
+    text: 'I was actually just thinking about you.',
+    time: 'Saturday, 10:16',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1700,
+  },
+  {
+    id: 'wh-sh-ch15-4',
+    sender: 'them',
+    text: 'It was good! Getting out of Gyeong-gwan really was the right decision... the air feels a lot lighter here.',
+    time: 'Saturday, 10:16',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2250,
+  },
+  {
+    id: 'wh-sh-ch15-5',
+    sender: 'them',
+    text: "Suhwan actually found a job in this new town. It's something he really enjoys doing, though I'm still trying to nudge him to go back to university eventually.",
+    time: 'Saturday, 10:17',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2600,
+  },
+  {
+    id: 'wh-sh-ch15-6',
+    sender: 'them',
+    text: "He told me he just wants to take some time off for now, which I completely understand after everything. I still catch him crying at night sometimes and it breaks my heart. At first he didnt allow me in, but he's slowly trusting me more...",
+    time: 'Saturday, 10:17',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2200,
+  },
+  {
+    id: 'wh-sh-ch15-7',
+    sender: 'them',
+    text: 'Actually, Suhwan even mentioned wanting to talk to you again soon.',
+    time: 'Saturday, 10:18',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1900,
+  },
+  {
+    id: 'sh-wh-ch15-8',
+    sender: 'me',
+    text: 'You can tell him he can text or call me whenever he wants, Wangho. My door is always open for him.',
+    time: 'Saturday, 10:18',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-9',
+    sender: 'them',
+    text: 'I think he wants to ask about Jaehyuk...',
+    time: 'Saturday, 10:19',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1750,
+  },
+  {
+    id: 'sh-wh-ch15-10',
+    sender: 'me',
+    text: "That's completely fine. If he needs answers or just needs to talk through it, I'll be here.",
+    time: 'Saturday, 10:19',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-11',
+    sender: 'them',
+    text: 'I get worried about him, you know?',
+    time: 'Saturday, 10:20',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1650,
+  },
+  {
+    id: 'wh-sh-ch15-12',
+    sender: 'them',
+    text: 'I know Jaehyuk raised him all those years... I know I can never replace Jaehyuk or make up for the time we lost.',
+    time: 'Saturday, 10:20',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2450,
+  },
+  {
+    id: 'wh-sh-ch15-13',
+    sender: 'them',
+    text: 'I just want to protect him now.',
+    time: 'Saturday, 10:20',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1550,
+  },
+  {
+    id: 'sh-wh-ch15-14',
+    sender: 'me',
+    text: "You're already doing an amazing job protecting him, Wangho.",
+    time: 'Saturday, 10:21',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-15',
+    sender: 'me',
+    text: "You don't need to erase the past to be a good brother today.",
+    time: 'Saturday, 10:21',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-16',
+    sender: 'them',
+    text: 'And Siwoo is doing okay now too. He\'s balancing work and studying again.',
+    time: 'Saturday, 10:22',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2050,
+  },
+  {
+    id: 'wh-sh-ch15-17',
+    sender: 'them',
+    text: "Even if it doesn't always look like it, he's really hard-working. He originally started university at the same time I did, but had to pause because of money issues that forced him into full-time work. I'm just glad he's finally able to rebuild his balance.",
+    time: 'Saturday, 10:22',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 3000,
+  },
+  {
+    id: 'wh-sh-ch15-18',
+    sender: 'them',
+    text: 'As for the others... Wooje is still in university and will graduate next year. But Jihoon and Mingyu are probably going to stay in town since they found jobs nearby.',
+    time: 'Saturday, 10:23',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2650,
+  },
+  {
+    id: 'wh-sh-ch15-19',
+    sender: 'them',
+    text: "I'm honestly a bit worried about Wooje being left all alone for his final year...",
+    time: 'Saturday, 10:23',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2000,
+  },
+  {
+    id: 'sh-wh-ch15-20',
+    sender: 'me',
+    text: "I'm really glad to hear everyone is finding their footing, even Wooje, he's strong, but I know why you worry.",
+    time: 'Saturday, 10:24',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-21',
+    sender: 'them',
+    text: 'Yeah... I guess.',
+    time: 'Saturday, 10:24',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1450,
+  },
+  {
+    id: 'wh-sh-ch15-22',
+    sender: 'them',
+    text: 'Honestly, hyung... I really miss you.',
+    time: 'Saturday, 10:25',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1850,
+  },
+  {
+    id: 'wh-sh-ch15-23',
+    sender: 'them',
+    text: 'Do you think you could come stay over for a few days?',
+    time: 'Saturday, 10:25',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-wh-ch15-24',
+    sender: 'me',
+    text: "I'd love that, I've missed you too.",
+    time: 'Saturday, 10:26',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-25',
+    sender: 'me',
+    text: "I just need to make sure I'm back in town later for Minseok's graduation.",
+    time: 'Saturday, 10:26',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-26',
+    sender: 'them',
+    text: "Oh, I'm definitely planning on going to their graduation too! We can go together.",
+    time: 'Saturday, 10:26',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2100,
+  },
+  {
+    id: 'sh-wh-ch15-27',
+    sender: 'me',
+    text: "I can't think of anyone I'd rather have by my side.",
+    time: 'Saturday, 10:27',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-28',
+    sender: 'me',
+    text: "In fact, I've been counting down the days just to see you again.",
+    time: 'Saturday, 10:27',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-29',
+    sender: 'them',
+    text: 'You really know how to make my heart race, you know that?',
+    time: 'Saturday, 10:27',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1950,
+  },
+  {
+    id: 'wh-sh-ch15-30',
+    sender: 'them',
+    text: "Every time my phone buzzes, I secretly hope it's you.",
+    time: 'Saturday, 10:28',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-wh-ch15-31',
+    sender: 'me',
+    text: 'I feel that too, all the time. I will pack my bags.',
+    time: 'Saturday, 10:28',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-32',
+    sender: 'them',
+    text: "You can't come fast enough...",
+    time: 'Saturday, 10:28',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1650,
+  },
+  {
+    id: 'wh-sh-ch15-33',
+    sender: 'them',
+    text: "I'll make sure the guest room is ready... though, to be honest, you don't really have to sleep in the guest room if you don't want to.",
+    time: 'Saturday, 10:29',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2450,
+  },
+  {
+    id: 'sh-wh-ch15-34',
+    sender: 'me',
+    text: "I was hoping you'd say that.",
+    time: 'Saturday, 10:29',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-35',
+    sender: 'them',
+    text: "I'll be waiting for you.",
+    time: 'Saturday, 10:29',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1650,
+  },
+  {
+    id: 'wh-sh-ch15-36',
+    sender: 'them',
+    text: 'You still owe me a date tho… ',
+    time: 'Saturday, 10:30',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1750,
+  },
+  {
+    id: 'sh-wh-ch15-37',
+    sender: 'me',
+    text: "I haven't forgotten.",
+    time: 'Saturday, 10:30',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-38',
+    sender: 'me',
+    text: 'Wherever you are is where I want to keep coming back to.',
+    time: 'Saturday, 10:30',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-39',
+    sender: 'me',
+    text: "So take your time picking out that date. I'm all yours.",
+    time: 'Saturday, 10:31',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+];
+
+export const CH15_JAEHYUK_TRIAL_PDF_PAGES = [
+  {
+    id: 'ch15-jaehyuk-trial-pdf',
+    label: 'Page 1',
+    fileName: 'Preliminary_Judicial_Summary_Park_Jaehyuk.pdf',
+    imageUrl:
+      resolveAssetUrl('/assets/aistudio/image_dd297548.png') ??
+      '/assets/aistudio/image_dd297548.png',
+  },
+];
+
+export const CH15_SUHWAN_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'suh-sh-ch15-open-1',
+    sender: 'them',
+    text: "Hello, Detective Lee. I hope I'm not bothering you at a bad time.",
+    time: 'Saturday, 19:15',
+    dateLabel: 'Saturday, Nov 28',
+  },
+  {
+    id: 'suh-sh-ch15-open-2',
+    sender: 'them',
+    text: "Wangho told me I could text you whenever I needed to... I hope it's okay that I'm reaching out.",
+    time: 'Saturday, 19:15',
+    dateLabel: 'Saturday, Nov 28',
+  },
+];
+
+export const CH15_SUHWAN_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-suh-ch15-3',
+    sender: 'me',
+    text: 'Hi Suhwan. How are you doing today?',
+    time: 'Saturday, 19:16',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch15-4',
+    sender: 'them',
+    text: "I'm... holding up, thank you. I just wanted to ask if you have any news about Jaehyuk.",
+    time: 'Saturday, 19:16',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2100,
+  },
+  {
+    id: 'suh-sh-ch15-5',
+    sender: 'them',
+    text: "Do you know when I'll be able to see him?",
+    time: 'Saturday, 19:17',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1700,
+  },
+  {
+    id: 'suh-sh-ch15-6',
+    sender: 'them',
+    text: "It's not that I've forgiven him for what he did... I haven't. But I can't just pretend he never existed and forget about him either.",
+    time: 'Saturday, 19:17',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2550,
+  },
+  {
+    id: 'suh-sh-ch15-7',
+    sender: 'them',
+    text: "I just want to sit down and talk to him calmly. Even if it's for the last time.",
+    time: 'Saturday, 19:18',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2050,
+  },
+  {
+    id: 'suh-sh-ch15-8',
+    sender: 'them',
+    text: "When he was at the hospital in Gyeong-gwan, the guards wouldn't let me anywhere near his room. And then they transferred him to the capital, and since then I haven't heard a single word.",
+    time: 'Saturday, 19:18',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2850,
+  },
+  {
+    id: 'suh-sh-ch15-9',
+    sender: 'them',
+    text: "You're really my only hope.",
+    time: 'Saturday, 19:19',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1550,
+  },
+  {
+    id: 'suh-sh-ch15-10',
+    sender: 'them',
+    text: "The authorities won't tell me anything... they act like I'm not 'real family' just because of what came out, as if I didn't spend my entire life growing up with him.",
+    time: 'Saturday, 19:19',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2700,
+  },
+  {
+    id: 'sh-suh-ch15-11',
+    sender: 'me',
+    text: "Right now he's under formal investigation and strict visitation restrictions while the prosecutor's office prepares the trial filings.",
+    time: 'Saturday, 19:20',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-12',
+    sender: 'me',
+    text: "Because of the open case status, standard visitations aren't open to the public yet, but I can speak with the magistrate handling his custody file.",
+    time: 'Saturday, 19:20',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-13',
+    sender: 'me',
+    text: "I'll submit an official request for a supervised visitation for you. Give me a couple of days to pull the strings, and I'll make sure you get your chance to speak with him.",
+    time: 'Saturday, 19:21',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch15-14',
+    sender: 'them',
+    text: 'Thank you so much... Really. That means the world to me.',
+    time: 'Saturday, 19:21',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1950,
+  },
+  {
+    id: 'suh-sh-ch15-15',
+    sender: 'them',
+    text: "Do you know anything about what his sentence might be, or where he's going to be kept?",
+    time: 'Saturday, 19:22',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2150,
+  },
+  {
+    id: 'sh-suh-ch15-16',
+    sender: 'me',
+    text: 'Nothing is 100% final yet, legal proceedings like this take a lot of time.',
+    time: 'Saturday, 19:22',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-17',
+    sender: 'me',
+    text: "However, I can send you a copy of the preliminary trial and evaluation document that was just filed. It summarizes the charges, his mental evaluation, and the court's direction.",
+    time: 'Saturday, 19:23',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-18',
+    sender: 'me',
+    text: '',
+    time: 'Saturday, 19:23',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+    pdfAttachment: {
+      id: 'ch15-jaehyuk-trial-pdf',
+      title: 'Preliminary Judicial Summary - State v. Park Jaehyuk',
+      subtitle: 'Seoul Central District Court · Tap to view & zoom',
+    },
+  },
+  {
+    id: 'suh-sh-ch15-19',
+    sender: 'them',
+    text: "I don't really understand what most of it means.",
+    time: 'Saturday, 19:24',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2250,
+  },
+  {
+    id: 'sh-suh-ch15-20',
+    sender: 'me',
+    text: 'First, the court formally found him guilty of the crimes, including the 19 murders, the arson, the kidnappings, and altering police evidence.',
+    time: 'Saturday, 19:24',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-21',
+    sender: 'me',
+    text: 'Second, regarding his state of mind: the psychological evaluations at the National Forensic Hospital proved that your grandmother systematically drugged, manipulated, and conditioned him his entire life.',
+    time: 'Saturday, 19:25',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-22',
+    sender: 'me',
+    text: "Because of that extreme mental abuse, the court recognized 'diminished capacity.' That means they acknowledge his ability to make his own free choices was heavily impaired.",
+    time: 'Saturday, 19:25',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-23',
+    sender: 'me',
+    text: 'Because of this, instead of a standard prison, he will be placed in a specialized medical correctional facility where he will receive mandatory, high-security psychiatric treatment alongside his sentence.',
+    time: 'Saturday, 19:26',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-24',
+    sender: 'me',
+    text: "Lastly, regarding the sentence length: the court noted that he confessed fully and helped us solve everything, showing real remorse. But because 19 people lost their lives, the law doesn't allow for a short or reduced fixed sentence.",
+    time: 'Saturday, 19:26',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-25',
+    sender: 'me',
+    text: 'In short... he will be spending the rest of his life away in a secure psychiatric medical facility receiving care, rather than a normal prison cell.',
+    time: 'Saturday, 19:27',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch15-26',
+    sender: 'them',
+    text: 'I see...',
+    time: 'Saturday, 19:27',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1650,
+  },
+  {
+    id: 'suh-sh-ch15-27',
+    sender: 'them',
+    text: "Knowing he'll be in a medical facility and that they acknowledged what she did to him... it brings a strange kind of relief, even if it's still heavy.",
+    time: 'Saturday, 19:28',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2550,
+  },
+  {
+    id: 'suh-sh-ch15-28',
+    sender: 'them',
+    text: 'Thank you for explaining it to me, Sanghyeok.',
+    time: 'Saturday, 19:28',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-suh-ch15-29',
+    sender: 'me',
+    text: "I'm really sorry for everything you had to go through, Suhwan. None of this was fair to you.",
+    time: 'Saturday, 19:29',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch15-30',
+    sender: 'them',
+    text: 'I just... I keep feeling so sorry, too.',
+    time: 'Saturday, 19:29',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1850,
+  },
+  {
+    id: 'suh-sh-ch15-31',
+    sender: 'them',
+    text: "I'm sorry for not noticing anything back then, for not stopping all of this before it even started... I lived in the same house and I didn't see a single sign.",
+    time: 'Saturday, 19:30',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 2650,
+  },
+  {
+    id: 'sh-suh-ch15-32',
+    sender: 'me',
+    text: "Don't blame yourself for that.",
+    time: 'Saturday, 19:30',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-33',
+    sender: 'me',
+    text: 'You were just a child back then, Suhwan. You were a victim of them just as much as anyone else.',
+    time: 'Saturday, 19:31',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-34',
+    sender: 'me',
+    text: "And you're still so young. It was never your job or your responsibility to protect adults from their own monsters.",
+    time: 'Saturday, 19:31',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-35',
+    sender: 'me',
+    text: "You've been given a fresh start now in a new town. Focus on taking care of yourself, lean on Wangho, and try your absolute best to leave this nightmare in the past.",
+    time: 'Saturday, 19:32',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'sh-suh-ch15-36',
+    sender: 'me',
+    text: 'You deserve to actually live your life now.',
+    time: 'Saturday, 19:32',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+  {
+    id: 'suh-sh-ch15-37',
+    sender: 'them',
+    text: "Thank you, Sanghyeok... I'll try. I really will.",
+    time: 'Saturday, 19:33',
+    dateLabel: 'Saturday, Nov 28',
+    delayMs: 1950,
+  },
+  {
+    id: 'sh-suh-ch15-38',
+    sender: 'me',
+    text: 'For whatever you need, me, Wangho and your friends are here...',
+    time: 'Saturday, 19:33',
+    dateLabel: 'Saturday, Nov 28',
+    read: true,
+  },
+];
+
+export const CH15_MINSEOK_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'ms-sh-ch15-open-1',
+    sender: 'them',
+    text: 'Hyung!! Guess what day it is today 🎓✨',
+    time: 'Saturday, 08:30',
+    dateLabel: 'Saturday, Dec 12',
+  },
+];
+
+export const CH15_MINSEOK_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-ms-ch15-2',
+    sender: 'me',
+    text: 'Congratulations, Minseok. I already have my suit ready.',
+    time: 'Saturday, 08:31',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-3',
+    sender: 'them',
+    text: 'You really are coming, right? Wangho hyung told me yesterday that you two were heading over together!',
+    time: 'Saturday, 08:31',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-ms-ch15-4',
+    sender: 'me',
+    text: "Wouldn't miss it for the world. We're actually already on the city, Wangho wanted to visit someone first.",
+    time: 'Saturday, 08:32',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-5',
+    sender: 'them',
+    text: "I'm so glad... honestly, a few months ago I didn't even know if I'd make it to graduation.",
+    time: 'Saturday, 08:32',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1950,
+  },
+  {
+    id: 'ms-sh-ch15-6',
+    sender: 'them',
+    text: 'Hyunjoon is right next to me panicking because his tie is crooked lol. Tell Wangho hyung that Wooje already saved seats in the front row!',
+    time: 'Saturday, 08:33',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 2250,
+  },
+  {
+    id: 'sh-ms-ch15-7',
+    sender: 'me',
+    text: 'Will do. Enjoy your morning, Minseok 😄😄😄😄',
+    time: 'Saturday, 08:34',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-8',
+    sender: 'them',
+    text: 'See you soon, hyung! I want actual nice pictures today.',
+    time: 'Saturday, 08:35',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1800,
+  },
+];
+
+export const CH15_GRAD_BACKGROUND_IMAGE =
+  '/assets/aistudio/image_c4aa35ad.png';
+
+export const CH15_GRAD_SUBTITLES: BlackScreenSubtitleBeat[] = [
+  {
+    id: 'ch15-grad-1',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'The auditorium was loud, bright, and packed with proud families.',
+  },
+  {
+    id: 'ch15-grad-2',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'When the ceremony finally let out into the sunlit courtyard, the group immediately scattered into clusters of hugs, flower bouquets, and endless photos.',
+  },
+  {
+    id: 'ch15-grad-3',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Taking advantage of a moment when Wangho was pulled aside by Jihoon and Siwoo to take a group picture, Suhwan stepped up beside Sanghyeok. He looked cleaner, healthier, though his hands were tucked tightly into his jacket pockets.',
+  },
+  {
+    id: 'ch15-grad-4',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Hyung,"',
+  },
+  {
+    id: 'ch15-grad-4b',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: "Suhwan said quietly, keeping his voice low so it wouldn't carry over the chatter.",
+  },
+  {
+    id: 'ch15-grad-4c',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Thanks for coming today."',
+  },
+  {
+    id: 'ch15-grad-5',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Of course,"',
+  },
+  {
+    id: 'ch15-grad-5b',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Sanghyeok replied, turning his attention fully to him.',
+  },
+  {
+    id: 'ch15-grad-5c',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"How are you holding up, Suhwan?"',
+  },
+  {
+    id: 'ch15-grad-6',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Suhwan glanced over his shoulder toward Wangho, making sure his brother was still distracted by the camera flashes, before looking back at Sanghyeok.',
+  },
+  {
+    id: 'ch15-grad-7',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Did... did the magistrate get back to you yet? About the visitation?"',
+  },
+  {
+    id: 'ch15-grad-8',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Sanghyeok nodded subtly.',
+  },
+  {
+    id: 'ch15-grad-9',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"They approved it for day 23."',
+  },
+  {
+    id: 'ch15-grad-10',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Suhwan let out a slow, shaky breath, his shoulders dropping as relief and dread seemed to hit him at the exact same time. He stared down at his shoes for a beat before looking back up.',
+  },
+  {
+    id: 'ch15-grad-11',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"I know this is a huge favor to ask, hyung, especially after everything you\'ve already done,"',
+  },
+  {
+    id: 'ch15-grad-11b',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Suhwan began, rushing his words slightly.',
+  },
+  {
+    id: 'ch15-grad-11c',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Buses to the capital take forever, and if I disappear for a whole day, Wangho is going to ask where I\'m going. Could you... maybe give me a ride there and back? Just for the visit?"',
+  },
+  {
+    id: 'ch15-grad-12',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: "Sanghyeok studied the younger boy's face.",
+  },
+  {
+    id: 'ch15-grad-13',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"You haven\'t told him yet?"',
+  },
+  {
+    id: 'ch15-grad-14',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"I don\'t know what to tell him... He\'s been trying so hard to protect me and give me a normal life."',
+  },
+  {
+    id: 'ch15-grad-15',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"If I tell him I\'m going to visit Jaehyuk, he\'s either going to be hurt, or furious, or try to stop me. I just... I need to do this on my own first. Once I get closure, I\'ll figure out how to explain it to him."',
+  },
+  {
+    id: 'ch15-grad-16',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: "Sanghyeok was silent for a moment, glancing over at Wangho, who was laughing at something the others had just said, before looking back at Suhwan. He understood Wangho's protective instincts, just as he understood Suhwan's need.",
+  },
+  {
+    id: 'ch15-grad-17',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Alright,"',
+  },
+  {
+    id: 'ch15-grad-17b',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Sanghyeok said.',
+  },
+  {
+    id: 'ch15-grad-17c',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"I\'ll pick you up early and I\'ll have you back before dinner."',
+  },
+  {
+    id: 'ch15-grad-18',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: "Suhwan's eyes widened slightly.",
+  },
+  {
+    id: 'ch15-grad-19',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Really? Thank you, hyung. Seriously, thank you."',
+  },
+  {
+    id: 'ch15-grad-20',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"It\'s okay,"',
+  },
+  {
+    id: 'ch15-grad-20b',
+    kind: 'narration',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: 'Sanghyeok said, giving him a brief, reassuring nod just as Wangho turned around and started walking back toward them, holding up his phone to show off the photos.',
+  },
+  {
+    id: 'ch15-grad-20c',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_GRAD_BACKGROUND_IMAGE,
+    text: '"Just enjoy today first."',
+  },
+];
+
+export const CH15_GRAD_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch15-graduation') ?? {
+    id: 'narration-ch15-graduation',
+    chapter: 15,
+    title: 'Graduation Courtyard — Suhwan’s Request',
+    location: 'Gyeong-gwan University · Courtyard',
+    dateTime: 'Sat, Dec 12 · 17:00',
+    summary:
+      'Outside the loud graduation auditorium, Suhwan quietly asks Sanghyeok about the approved day 23 visitation and asks for a ride to the capital before Wangho notices—and Sanghyeok agrees.',
+    beats: CH15_GRAD_SUBTITLES,
+  };
+
+export const CH15_MINSEOK_NIGHT_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'ms-sh-ch15-night-open-1',
+    sender: 'them',
+    text: 'Hyuuung',
+    time: 'Saturday, 22:00',
+    dateLabel: 'Saturday, Dec 12',
+  },
+  {
+    id: 'ms-sh-ch15-night-open-2',
+    sender: 'them',
+    text: 'Send me the photos you took!',
+    time: 'Saturday, 22:00',
+    dateLabel: 'Saturday, Dec 12',
+  },
+];
+
+export const CH15_MINSEOK_NIGHT_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-ms-ch15-night-1',
+    sender: 'me',
+    text: '',
+    imageUrls: [
+      resolveAssetUrl('/assets/aistudio/image_68782242.png') ??
+        '/assets/aistudio/image_68782242.png',
+      resolveAssetUrl('/assets/aistudio/image__2__e6935056.png') ??
+        '/assets/aistudio/image__2__e6935056.png',
+      resolveAssetUrl('/assets/aistudio/image__1__eef5fac2.png') ??
+        '/assets/aistudio/image__1__eef5fac2.png',
+    ],
+    blurredPhotoLabel: '+14 photos',
+    time: 'Saturday, 22:01',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-2',
+    sender: 'them',
+    text: 'OH MY GOD HAHAHAHAHAHA',
+    time: 'Saturday, 22:02',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1650,
+  },
+  {
+    id: 'ms-sh-ch15-night-3',
+    sender: 'them',
+    text: 'HELP...',
+    time: 'Saturday, 22:02',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1100,
+  },
+  {
+    id: 'ms-sh-ch15-night-4',
+    sender: 'them',
+    text: '😭',
+    time: 'Saturday, 22:02',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-ms-ch15-night-5',
+    sender: 'me',
+    text: 'Did you like them?',
+    time: 'Saturday, 22:03',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-6',
+    sender: 'them',
+    text: 'Some of them lol',
+    time: 'Saturday, 22:03',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1450,
+  },
+  {
+    id: 'ms-sh-ch15-night-7',
+    sender: 'them',
+    text: 'The group one at the table is actually really good though. Everyone looks so happy.',
+    time: 'Saturday, 22:03',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1950,
+  },
+  {
+    id: 'ms-sh-ch15-night-8',
+    sender: 'them',
+    text: "Dinner was really nice, wasn't it?",
+    time: 'Saturday, 22:04',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1550,
+  },
+  {
+    id: 'sh-ms-ch15-night-9',
+    sender: 'me',
+    text: "Yeah, it's good to see all of you happy.",
+    time: 'Saturday, 22:04',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'sh-ms-ch15-night-10',
+    sender: 'me',
+    text: "Have you decided what you're going to do next year, Minseok?",
+    time: 'Saturday, 22:04',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-11',
+    sender: 'them',
+    text: 'Hmmm',
+    time: 'Saturday, 22:05',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1350,
+  },
+  {
+    id: 'ms-sh-ch15-night-12',
+    sender: 'them',
+    text: "I think I'm going to stay here",
+    time: 'Saturday, 22:05',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1550,
+  },
+  {
+    id: 'ms-sh-ch15-night-13',
+    sender: 'them',
+    text: "With Kyu and Jihoon hyung... and with Wooje too, I can't just leave them all alone.",
+    time: 'Saturday, 22:05',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 2100,
+  },
+  {
+    id: 'ms-sh-ch15-night-14',
+    sender: 'them',
+    text: "And if I can't find a job in my field right away, I can just work at the convenience store, it's no big deal because I love it there.",
+    time: 'Saturday, 22:06',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 2350,
+  },
+  {
+    id: 'sh-ms-ch15-night-15',
+    sender: 'me',
+    text: 'Haha, cute.',
+    time: 'Saturday, 22:06',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-16',
+    sender: 'them',
+    text: 'Me?',
+    time: 'Saturday, 22:06',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1250,
+  },
+  {
+    id: 'sh-ms-ch15-night-17',
+    sender: 'me',
+    text: 'Well, you do have a criminal investigation on your resume now.',
+    time: 'Saturday, 22:07',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-18',
+    sender: 'them',
+    text: "That's true... but I don't want to deal with any of that stuff anymore, hyung. I'll leave that to you.",
+    time: 'Saturday, 22:07',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 2200,
+  },
+  {
+    id: 'sh-ms-ch15-night-19',
+    sender: 'me',
+    text: 'Good. Stay out of trouble.',
+    time: 'Saturday, 22:08',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'sh-ms-ch15-night-20',
+    sender: 'me',
+    text: "Just don't disappear.",
+    time: 'Saturday, 22:08',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-21',
+    sender: 'them',
+    text: "I won't.",
+    time: 'Saturday, 22:09',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1350,
+  },
+  {
+    id: 'ms-sh-ch15-night-22',
+    sender: 'them',
+    text: "Even if I tried, I don't think I could lol.",
+    time: 'Saturday, 22:09',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1700,
+  },
+  {
+    id: 'ms-sh-ch15-night-23',
+    sender: 'them',
+    text: "We're definitely still going to see each other a lot.",
+    time: 'Saturday, 22:09',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1750,
+  },
+  {
+    id: 'ms-sh-ch15-night-24',
+    sender: 'them',
+    text: 'Right?',
+    time: 'Saturday, 22:09',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1150,
+  },
+  {
+    id: 'sh-ms-ch15-night-25',
+    sender: 'me',
+    text: "Definitely. You're stuck with me now.",
+    time: 'Saturday, 22:10',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-26',
+    sender: 'them',
+    text: 'YOU ARE',
+    time: 'Saturday, 22:10',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1300,
+  },
+  {
+    id: 'sh-ms-ch15-night-27',
+    sender: 'me',
+    text: 'Through thick and thin, Minseok.',
+    time: 'Saturday, 22:11',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'ms-sh-ch15-night-28',
+    sender: 'them',
+    text: 'Through thick and thin.',
+    time: 'Saturday, 22:11',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1650,
+  },
+];
+
+export const CH15_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-hj-ch15-1',
+    sender: 'me',
+    text: 'Congratulations again on graduating today, Hyunjoon.',
+    time: 'Saturday, 22:15',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch15-2',
+    sender: 'them',
+    text: "Thank you, hyung. Honestly, it still doesn't feel completely real.",
+    time: 'Saturday, 22:15',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1750,
+  },
+  {
+    id: 'hj-sh-ch15-3',
+    sender: 'them',
+    text: 'Did you see the reserved spots at the graduation?',
+    time: 'Saturday, 22:16',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1650,
+  },
+  {
+    id: 'sh-hj-ch15-4',
+    sender: 'me',
+    text: 'I saw that. It was really heartfelt, Hyunjoon.',
+    time: 'Saturday, 22:16',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch15-5',
+    sender: 'them',
+    text: "Yeah... everyone actually had the exact same idea. It's good knowing no one is forgetting them.",
+    time: 'Saturday, 22:17',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 2150,
+  },
+  {
+    id: 'hj-sh-ch15-6',
+    sender: 'them',
+    text: 'Wangho hyung came with me to visit Dohyeon earlier, too.',
+    time: 'Saturday, 22:17',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-hj-ch15-7',
+    sender: 'me',
+    text: "I know, he told me. I'm glad you two went together.",
+    time: 'Saturday, 22:18',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'sh-hj-ch15-8',
+    sender: 'me',
+    text: 'You worked hard to get here, Hyunjoon. Congratulations again.',
+    time: 'Saturday, 22:18',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+  {
+    id: 'hj-sh-ch15-9',
+    sender: 'them',
+    text: 'Thank you for everything, hyung. Seriously.',
+    time: 'Saturday, 22:19',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1700,
+  },
+  {
+    id: 'hj-sh-ch15-10',
+    sender: 'them',
+    text: 'See you later... someday.',
+    time: 'Saturday, 22:19',
+    dateLabel: 'Saturday, Dec 12',
+    delayMs: 1450,
+  },
+  {
+    id: 'sh-hj-ch15-11',
+    sender: 'me',
+    text: 'Take care of yourself, Hyunjoon. Until next time.',
+    time: 'Saturday, 22:20',
+    dateLabel: 'Saturday, Dec 12',
+    read: true,
+  },
+];
+
+export const CH15_DEC23_CAR_BACKGROUND_IMAGE =
+  '/assets/aistudio/image_65ce1bad.png';
+
+export const CH15_DEC23_CAR_SUBTITLES: BlackScreenSubtitleBeat[] = [
+  {
+    id: 'ch15-dec23-car-1',
+    kind: 'narration',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: 'Suhwan was sat in the passenger seat, resting his forehead lightly against the cool glass of the window as the distant hills and city outskirts began to slide past.',
+  },
+  {
+    id: 'ch15-dec23-car-2',
+    kind: 'narration',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: 'He had barely spoken since Sanghyeok picked him up, clutching the strap of his jacket with one hand while watching the distance markers count down.',
+  },
+  {
+    id: 'ch15-dec23-car-3',
+    kind: 'narration',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: 'Sanghyeok kept both hands steady on the wheel, glancing over occasionally to check on him without pressing him to talk.',
+  },
+  {
+    id: 'ch15-dec23-car-3b',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: '"Did you get any sleep last night?"',
+  },
+  {
+    id: 'ch15-dec23-car-4',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: '"A little. I kept rehearsing what I wanted to say, and then every time I closed my eyes, my mind just went completely blank."',
+  },
+  {
+    id: 'ch15-dec23-car-5',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: '"You don\'t need a script,"',
+  },
+  {
+    id: 'ch15-dec23-car-5b',
+    kind: 'narration',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: 'Sanghyeok said evenly, keeping his eyes on the road ahead as the skyline of the capital slowly emerged through the mist.',
+  },
+  {
+    id: 'ch15-dec23-car-5c',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: '"Just say whatever you need to say for yourself."',
+  },
+  {
+    id: 'ch15-dec23-car-6',
+    kind: 'dialogue',
+    speaker: 'Lee Sanghyeok',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: '"Whenever you\'re ready to leave, we go straight home."',
+  },
+  {
+    id: 'ch15-dec23-car-7',
+    kind: 'narration',
+    image: CH15_DEC23_CAR_BACKGROUND_IMAGE,
+    text: 'As the concrete walls of the medical facility came into view ahead, Suhwan took one last, deep breath, steadying himself for the final step before finally turning the page.',
+  },
+];
+
+export const CH15_DEC23_CAR_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch15-dec23-car') ?? {
+    id: 'narration-ch15-dec23-car',
+    chapter: 15,
+    title: 'Road to the Capital — Suhwan & Sanghyeok',
+    location: 'Highway to the Capital · Sanghyeok’s Car',
+    dateTime: 'Wed, Dec 23 · 14:00',
+    summary:
+      'On December 23 at 14:00, Sanghyeok drives a quiet, anxious Suhwan along the misty outskirts toward the capital medical facility for Jaehyuk’s visitation.',
+    beats: CH15_DEC23_CAR_SUBTITLES,
+  };
+
+export const CH15_WANGHO_DEC23_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'wh-sh-ch15-dec23-open-1',
+    sender: 'them',
+    text: 'Bae??',
+    time: 'Wednesday, 14:16',
+    dateLabel: 'Wednesday, Dec 23',
+  },
+  {
+    id: 'wh-sh-ch15-dec23-open-2',
+    sender: 'them',
+    text: 'Where are you?',
+    time: 'Wednesday, 14:16',
+    dateLabel: 'Wednesday, Dec 23',
+  },
+];
+
+export const CH15_WANGHO_DEC23_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'sh-wh-ch15-dec23-1',
+    sender: 'me',
+    text: "I'm out running a quick errand with Suhwan right now. Everything's okay.",
+    time: 'Wednesday, 14:17',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-2',
+    sender: 'them',
+    text: 'With Suhwan??',
+    time: 'Wednesday, 14:17',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1450,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-3',
+    sender: 'them',
+    text: 'I woke up and his room was completely empty, I almost had a heart attack',
+    time: 'Wednesday, 14:17',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1950,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-4',
+    sender: 'them',
+    text: 'Where did you two?',
+    time: 'Wednesday, 14:18',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1400,
+  },
+  {
+    id: 'sh-wh-ch15-dec23-5',
+    sender: 'me',
+    text: "Sorry, we left quiet so we wouldn't wake you up.",
+    time: 'Wednesday, 14:18',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-dec23-6',
+    sender: 'me',
+    text: "He had something important he needed to take care of and asked me for a ride. We're already wrapping up and heading back soon.",
+    time: 'Wednesday, 14:19',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-7',
+    sender: 'them',
+    text: 'Wait... did you go to the capital?',
+    time: 'Wednesday, 14:19',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1800,
+  },
+  {
+    id: 'sh-wh-ch15-dec23-8',
+    sender: 'me',
+    text: "I'll let him explain everything to you himself once we get home, okay? He's completely safe, I promise.",
+    time: 'Wednesday, 14:20',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-9',
+    sender: 'them',
+    text: '...',
+    time: 'Wednesday, 14:20',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1400,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-10',
+    sender: 'them',
+    text: 'Alright. I trust you.',
+    time: 'Wednesday, 14:21',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1550,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-11',
+    sender: 'them',
+    text: "Just drive safely and let me know when you're on your way back, okay? I'll buy something good for us to eat when you guys get here.",
+    time: 'Wednesday, 14:21',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 2200,
+  },
+  {
+    id: 'sh-wh-ch15-dec23-12',
+    sender: 'me',
+    text: "We will. It won't take long.",
+    time: 'Wednesday, 14:22',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-13',
+    sender: 'them',
+    text: "Thank you for always looking out for him, Sanghyeok. Honestly... I don't know what we would've done without you.",
+    time: 'Wednesday, 14:22',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 2150,
+  },
+  {
+    id: 'sh-wh-ch15-dec23-14',
+    sender: 'me',
+    text: "You don't ever have to thank me for that.",
+    time: 'Wednesday, 14:23',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'sh-wh-ch15-dec23-15',
+    sender: 'me',
+    text: "He's your family, which means he's important to me too. You've carried everything by yourself for way too long, let me share the weight with you from now on.",
+    time: 'Wednesday, 14:23',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-16',
+    sender: 'them',
+    text: 'Ugh, you really know how to make my heart ache...',
+    time: 'Wednesday, 14:24',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1900,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-17',
+    sender: 'them',
+    text: 'Hurry back, okay? The house feels way too quiet now.',
+    time: 'Wednesday, 14:24',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-wh-ch15-dec23-18',
+    sender: 'me',
+    text: "I'm coming straight back to you. I love you..",
+    time: 'Wednesday, 14:25',
+    dateLabel: 'Wednesday, Dec 23',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch15-dec23-19',
+    sender: 'them',
+    text: 'I love you too, Sanghyeok. So much. Drive safe.',
+    time: 'Wednesday, 14:25',
+    dateLabel: 'Wednesday, Dec 23',
+    delayMs: 1900,
+  },
+];
+
+export const CH15_VISITATION_SUBTITLES: BlackScreenSubtitleBeat[] = [
+  {
+    id: 'ch15-visitation-1',
+    kind: 'narration',
+    text: 'The visitation room was stark and antiseptic, smelling faintly of disinfectant and cold concrete.',
+  },
+  {
+    id: 'ch15-visitation-2',
+    kind: 'narration',
+    text: 'Unlike a standard prison, there was no thick glass wall separating them, only a bolted metal table, two chairs, and a uniformed guard standing quietly near the reinforced door, keeping a respectful distance while maintaining sightlines.',
+  },
+  {
+    id: 'ch15-visitation-3',
+    kind: 'narration',
+    text: 'When the side door clicked open, Suhwan felt his breath hitch.',
+  },
+  {
+    id: 'ch15-visitation-4',
+    kind: 'narration',
+    text: 'Jaehyuk looked thinner, dressed in pale, standard-issue institutional attire, his wrists free of cuffs inside the secure ward. For a second, Suhwan braced himself for the hollow, frantic intensity he had seen in those final hours in Gyeong-gwan.',
+  },
+  {
+    id: 'ch15-visitation-5',
+    kind: 'narration',
+    text: 'Instead, Jaehyuk looked strikingly calm. The familiar, quiet sadness was still etched around his eyes, resting on his features like a permanent shadow, yet the suffocating, erratic turmoil that had once consumed him seemed to have finally burned itself out.',
+  },
+  {
+    id: 'ch15-visitation-6',
+    kind: 'narration',
+    text: 'Jaehyuk stopped briefly when he saw Suhwan sitting at the table.',
+  },
+  {
+    id: 'ch15-visitation-7',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"You came,"',
+  },
+  {
+    id: 'ch15-visitation-7b',
+    kind: 'narration',
+    text: 'Jaehyuk said softly.',
+  },
+  {
+    id: 'ch15-visitation-8',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"I had to,"',
+  },
+  {
+    id: 'ch15-visitation-8b',
+    kind: 'narration',
+    text: 'Suhwan replied, gripping his hands together beneath the table to keep them from shaking.',
+  },
+  {
+    id: 'ch15-visitation-8c',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"You didn\'t think I was just going to let you disappear without saying a word, did you?"',
+  },
+  {
+    id: 'ch15-visitation-9',
+    kind: 'narration',
+    text: 'Jaehyuk looked down at the metal surface between them, a faint, bitter curve touching the corner of his mouth.',
+  },
+  {
+    id: 'ch15-visitation-9b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"I hoped you would. It would have been easier for you."',
+  },
+  {
+    id: 'ch15-visitation-10',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"Nothing about this has been easy, hyung,"',
+  },
+  {
+    id: 'ch15-visitation-10b',
+    kind: 'narration',
+    text: "Suhwan said. He swallowed hard, forcing himself to meet Jaehyuk's gaze.",
+  },
+  {
+    id: 'ch15-visitation-10c',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"I\'m still angry. Every time I close my eyes, I remember everything, all the people you hurt, all the lies. I haven\'t forgiven you. I don\'t even know if I ever can."',
+  },
+  {
+    id: 'ch15-visitation-11',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"You shouldn\'t,"',
+  },
+  {
+    id: 'ch15-visitation-11b',
+    kind: 'narration',
+    text: 'Jaehyuk answered immediately, without hesitation or self-pity.',
+  },
+  {
+    id: 'ch15-visitation-11c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"What I did is unforgivable. Don\'t waste your energy trying to find excuses for me."',
+  },
+  {
+    id: 'ch15-visitation-12',
+    kind: 'narration',
+    text: 'Silence stretched between them for a moment, heavy but strangely unhurried. Suhwan stared at the person who had cooked his meals, patched up his scrapes, and worked endless hours to keep a roof over their heads, the same person who had carried a monster beneath that quiet surface.',
+  },
+  {
+    id: 'ch15-visitation-13',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"Do you... are they treating you okay here?"',
+  },
+  {
+    id: 'ch15-visitation-13b',
+    kind: 'narration',
+    text: 'Suhwan asked quietly.',
+  },
+  {
+    id: 'ch15-visitation-13c',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"The doctors?"',
+  },
+  {
+    id: 'ch15-visitation-14',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Better than I deserve,"',
+  },
+  {
+    id: 'ch15-visitation-14b',
+    kind: 'narration',
+    text: 'Jaehyuk said simply.',
+  },
+  {
+    id: 'ch15-visitation-14c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"They stopped the old medication she used to give me. My head is clearer now. It hurts to remember everything without the fog, because there\'s nowhere left to hide from what I did... but at least the noise in my head is quiet."',
+  },
+  {
+    id: 'ch15-visitation-15',
+    kind: 'narration',
+    text: 'Jaehyuk paused, his fingers brushing lightly against the edge of the metal table as if weighing whether to speak further. Then, looking back up at Suhwan, he added quietly:',
+  },
+  {
+    id: 'ch15-visitation-15b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Actually, I\'m glad you came today. There was something I wanted to tell you."',
+  },
+  {
+    id: 'ch15-visitation-16',
+    kind: 'narration',
+    text: 'Suhwan tensed slightly, leaning in.',
+  },
+  {
+    id: 'ch15-visitation-16b',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"What is it?"',
+  },
+  {
+    id: 'ch15-visitation-17',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"My biological father came to see me a few days ago,"',
+  },
+  {
+    id: 'ch15-visitation-17b',
+    kind: 'narration',
+    text: 'Jaehyuk said, his tone remarkably even, though a complex shadow passed across his face.',
+  },
+  {
+    id: 'ch15-visitation-17c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Shin Jaewon."',
+  },
+  {
+    id: 'ch15-visitation-18',
+    kind: 'narration',
+    text: 'Suhwan blinked, caught completely off guard.',
+  },
+  {
+    id: 'ch15-visitation-18b',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"What did he say?"',
+  },
+  {
+    id: 'ch15-visitation-19',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Nothing,"',
+  },
+  {
+    id: 'ch15-visitation-19b',
+    kind: 'narration',
+    text: 'Jaehyuk murmured, looking slightly distant as he recalled the visit.',
+  },
+  {
+    id: 'ch15-visitation-19c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"He wasn\'t angry. If anything, he seemed relieved just to know I was alive, even in a place like this. He told me he never stopped looking, and that he was sorry he couldn\'t save me before she twisted everything."',
+  },
+  {
+    id: 'ch15-visitation-20',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"Did he... did he tell Eunhee?"',
+  },
+  {
+    id: 'ch15-visitation-20b',
+    kind: 'narration',
+    text: 'Suhwan asked carefully.',
+  },
+  {
+    id: 'ch15-visitation-21',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"No. We agreed she shouldn\'t know, it would break her,"',
+  },
+  {
+    id: 'ch15-visitation-21b',
+    kind: 'narration',
+    text: 'Jaehyuk said, letting out a heavy sigh.',
+  },
+  {
+    id: 'ch15-visitation-21c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"He said he\'ll keep his distance to protect her, though he intends to keep up with the legal proceedings quietly on his own. Hearing that from him... it felt strange."',
+  },
+  {
+    id: 'ch15-visitation-22',
+    kind: 'narration',
+    text: 'Suhwan frowned slightly, processing the weight of the words, before asking quietly:',
+  },
+  {
+    id: 'ch15-visitation-22b',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"How did you even feel, sitting across from him? You didn\'t remember him at all, did you?"',
+  },
+  {
+    id: 'ch15-visitation-23',
+    kind: 'narration',
+    text: 'Jaehyuk shook his head slowly.',
+  },
+  {
+    id: 'ch15-visitation-23b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"No. He brought an old baby photo with him, but… I dont know.."',
+  },
+  {
+    id: 'ch15-visitation-24',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"Did he want you to call him Dad? Or... or try to get you out of here?"',
+  },
+  {
+    id: 'ch15-visitation-24b',
+    kind: 'narration',
+    text: 'Suhwan pressed gently.',
+  },
+  {
+    id: 'ch15-visitation-25',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"He knew better than to ask for either,"',
+  },
+  {
+    id: 'ch15-visitation-25b',
+    kind: 'narration',
+    text: 'Jaehyuk replied calmly.',
+  },
+  {
+    id: 'ch15-visitation-25c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"He didn\'t try to force a bond that isn\'t there, and he didn\'t make excuses for what I\'ve done. He just wanted to look me in the eyes once and make sure I wasn\'t being mistreated in here."',
+  },
+  {
+    id: 'ch15-visitation-26',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Knowing someone out there spent years refusing to believe I was dead... it doesn\'t undo anything, Suhwan. It doesn\'t change what I am. But for the first time, it felt like my life didn\'t start in that house."',
+  },
+  {
+    id: 'ch15-visitation-27',
+    kind: 'narration',
+    text: "Jaehyuk looked down briefly, a faint, almost sad breath escaping him before he met Suhwan's eyes again.",
+  },
+  {
+    id: 'ch15-visitation-27b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Honestly, when the staff told me this morning that I had another visitor approved, I thought it was him coming back—not you. Knowing it was you instead... I\'m really glad it was you, Suhwan. And I\'m glad to see you looking well."',
+  },
+  {
+    id: 'ch15-visitation-28',
+    kind: 'narration',
+    text: 'Suhwan nodded slowly, feeling an ache tighten in his chest as the weight of that revelation settled between them. He looked down at his thumbs, hesitating before voicing the question that had kept him awake night after night since the move.',
+  },
+  {
+    id: 'ch15-visitation-28b',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"I keep thinking about that night,"',
+  },
+  {
+    id: 'ch15-visitation-28c',
+    kind: 'narration',
+    text: 'Suhwan murmured.',
+  },
+  {
+    id: 'ch15-visitation-28d',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"If Hyunjoon hadn\'t shown up when he did... would we really have left? What was going to happen to us?"',
+  },
+  {
+    id: 'ch15-visitation-29',
+    kind: 'narration',
+    text: 'Jaehyuk went still. For a long moment, he just looked at Suhwan, the sorrow in his dark eyes deepening until it looked almost unbearable.',
+  },
+  {
+    id: 'ch15-visitation-30',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Don\'t think about that, Suhwan,"',
+  },
+  {
+    id: 'ch15-visitation-30b',
+    kind: 'narration',
+    text: 'Jaehyuk said gently, his voice firm yet remarkably calm.',
+  },
+  {
+    id: 'ch15-visitation-30c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Don\'t let your mind wander down roads that were never meant to exist."',
+  },
+  {
+    id: 'ch15-visitation-31',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"I just need to know—"',
+  },
+  {
+    id: 'ch15-visitation-32',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Even if we had gotten away that night, we never would have truly escaped,"',
+  },
+  {
+    id: 'ch15-visitation-32b',
+    kind: 'narration',
+    text: 'Jaehyuk interrupted softly.',
+  },
+  {
+    id: 'ch15-visitation-32c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"You would have spent your whole life running, hiding in the shadows because of my sins. My place is right here. I don\'t deserve to be out there, and I certainly didn\'t deserve to run away with you."',
+  },
+  {
+    id: 'ch15-visitation-33',
+    kind: 'narration',
+    text: 'Suhwan bit his lip, blinking back the sudden sting in his eyes. He refused to cry—not here, not in front of the guard—so he took a slow, steadying breath and forced his shoulders back.',
+  },
+  {
+    id: 'ch15-visitation-34',
+    kind: 'narration',
+    text: 'Jaehyuk watched him carefully, his posture softening just a fraction as he leaned forward slightly.',
+  },
+  {
+    id: 'ch15-visitation-34b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"How is Wangho treating you? Is he taking good care of you?"',
+  },
+  {
+    id: 'ch15-visitation-35',
+    kind: 'narration',
+    text: 'Suhwan blinked, caught slightly off guard by the shift, before a small, genuine warmth broke through the heaviness in his chest.',
+  },
+  {
+    id: 'ch15-visitation-35b',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"Yeah. He is. Honestly, he hovers a lot—always checking if I ate, trying to convince me to go back to university, making sure I\'m not alone for too long."',
+  },
+  {
+    id: 'ch15-visitation-36',
+    kind: 'narration',
+    text: "A faint, almost imperceptible smile touched Jaehyuk's lips.",
+  },
+  {
+    id: 'ch15-visitation-36b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Good. That sounds like him."',
+  },
+  {
+    id: 'ch15-visitation-37',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"He\'s a good person, Suhwan. A genuinely good person. He\'s going to give you a good life—the kind of life I never could. With him, you\'re never going to have to worry about anything."',
+  },
+  {
+    id: 'ch15-visitation-38',
+    kind: 'narration',
+    text: 'Jaehyuk paused, his gaze turning slightly thoughtful, almost hesitant, before he spoke again.',
+  },
+  {
+    id: 'ch15-visitation-38b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"And what about the others? Are Mingyu, Jihoon, and Siwoo doing alright?"',
+  },
+  {
+    id: 'ch15-visitation-39',
+    kind: 'narration',
+    text: 'Suhwan looked surprised at the mention of their names, then nodded slowly, keeping his voice measured.',
+  },
+  {
+    id: 'ch15-visitation-39b',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"Yeah... they\'re getting by. Mingyu is still shaken up after everything that happened, and Jihoon has been staying close to him."',
+  },
+  {
+    id: 'ch15-visitation-40',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"That\'s good,"',
+  },
+  {
+    id: 'ch15-visitation-40b',
+    kind: 'narration',
+    text: 'Jaehyuk murmured, looking down at his hands.',
+  },
+  {
+    id: 'ch15-visitation-40c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"They never deserved to get caught in the middle of any of that."',
+  },
+  {
+    id: 'ch15-visitation-41',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"And Siwoo,"',
+  },
+  {
+    id: 'ch15-visitation-41b',
+    kind: 'narration',
+    text: 'Suhwan continued softly,',
+  },
+  {
+    id: 'ch15-visitation-41c',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"he\'s doing okay, too. He\'s working and finishing up his studies, trying to move forward like the rest of us. Sometimes he sends me messages, just being… himself, like always.."',
+  },
+  {
+    id: 'ch15-visitation-42',
+    kind: 'narration',
+    text: 'Jaehyuk nodded once, not looking into his brother eyes for a moment.',
+  },
+  {
+    id: 'ch15-visitation-43',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Let yourself be young. Study what you want, build a life."',
+  },
+  {
+    id: 'ch15-visitation-44',
+    kind: 'narration',
+    text: 'Near the door, the guard glanced at his watch and cleared his throat softly—the five-minute warning.',
+  },
+  {
+    id: 'ch15-visitation-45',
+    kind: 'narration',
+    text: "Suhwan looked down at his hands, then back up at Jaehyuk, taking in the quiet stillness of the man across from him. The anger hadn't vanished, and the grief of losing the brother he thought he knew still lingered, sharp and unresolved. Yet, sitting there in the sterile light, the suffocating confusion finally began to loosen its grip.",
+  },
+  {
+    id: 'ch15-visitation-46',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"I don\'t know when I\'ll be able to come back here again,"',
+  },
+  {
+    id: 'ch15-visitation-46b',
+    kind: 'narration',
+    text: 'Suhwan admitted softly, his voice steady despite the weight behind it.',
+  },
+  {
+    id: 'ch15-visitation-46c',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"I\'m going to need some time... a lot of time, probably, to sort everything out in my head. But this isn\'t goodbye."',
+  },
+  {
+    id: 'ch15-visitation-47',
+    kind: 'narration',
+    text: "Jaehyuk's eyes softened, the deep sorrow in them giving way to a quiet, accepting warmth.",
+  },
+  {
+    id: 'ch15-visitation-47b',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Whatever you decide, Suhwan, I\'ll be happy with it. Whether you come back or decide you never want to see me again… Just live well. Please."',
+  },
+  {
+    id: 'ch15-visitation-48',
+    kind: 'narration',
+    text: 'Suhwan swallowed the lump in his throat and nodded.',
+  },
+  {
+    id: 'ch15-visitation-48b',
+    kind: 'dialogue',
+    speaker: 'Suhwan',
+    text: '"If I can, I\'ll write you letters. I just... I don\'t know when I\'ll be strong enough to look you in the eyes again."',
+  },
+  {
+    id: 'ch15-visitation-49',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"You don\'t have to rush anything,"',
+  },
+  {
+    id: 'ch15-visitation-49b',
+    kind: 'narration',
+    text: 'Jaehyuk replied gently.',
+  },
+  {
+    id: 'ch15-visitation-49c',
+    kind: 'dialogue',
+    speaker: 'Jaehyuk',
+    text: '"Take all the time you need. Thank you for coming today, Suhwan."',
+  },
+  {
+    id: 'ch15-visitation-50',
+    kind: 'narration',
+    text: 'Suhwan stood up, gave one final, silent nod, and walked toward the door. Leaving the weight of the past behind the metal table, ready to step back out into the sunlight.',
+  },
+];
+
+export const CH15_VISITATION_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch15-visitation') ?? {
+    id: 'narration-ch15-visitation',
+    chapter: 15,
+    title: 'The Visitation Room — Suhwan & Jaehyuk',
+    location: 'Capital Medical Facility · Secure Ward',
+    dateTime: 'Wed, Dec 23 · 14:30',
+    summary:
+      'Inside the stark visitation room, Suhwan faces Jaehyuk one last time, learns about Shin Jaewon’s quiet visit, and steps back out toward the sunlight without forgiving—ready to live his own life.',
+    beats: CH15_VISITATION_SUBTITLES,
+  };
 
 export const CH13_MINSEOK_HOSPITAL_SCRIPT = CH14_MINSEOK_HOSPITAL_SCRIPT;
 
@@ -7696,9 +10109,9 @@ const BASE_CHARACTER_ACCOUNTS: CharacterAccount[] = [
   },
   {
     id: 'hyunjun',
-    name: 'Hyunjun',
-    xHandle: '@hyunjunchoi',
-    igHandle: 'hyunjun.c00',
+    name: 'Hyunjoon',
+    xHandle: '@hyunjoonchoi',
+    igHandle: 'hyunjoon.c00',
     bio: 'Computer Science',
     followers: '204',
     following: '108',
@@ -8079,7 +10492,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   },
   {
     id: 'minseok-hyunjun',
-    name: 'Hyunjun',
+    name: 'Hyunjoon',
     subtitle: 'Last seen today 11:23 AM',
     number: '+82 10-8812-3041',
     avatarUrl: SOCIAL_MEDIA_AVATARS.hyunjun,

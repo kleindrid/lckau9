@@ -50,6 +50,7 @@ interface WhatsAppAppProps {
 }
 
 const GROUP_SENDER_COLORS: Record<string, string> = {
+  hyunjoon: '#38bdf8',
   hyunjun: '#38bdf8',
   moon: '#fbbf24',
   'lee minhyung': '#f472b6',
@@ -82,6 +83,7 @@ const GROUP_COLOR_FALLBACKS = [
 ];
 
 const GROUP_SENDER_COLORS_LIGHT: Record<string, string> = {
+  hyunjoon: '#0284c7',
   hyunjun: '#0284c7',
   moon: '#b45309',
   'lee minhyung': '#db2777',
@@ -375,6 +377,10 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
     mapTheme?: 'city' | 'forest';
     mapPinId?: string;
   } | null>(null);
+  const [activeImageGallery, setActiveImageGallery] = useState<{
+    images: string[];
+    index: number;
+  } | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const onSendMessageRef = useRef(onSendMessage);
@@ -401,6 +407,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
 
   useEffect(() => {
     setActiveLiveLocation(null);
+    setActiveImageGallery(null);
   }, [activeChatId]);
 
   useEffect(() => {
@@ -432,12 +439,13 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
     const replyTime = nextStep.time;
     const hesitationText = nextStep.hesitationDraft;
     const isPhotoAttachmentOnly =
-      Boolean(nextStep.imageUrl) &&
+      (Boolean(nextStep.imageUrl) || Boolean(nextStep.imageUrls?.length)) &&
       (!replyText || replyText === '📷 Image attached');
+    const isPdfAttachmentOnly = Boolean(nextStep.pdfAttachment) && !replyText;
     const isLiveLocationAttachment =
       nextStep.media?.type === 'live-location';
     const isNonTypedAttachment =
-      isPhotoAttachmentOnly || isLiveLocationAttachment;
+      isPhotoAttachmentOnly || isPdfAttachmentOnly || isLiveLocationAttachment;
     const initialPauseMs = scriptIndex === 0 ? 450 : 1100;
 
     setIsAutoTyping(true);
@@ -539,6 +547,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
     nextStep?.time,
     nextStep?.hesitationDraft,
     nextStep?.imageUrl,
+    nextStep?.imageUrls,
     nextStep?.media?.type,
   ]);
 
@@ -668,10 +677,20 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                               >
                                 {last.senderName}:
                               </span>{' '}
-                              {last.text}
+                              {last.text ||
+                                (last.imageUrls?.length
+                                  ? '📷 Photos'
+                                  : last.imageUrl
+                                  ? '📷 Photo'
+                                  : '')}
                             </>
                           )
-                          : last.text
+                          : last.text ||
+                            (last.imageUrls?.length
+                              ? '📷 Photos'
+                              : last.imageUrl
+                              ? '📷 Photo'
+                              : '')
                         : chat.subtitle}
                     </p>
                     {chat.unread > 0 && (
@@ -1263,6 +1282,53 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                       isLight={isLight}
                     />
                   )}
+                  {msg.imageUrls && msg.imageUrls.length > 0 && (
+                    <div
+                      className={`mb-1.5 grid w-[224px] grid-cols-2 gap-1 overflow-hidden rounded-xl border p-1 ${
+                        isLight
+                          ? 'border-black/10 bg-black/5'
+                          : 'border-white/10 bg-black/30'
+                      }`}
+                    >
+                      {msg.imageUrls.slice(0, 3).map((imgUrl, imgIdx) => (
+                        <button
+                          key={`${msg.id}-img-${imgIdx}`}
+                          type="button"
+                          onClick={() =>
+                            setActiveImageGallery({
+                              images: msg.imageUrls!,
+                              index: imgIdx,
+                            })
+                          }
+                          className="group relative aspect-square w-full overflow-hidden rounded-lg bg-black/40 focus:outline-none"
+                        >
+                          <img
+                            src={imgUrl}
+                            alt={`Attachment ${imgIdx + 1}`}
+                            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                          />
+                        </button>
+                      ))}
+                      {msg.blurredPhotoLabel && (
+                        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-black/60 select-none">
+                          <img
+                            src={
+                              msg.imageUrls[msg.imageUrls.length - 1] ??
+                              msg.imageUrls[0]
+                            }
+                            alt=""
+                            aria-hidden="true"
+                            className="h-full w-full scale-110 object-cover brightness-50 blur-[6px]"
+                          />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/45 px-2 text-center">
+                            <span className="text-[12.5px] font-semibold tracking-tight text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                              {msg.blurredPhotoLabel}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {msg.imageUrl && (
                     <div
                       className={`mb-1.5 overflow-hidden rounded-xl border ${
@@ -1271,11 +1337,22 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                           : 'border-white/10 bg-black/30'
                       }`}
                     >
-                      <img
-                        src={msg.imageUrl}
-                        alt={msg.senderName ?? 'Photo attachment'}
-                        className="max-h-[240px] w-full object-cover"
-                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveImageGallery({
+                            images: [msg.imageUrl!],
+                            index: 0,
+                          })
+                        }
+                        className="block w-full focus:outline-none"
+                      >
+                        <img
+                          src={msg.imageUrl}
+                          alt={msg.senderName ?? 'Photo attachment'}
+                          className="max-h-[240px] w-full object-cover"
+                        />
+                      </button>
                     </div>
                   )}
                   {msg.articleAttachment && (
@@ -1360,7 +1437,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                   ) : (msg.media?.type === 'app' && msg.text === msg.media.name) ||
                     msg.media?.type === 'voice-message' ||
                     (Boolean(msg.pdfAttachment) && !msg.text) ||
-                    (Boolean(msg.imageUrl) &&
+                    ((Boolean(msg.imageUrl) || Boolean(msg.imageUrls?.length)) &&
                       (!msg.text || msg.text === '📷 Image attached')) ||
                     (msg.media?.type === 'live-location' &&
                       (!msg.text ||
@@ -1817,6 +1894,71 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
               <Navigation className="h-4 w-4" />
               <span>Open Gyeong-gwan Maps</span>
             </button>
+          </div>
+        </div>
+      )}
+
+      {activeImageGallery && (
+        <div className="absolute inset-0 z-30 flex flex-col bg-black/95 pt-[52px] pb-6 text-white">
+          <div className="flex items-center justify-between px-4 py-2.5">
+            <span className="text-[13px] font-medium text-white/80 tabular-nums">
+              {activeImageGallery.index + 1} / {activeImageGallery.images.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveImageGallery(null)}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="relative flex flex-1 items-center justify-center px-3">
+            <img
+              src={activeImageGallery.images[activeImageGallery.index]}
+              alt={`Attachment ${activeImageGallery.index + 1}`}
+              className="max-h-full max-w-full rounded-xl object-contain"
+            />
+            {activeImageGallery.images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  disabled={activeImageGallery.index === 0}
+                  onClick={() =>
+                    setActiveImageGallery((prev) =>
+                      prev
+                        ? { ...prev, index: Math.max(0, prev.index - 1) }
+                        : null
+                    )
+                  }
+                  className="absolute left-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white transition-opacity disabled:opacity-25"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  disabled={
+                    activeImageGallery.index >=
+                    activeImageGallery.images.length - 1
+                  }
+                  onClick={() =>
+                    setActiveImageGallery((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index: Math.min(
+                              prev.images.length - 1,
+                              prev.index + 1
+                            ),
+                          }
+                        : null
+                    )
+                  }
+                  className="absolute right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white transition-opacity disabled:opacity-25"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}

@@ -20,6 +20,7 @@ export const CHAPTER_DAY_MAP: Record<number, ChapterDayInfo> = {
   13: { dayKey: '2026-11-02', weekday: 'Monday', label: 'Monday, Nov 2' },
   14: { dayKey: '2026-11-03', weekday: 'Tuesday', label: 'Tuesday, Nov 3' },
   15: { dayKey: '2026-11-28', weekday: 'Saturday', label: 'Saturday, Nov 28' },
+  16: { dayKey: '2026-12-12', weekday: 'Saturday', label: 'Saturday, Dec 12' },
 };
 
 const STORY_DAYS_ORDERED: ChapterDayInfo[] = [
@@ -37,6 +38,7 @@ const STORY_DAYS_ORDERED: ChapterDayInfo[] = [
   { dayKey: '2026-11-02', weekday: 'Monday', label: 'Monday, Nov 2' },
   { dayKey: '2026-11-03', weekday: 'Tuesday', label: 'Tuesday, Nov 3' },
   { dayKey: '2026-11-28', weekday: 'Saturday', label: 'Saturday, Nov 28' },
+  { dayKey: '2026-12-12', weekday: 'Saturday', label: 'Saturday, Dec 12' },
 ];
 
 const WEEKDAY_PREFIX_RE =

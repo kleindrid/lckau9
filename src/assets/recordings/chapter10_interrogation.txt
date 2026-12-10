@@ -11,10 +11,10 @@ atSeconds: 0
 text: [AUDIO FILE — INTERROGATION LOG]
 Date/Time: Friday, 03:42 AM
 Location: Central Precinct — Interview Room 02
-Present: Inspector Kang, Investigative Agent, Choi Hyunjun, Lee Sanghyeok, Park Jinseong
+Present: Inspector Kang, Investigative Agent, Choi Hyunjoon, Lee Sanghyeok, Park Jinseong
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 3
 text: Please, you have to let me go. I want to leave this city. I don't want to die inside that dorm! (screaming)
 
@@ -24,7 +24,7 @@ atSeconds: 9
 text: Security cameras have already been installed inside the dormitory. And we'll have officers stationed outside all day.
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 15
 text: I don't know if I can trust that system! Moon didn't have any protection at all after giving his statement!
 
@@ -39,17 +39,17 @@ atSeconds: 27
 text: He was losing his mind!
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 30
 text: Sanghyeok! I don't even know anymore. Everything he said that night makes sense. You always disappear and someone dies!
 
 ---
 speaker: Sanghyeok
 atSeconds: 37
-text: Hyunjun… You're just as suspicious as I am.
+text: Hyunjoon… You're just as suspicious as I am.
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 41
 text: Oh, yeah?! I'm not hiding a box inside my room…
 
@@ -79,7 +79,7 @@ atSeconds: 68
 text: Ah, but the ones who skipped university yesterday were those two. (muffled laugh)
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 74
 text: STOP! Stop saying I didn't go! (scream, voice breaking) I DID go to university yesterday! I stayed inside the lab!
 
@@ -89,7 +89,7 @@ atSeconds: 82
 text: Well... I stopped by there and didn't see you.
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 87
 text: Stop talking about me like that! I'm being serious! I was in the lab yesterday, I was interning until late!
 
@@ -101,10 +101,10 @@ text: (silence for several long seconds)
 ---
 speaker: Sanghyeok
 atSeconds: 101
-text: Hyunjun, do you know what I found out? That you lie. (low, cold voice)
+text: Hyunjoon, do you know what I found out? That you lie. (low, cold voice)
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 106
 text: What…? (crying) You're all pinning things on me… I'm telling the truth… I was at my internship yesterday…
 
@@ -129,7 +129,7 @@ atSeconds: 123
 text: I searched the entire dorm, checked every single room. There was no box at all.
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 129
 text: What…? (gasp of shock)
 

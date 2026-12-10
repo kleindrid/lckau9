@@ -18,7 +18,7 @@ Comments:
 wooje | Wooje | wooje.days | 7m | always right here with you hyung. 🤍
 jihoon | Jihoon | jihoonjjjj | 4m | rest in peace, dohyeon.
 minseok | Minseok | rminseokk | 2m | sending you all the strength today, hyung. 🤍
-hyunjun | Hyunjun | hyunjun.c00 | 2m | he really cared about you, wangho hyung. i'm so sorry. please let us be there for you.
+hyunjun | Hyunjoon | hyunjoon.c00 | 2m | he really cared about you, wangho hyung. i'm so sorry. please let us be there for you.
 siwoo | Siwoo | siwoo.afterhours | 1m | still can't believe he's gone. rest easy, dohyeon.
 geumjae | Geumjae | sgeumjaenew | 1m | stay close to wooje today, hyung. we're all praying for you.
 suhwan | Suhwan | suhwan.p | 1m | he'll always be remembered, hyung. take care of yourself.
@@ -36,7 +36,7 @@ Comments:
 dohyeon | Dohyeon | dohyeon.vip | 7d | saving that look for the camera now?
 wangho | Wangho | wangho.han | 7d | didn't realize you were keeping track.
 jihoon | Jihoon | jihoonjjjj | 6d | suspiciously calm for once
-hyunjun | Hyunjun | hyunjun.c00 | 6d | honestly thought this was a movie still at first
+hyunjun | Hyunjoon | hyunjoon.c00 | 6d | honestly thought this was a movie still at first
 wooje | Wooje | wooje.days | 6d | why does hyung always look this photogenic without trying
 
 ---
@@ -84,7 +84,7 @@ Caption:
 Comments:
 wooje | Wooje | wooje.days | 200d | Wait up next time hyung.
 jihoon | Jihoon | jihoonjjjj | 200d | as usual.
-hyunjun | Hyunjun | hyunjun.c00 | 200d | Let's grab dinner after class tonight hyung.
+hyunjun | Hyunjoon | hyunjoon.c00 | 200d | Let's grab dinner after class tonight hyung.
 dohyeon | Dohyeon | dohyeon.vip | 199d | Wait for me by the main gate after 4.
 minseok | Minseok | rminseokk | 199d | Spring fits already!!
 
@@ -115,7 +115,7 @@ Image: /assets/aistudio/wanghopost4_7aafdbb8.jpg
 Palette: #0f172a, #1e293b, #64748b
 Caption: 
 Comments:
-hyunjun | Hyunjun | hyunjun.c00 | 20d | wooow
+hyunjun | Hyunjoon | hyunjoon.c00 | 20d | wooow
 dohyeon | Dohyeon | dohyeon.vip | 19d | I already saw it you can delete.
 wangho | Wangho | wangho.han | 19d | keeping it up just to annoy you
 wooje | Wooje | wooje.days | 19d | do NOT delete!!
@@ -132,6 +132,6 @@ Caption: Lately, it’s been hard to shake the weight in my chest. Some days the
 Comments:
 wooje | Wooje | wooje.days | 2d | Hyung, answer my texts please.
 jihoon | Jihoon | jihoonjjjj | 2d | Let me know when you get home tonight.
-hyunjun | Hyunjun | hyunjun.c00 | 2d | Call me if you need someone to walk back with you.
+hyunjun | Hyunjoon | hyunjoon.c00 | 2d | Call me if you need someone to walk back with you.
 minseok | Minseok | rminseokk | 2d | don't stay up alone tonight hyung, call any of us
 suhwan | Suhwan | suhwan.p | 1d | please stay safe out there wangho hyung

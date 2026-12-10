@@ -1,11 +1,11 @@
 # WhatsApp Script — Chapter 7 Lunch Invite (10:07, after hearing Minseok's statement)
-# Hyunjun asks Sanghyeok to get lunch together; Sanghyeok declines saying he has errands to run.
+# Hyunjoon asks Sanghyeok to get lunch together; Sanghyeok declines saying he has errands to run.
 
 id: hyunjun
 chapter: 7
 order: 1
 trigger: ch7_minseok_statement
-name: Hyunjun
+name: Hyunjoon
 subtitle: Dorm 304 · Private conversation
 number: +82 10-8812-3041
 avatar: hyunjun

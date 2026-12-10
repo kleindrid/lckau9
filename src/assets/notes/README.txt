@@ -11,7 +11,7 @@ Como editar:
 
 2. Cada nota é separada por uma linha com: ---
    Campos de cada nota:
-   title: Título da nota (ex: Resident File #01 — Hyunjun)
+   title: Título da nota (ex: Resident File #01 — Hyunjoon)
    updatedAt: Horário/data exibida (ex: Today, 03:45)
    body: Conteúdo completo da nota (aceita linhas em branco para espaçamento entre parágrafos e **texto em negrito** para títulos de cada dia/seção)
 

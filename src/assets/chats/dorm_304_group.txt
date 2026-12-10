@@ -2,13 +2,13 @@ id: republica
 chapter: 1, 2, 3
 order: 3
 name: Dorm 304 (Group)
-subtitle: Lee Sanghyeok, Hyunjun, Moon, Lee Minhyung
+subtitle: Lee Sanghyeok, Hyunjoon, Moon, Lee Minhyung
 number: +82 10-3304-0000
 avatar: dorm304
 unread: 1
 date: Thursday, Oct 22
 
-# Dorm 304 carefree banter before Hyunjun brings up the AllStar garage fire
+# Dorm 304 carefree banter before Hyunjoon brings up the AllStar garage fire
 
 ---
 sender: them
@@ -19,7 +19,7 @@ text: okay who finished the last carton of milk and put the empty box back insid
 
 ---
 sender: them
-senderName: Hyunjun
+senderName: Hyunjoon
 time: 02:42
 initial: true
 text: not meeeeeeeee
@@ -47,7 +47,7 @@ text: you're up at 2:40 AM drinking iced coffee anyway, I'm doing your heart a f
 
 ---
 sender: them
-senderName: Hyunjun
+senderName: Hyunjoon
 time: 02:45
 initial: true
 text: wait did one of you also steal my spicy ramen cup from the top shelf or am I hallucinating
@@ -75,7 +75,7 @@ text: fine, fine, spicy boneless tonight its on me.
 
 ---
 sender: them
-senderName: Hyunjun
+senderName: Hyunjoon
 time: 02:51
 initial: true
 text: wait... hey, did you guys just see that new follow-up thread on the Sept 20 fire at AllStar's rehearsal garage?
@@ -96,7 +96,7 @@ text: everyone from campus used to go watch them play. why did police wait so lo
 
 ---
 sender: them
-senderName: Hyunjun
+senderName: Hyunjoon
 time: 02:55
 initial: true
 text: idk, it's been over a month since Sept 20 and they still have zero suspects. kind of creeps me out honestly.

@@ -15,12 +15,12 @@ body: **Day 4 — Urgent Case File (Gyeong-gwan)**
 trigger: ch4_hyunjun_clue
 title: Day 4 Lead — Siwoo & Ryu Minseok
 updatedAt: Oct 25 · 08:55
-body: **Day 4 — Private Interview: Hyunjun (Dorm 304-A)**
+body: **Day 4 — Private Interview: Hyunjoon (Dorm 304-A)**
 
-- After panicking in the Dorm 304 group chat about leaving Gyeong-gwan, Hyunjun opened up privately.
+- After panicking in the Dorm 304 group chat about leaving Gyeong-gwan, Hyunjoon opened up privately.
 
 - Eyewitness lead: On the night of Dohyeon's party, Son Siwoo repeatedly followed Lee Minhyung from room to room and toward the rear patio.
 
 - Crucial detail: Minhyung ran a famous YouTube channel and loved filming constantly—Siwoo almost certainly appeared in Minhyung's party footage.
 
-- Second lead: Hyunjun also named classmate Ryu Minseok, who hung out with Minhyung constantly between morning lectures and may know about his accounts.
+- Second lead: Hyunjoon also named classmate Ryu Minseok, who hung out with Minhyung constantly between morning lectures and may know about his accounts.

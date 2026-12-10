@@ -12,10 +12,15 @@ import {
 import { NarrationMemoItem } from '../../types/phone';
 import { resolveAssetUrl } from '../../utils/assets';
 import {
+  getDialogueCardBorderClass,
+  getSpeakerColorClass,
+} from '../../utils/speakerColors';
+import {
   AmbienceHandle,
   ForestAmbienceHandle,
   ForestStepMode,
   HospitalAmbienceHandle,
+  startDec23CarTrafficAmbience,
   startDormBloodAmbience,
   startDormMoonAmbience,
   startForestWalkAmbience,
@@ -52,6 +57,7 @@ const BLURRED_SCENE_BACKDROP_FILENAMES = [
   'therelization_3de36d12.jpg',
   'whereareyou_ffb68388.jpg',
   'woodscallandplansplitridgepath_71bc2dd8.jpg',
+  'image_65ce1bad.png',
 ];
 
 export function isBlurredSceneBackdrop(image?: string): boolean {
@@ -138,6 +144,7 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
   const woodsConfessionAmbienceRef = useRef<AmbienceHandle | null>(null);
   const woodsGrandmotherFireAmbienceRef = useRef<AmbienceHandle | null>(null);
   const woodsWholeTruthAmbienceRef = useRef<AmbienceHandle | null>(null);
+  const dec23CarTrafficAmbienceRef = useRef<AmbienceHandle | null>(null);
 
   const selected = memos.find((m) => m.id === selectedId) ?? null;
 
@@ -431,6 +438,23 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
   }, [replayIndex, selected?.id, soundMuted]);
 
   useEffect(() => {
+    const isDec23CarReplay =
+      replayIndex !== null &&
+      selected?.id === 'narration-ch15-dec23-car' &&
+      !soundMuted;
+
+    if (!isDec23CarReplay) {
+      dec23CarTrafficAmbienceRef.current?.stop();
+      dec23CarTrafficAmbienceRef.current = null;
+      return;
+    }
+
+    if (!dec23CarTrafficAmbienceRef.current) {
+      dec23CarTrafficAmbienceRef.current = startDec23CarTrafficAmbience(0.28);
+    }
+  }, [replayIndex, selected?.id, soundMuted]);
+
+  useEffect(() => {
     return () => {
       forestAmbienceRef.current?.stop();
       forestAmbienceRef.current = null;
@@ -464,6 +488,8 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
       woodsGrandmotherFireAmbienceRef.current = null;
       woodsWholeTruthAmbienceRef.current?.stop();
       woodsWholeTruthAmbienceRef.current = null;
+      dec23CarTrafficAmbienceRef.current?.stop();
+      dec23CarTrafficAmbienceRef.current = null;
     };
   }, []);
 
@@ -577,14 +603,9 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
             >
               {beat.kind === 'dialogue' && beat.speaker && (
                 <span
-                  className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${
-                    beat.speaker.startsWith('Lee Sanghyeok')
-                      ? 'text-sky-400'
-                      : beat.speaker === 'Minseok' ||
-                        beat.speaker === 'Ryu Minseok'
-                      ? 'text-orange-300'
-                      : 'text-amber-300'
-                  }`}
+                  className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+                    beat.speaker
+                  )}`}
                 >
                   {beat.speaker}
                 </span>
@@ -689,7 +710,7 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                 key={beat.id}
                 className={`rounded-xl border p-3.5 ${
                   beat.kind === 'dialogue'
-                    ? 'border-sky-400/20 bg-[#121826]'
+                    ? getDialogueCardBorderClass(beat.speaker)
                     : 'border-white/8 bg-[#12141e]'
                 }`}
               >
@@ -697,12 +718,9 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                   <span
                     className={`text-[10.5px] tracking-[0.14em] uppercase ${
                       beat.kind === 'dialogue'
-                        ? beat.speaker?.startsWith('Lee Sanghyeok')
-                          ? 'font-special-elite text-[11.5px] text-sky-400'
-                          : beat.speaker === 'Minseok' ||
-                            beat.speaker === 'Ryu Minseok'
-                          ? 'font-special-elite text-[11.5px] text-orange-300'
-                          : 'font-special-elite text-[11.5px] text-amber-300'
+                        ? `font-special-elite text-[11.5px] ${getSpeakerColorClass(
+                            beat.speaker
+                          )}`
                         : 'font-semibold text-indigo-300/80'
                     }`}
                   >

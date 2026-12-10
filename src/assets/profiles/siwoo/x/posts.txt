@@ -3,28 +3,30 @@
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
 Chapter: 15
+Time: 42m
+Likes: 37
+Reposts: 5
+Image: /assets/aistudio/siwoofunnytweet_3744a5c2.jpg
+Text: asked mingyu to make me a quick light snack and he walked out of the kitchen holding this
+Comments:
+mingyu | Mingyu | @jmingyu_fm | 34m | you said you were starving??
+jihoon | Jihoon | @jihoonjjjj | 29m | is that an entire loaf of bread
+suhwan | Suhwan | @suhwan_gg | 21m | KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+
+---
+
+Chapter: 15
 Time: 12m
 Likes: 29
 Reposts: 4
 Image: none
 Text: mingyu what do you mean youre graduating in engineering
 Comments:
-mingyu | Mingyu | @jmingyu_fm | 10m | yeah what do you think i was doing? MUSIC?? noo??
-siwoo | Siwoo | @sihaos | 8m | BRO WE LIVE TOGETHER AND YOU OWN FOUR GUITAR PEDALS, THREE SYNTHS, AND A BROKEN CASSETTE DECK I LITERALLY THOUGHT YOU WERE IN THE CONSERVATORY
+mingyu | Mingyu | @jmingyu_fm | 10m | yeah what do you think i was doing?
+siwoo | Siwoo | @sihaos | 8m | BRO WE LIVE TOGETHER AND YOU OWN FOUR GUITAR PEDALS, THREE SYNTHS, AND A BROKEN CASSETTE DECK I LITERALLY THOUGHT YOU WERE IN MUSIC IDK
 jihoon | Jihoon | @jihoonjjjj | 6m | wait till he finds out mingyu actually passed thermodynamics
 suhwan | Suhwan | @suhwan_gg | 4m | honestly fair assumption hyung
 
----
-
-Chapter: 15
-Time: 3h
-Likes: 21
-Reposts: 2
-Image: none
-Text: went to help mingyu pick up his graduation suit at the dry cleaner's and he somehow walked out holding a bag of guitar strings instead. how does this man have a degree in circuits
-Comments:
-mingyu | Mingyu | @jmingyu_fm | 2h | the music shop is literally two doors down from the cleaner's don't judge me
-siwoo | Siwoo | @sihaos | 2h | YOUR TIE IS STILL ON THE COUNTER AT THE STORE
 
 ---
 
@@ -33,10 +35,10 @@ Time: 19h
 Likes: 34
 Reposts: 3
 Image: none
-Text: weird finally waking up and not dreading checking my phone. still misses a whole lot of people who should be here next week. buying everyone dinner after the ceremony anyway, nobody gets to argue with me about the bill this time.
+Text: still missing a whole lot of people who should be here.
 Comments:
-jihoon | Jihoon | @jihoonjjjj | 16h | not turning down free food hyung
-mingyu | Mingyu | @jmingyu_fm | 15h | already reserving the corner table near the station for all of us
+jihoon | Jihoon | @jihoonjjjj | 16h | yeah right.
+mingyu | Mingyu | @jmingyu_fm | 15h | :(
 
 ---
 
@@ -45,7 +47,7 @@ Time: 18m
 Likes: 19
 Reposts: 2
 Image: none
-Text: i haven't moved off the floor since getting back. you think you actually know someone and then everything you thought was normal just shatters overnight. none of this feels real and i don't know how anyone is supposed to just wake up and live with this.
+Text: you think you actually know someone and then everything you thought was normal just shatters overnight. none of this feels real and i don't know how anyone is supposed to just wake up and live with this.
 
 ---
 
@@ -79,7 +81,7 @@ Reposts: 1
 Image: none
 Text: pigeons outside staring at me like they pay rent. ugly little bastards. 
 Comments:
-jinseong | Park Jinseong | @jinseong_p | 16m | leave the window shut it's freezing
+jinseong | Park Jinseong | @jinseong_p | 16m | leave the window shut 
 
 ---
 Chapter: 9, 10, 11, 12, 13
@@ -272,7 +274,7 @@ Time: 24d
 Likes: 3
 Reposts: 0
 Image: none
-Text: broke my spare phone charger again. half my life runs on 4% battery and spite.
+Text: broke my spare phone charger again. 
 Comments:
 dohyeon | Dohyeon | @dohyeon_v | 24d | Stop chewing on the cables like an animal and buy a real one.
 
@@ -286,7 +288,7 @@ Image: /assets/aistudio/image_1f7a43ad.png
 Text: me sitting on the floor in the hallway outside my room at 3am because that's the only outlet my charger still reaches
 Comments:
 jinseong | Park Jinseong | @jinseong_p | 2d | buy a two meter cable you absolute freak
-siwoo | Siwoo | @sihaos | 2d | rent was due leave me and my hallway outlet alone
+
 
 ---
 
@@ -320,7 +322,7 @@ Time: 8h
 Likes: 14
 Reposts: 2
 Image: /assets/aistudio/image_3fa81047.png
-Text: dohyeon opening the door at 9am when somebody rings the bell unannounced
+Text: dohyeon opening the door today
 Comments:
 dohyeon | Dohyeon | @dohyeon_v | 7h | Wait until you need a ride again.
 jihoon | Jihoon | @jihoonjjjj | 6h | accurate tbh
@@ -332,7 +334,7 @@ Time: 8d
 Likes: 21
 Reposts: 4
 Image: /assets/aistudio/image_c2e96cdf.png
-Text: mingyu sitting on the couch staring at nothing after pulling two all-nighters trying to fix one bassline
+Text: mingyu sitting on the couch 
 Comments:
 mingyu | Mingyu | @jmingyu_fm | 8d | THAT WAS ONE TIME AND THE MIX CAME OUT FIRE
 suhwan | Suhwan | @suhwan_gg | 8d | looks just like him when he's hungry too

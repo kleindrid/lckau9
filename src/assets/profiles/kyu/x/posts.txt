@@ -2,16 +2,30 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
-Chapter: 15
+Chapter: 16
+Time: 12m
+Likes: 54
+Reposts: 7
+Image: /assets/aistudio/hyukkyuXpostdec12congratulations_ce83c7e4.jpg
+Text: CONGRATULATIONS!! 🎓🎉
+Comments:
+minseok | Minseok | @minseok_keria | 9m | HYUNG WHY DID YOU PICK THIS PHOTO 😭😭😭
+jihoon | Jihoon | @jihoonjjjj | 7m | accurate tbh
+hyunjun | Hyunjoon | @hyunjoonchoi | 5m | thank you hyung!! see you in the front row
+wooje | Wooje | @wooje_z | 3m | SAVING THIS FOREVER
+
+---
+
+Chapter: 16
 Time: 24m
 Likes: 36
 Reposts: 2
 Image: none
-Text: Took annual leave next week just so neither Minseok nor Jihoon tries sneaking onto the graduation stage without a proper family section cheering for them. Already steamed both their dress shirts because neither of them remembers how an iron works.
+Text: Already steamed both their dress shirts because neither of them remembers how an iron works.
 Comments:
 minseok | Minseok | @minseok_keria | 18m | HYUNG YOU DIDN'T HAVE TO IRON MINE TOO :( THANK YOU!!
-jihoon | Jihoon | @jihoonjjjj | 14m | thanks hyung. seriously.
-wangho | Wangho | @wangho_98 | 10m | Tell both of them congrats from me and Suhwan too, Kyu.
+jihoon | Jihoon | @jihoonjjjj | 14m | thanks hyung. 
+
 
 ---
 
@@ -20,7 +34,28 @@ Time: 12h
 Likes: 24
 Reposts: 1
 Image: none
-Text: First week at the hospital in over a month with nothing heavier than sprained ankles and winter colds in triage. Still catch myself exhaling every time I unlock the front door and hear Minseok and Jihoon arguing over dinner inside.
+Text: ah...
+
+---
+
+Chapter: 11
+Time: 9m
+Likes: 4
+Reposts: 2
+Image: none
+Text: I feel like Im going to die omg...
+
+
+---
+
+Chapter: 10
+Time: 9m
+Likes: 4
+Reposts: 2
+Image: none
+Text: I feel so sick about all of this, like physically unwell. I still cant believe this fucking rabbit is back.
+
+
 
 ---
 
@@ -68,7 +103,7 @@ Time: 44m
 Likes: 2
 Reposts: 1
 Image: none
-Text: Three years of paying the bills, covering for everyone's messes, cleaning up after selfish assholes, and the second I finally snap and say enough, suddenly I'm the monster in every campus rumor. Go straight to hell.
+Text: Go straight to hell.
 
 ---
 Chapter: 7
@@ -76,7 +111,7 @@ Time: 2h
 Likes: 1
 Reposts: 0
 Image: none
-Text: Do NOT knock on my door again asking questions about people who lied to my face. I'm done covering for anyone. If the precinct wants answers, go interrogate the ones who sneaked out in the dark.
+Text: Do NOT knock on my door again asking questions about people who lied to my face. I'm done covering for anyone. If the precinct wants answers, go interrogate the ones who sneaked out.
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6, 7

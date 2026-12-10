@@ -20,7 +20,7 @@ chapter: 4
 trigger: ch4_hyunjun_clue
 time: 08:48
 title: Ch. 04 Lead — Close Classmate of Lee Minhyung
-text: Hyunjun revealed that Ryu Minseok was in the same lecture classes as Lee Minhyung and that the two were always seen together between classes. Investigate Minseok's recent timeline and connections on X alongside Son Siwoo.
+text: Hyunjoon revealed that Ryu Minseok was in the same lecture classes as Lee Minhyung and that the two were always seen together between classes. Investigate Minseok's recent timeline and connections on X alongside Son Siwoo.
 
 ---
 chapter: 6

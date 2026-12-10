@@ -139,6 +139,8 @@ export interface WhatsAppMessage {
   dateLabel?: string;
   read?: boolean;
   imageUrl?: string;
+  imageUrls?: string[];
+  blurredPhotoLabel?: string;
   attachment?: {
     type: 'dossier';
     title: string;
@@ -159,6 +161,8 @@ export interface ScriptedChatStep {
   hesitationDraft?: string;
   delayMs?: number;
   imageUrl?: string;
+  imageUrls?: string[];
+  blurredPhotoLabel?: string;
   articleAttachment?: WhatsAppArticleAttachment;
   whatsappContact?: WhatsAppContactAttachment;
   pdfAttachment?: PdfDocumentAttachment;
@@ -215,7 +219,7 @@ export interface MailItem {
 export interface CalendarEvent {
   id: string;
   day: number;
-  month?: 'oct' | 'nov';
+  month?: 'oct' | 'nov' | 'dec';
   title: string;
   time: string;
   location: string;

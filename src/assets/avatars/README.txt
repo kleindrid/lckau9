@@ -8,7 +8,7 @@ Para trocar a foto de qualquer personagem, basta substituir o arquivo correspond
 - dohyeon.png           -> Dohyeon
 - dorm_304.png          -> Dorm 304 (Group) (WhatsApp)
 - geumjae.png           -> Geumjae
-- hyunjun.png           -> Hyunjun
+- hyunjun.png           -> Hyunjoon
 - moon.png              -> Moon (Moon Hyunjoon)
 - jaehyuck.png          -> Jaehyuck
 - jihoon.png            -> Jihoon

@@ -1,11 +1,11 @@
 # WhatsApp Script — Chapter 6 Morning (08:22, after Inspector Kang's call cuts out)
-# Hyunjun messages Sanghyeok about Moon skipping classes, Minseok, and police blocking him from leaving town.
+# Hyunjoon messages Sanghyeok about Moon skipping classes, Minseok, and police blocking him from leaving town.
 
 id: hyunjun
 chapter: 6
 order: 1
 trigger: ch6_morning_call
-name: Hyunjun
+name: Hyunjoon
 subtitle: Dorm 304 · Private conversation
 number: +82 10-8812-3041
 avatar: hyunjun
@@ -49,7 +49,7 @@ text: Honestly it's infuriating! I'm not guilty! I have nothing to do with any o
 ---
 sender: me
 time: 08:26
-text: Take a breath, Hyunjun. It's just standard procedure for everyone who was at Dohyeon's party while they sort out the timeline. Stay calm and stay inside where it's safe, I know you didn't do this.
+text: Take a breath, Hyunjoon. It's just standard procedure for everyone who was at Dohyeon's party while they sort out the timeline. Stay calm and stay inside where it's safe, I know you didn't do this.
 
 ---
 sender: them

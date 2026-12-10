@@ -1,10 +1,10 @@
 chapter: 1
 
 ---
-title: Resident File #01 — Choi Hyunjun
+title: Resident File #01 — Choi Hyunjoon
 updatedAt: Oct 22 · 03:45
 body: DORM 304 RESIDENT PROFILE
-Name: Hyunjun · Room: 304-A · Status: University Student
+Name: Hyunjoon · Room: 304-A · Status: University Student
 Age: 25 ??
 Not from here. 
 

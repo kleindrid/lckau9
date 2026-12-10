@@ -1,7 +1,7 @@
 id: hyunjun
 chapter: 2
 order: 1
-name: Hyunjun
+name: Hyunjoon
 subtitle: Dorm 304 · Roommate
 number: +82 10-8812-3041
 avatar: hyunjun

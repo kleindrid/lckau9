@@ -1135,8 +1135,9 @@ export const CalendarApp: React.FC<{
   chapterNumber?: number;
   currentDay?: number;
 }> = ({ events, onAddEvent, chapterNumber = 1, currentDay }) => {
-  const isNovember = chapterNumber >= 12;
-  const todayDay = currentDay ?? (isNovember ? 1 : 22);
+  const isDecember = chapterNumber >= 16;
+  const isNovember = chapterNumber >= 12 && !isDecember;
+  const todayDay = currentDay ?? (isDecember ? 12 : isNovember ? 1 : 22);
   const [selectedDay, setSelectedDay] = useState(todayDay);
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState('');
@@ -1144,13 +1145,12 @@ export const CalendarApp: React.FC<{
 
   useEffect(() => {
     setSelectedDay(todayDay);
-  }, [todayDay, isNovember]);
+  }, [todayDay, isNovember, isDecember]);
 
-  const monthEvents = events.filter(
-    (e) => (e.month ?? 'oct') === (isNovember ? 'nov' : 'oct')
-  );
+  const activeMonth = isDecember ? 'dec' : isNovember ? 'nov' : 'oct';
+  const monthEvents = events.filter((e) => (e.month ?? 'oct') === activeMonth);
   const dayEvents = monthEvents.filter((e) => e.day === selectedDay);
-  const leadingEmptySlots = isNovember ? 0 : 4;
+  const leadingEmptySlots = isDecember ? 2 : isNovember ? 0 : 4;
   const daysInMonth = isNovember ? 30 : 31;
 
   return (
@@ -1158,7 +1158,7 @@ export const CalendarApp: React.FC<{
       <div className="flex items-center justify-between border-b border-white/10 px-4 pb-3">
         <div>
           <p className="text-[12px] font-semibold text-[#ff453a]">
-            {isNovember ? 'NOVEMBER 2026' : 'OCTOBER 2026'}
+            {isDecember ? 'DECEMBER 2026' : isNovember ? 'NOVEMBER 2026' : 'OCTOBER 2026'}
           </p>
           <h1 className="text-[24px] font-bold">Calendar</h1>
         </div>
@@ -1179,7 +1179,7 @@ export const CalendarApp: React.FC<{
           ))}
         </div>
         <div className="mt-2 grid grid-cols-7 gap-y-1.5 text-center text-[14px] tabular-nums">
-          {/* Oct 1, 2026 is Thursday -> 4 empty slots; Nov 1, 2026 is Sunday -> 0 empty slots */}
+          {/* Oct 1, 2026 is Thursday -> 4 empty slots; Nov 1, 2026 is Sunday -> 0 empty slots; Dec 1, 2026 is Tuesday -> 2 empty slots */}
           {Array.from({ length: leadingEmptySlots }).map((_, i) => (
             <span key={`empty-${i}`} />
           ))}

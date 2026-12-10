@@ -1,5 +1,5 @@
 id: hyunjun
-name: Choi Hyunjun
+name: Choi Hyunjoon
 age: 26
 role: Student.
 residence: Dorm 304 · Seongnam-ro

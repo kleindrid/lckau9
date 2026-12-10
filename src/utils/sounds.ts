@@ -741,6 +741,9 @@ const WOODS_GRANDMOTHER_FIRE_AMBIENCE_PATH =
 const WOODS_WHOLE_TRUTH_AMBIENCE_PATH =
   '/assets/aistudio/leberch-funeral-525019The_Whole_Truth_cef84c20.mp3';
 
+const DEC23_CAR_TRAFFIC_AMBIENCE_PATH =
+  '/assets/aistudio/freesound_community-traffic-on-wet-road-49064_86383a2c.mp3';
+
 interface LoopingAmbienceOptions {
   loopStartSec?: number;
   loopEndSec?: number;
@@ -1428,4 +1431,11 @@ export const startWoodsWholeTruthAmbience = (
     loopEndSec: 191.0,
     crossfadeMs: 1400,
     fadeInMs: 1000,
+  });
+
+export const startDec23CarTrafficAmbience = (
+  targetVolume = 0.28
+): AmbienceHandle =>
+  startLoopingAmbienceTrack(DEC23_CAR_TRAFFIC_AMBIENCE_PATH, targetVolume, {
+    fadeInMs: 900,
   });

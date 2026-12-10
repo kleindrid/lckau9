@@ -30,7 +30,7 @@ text: "I did it just to prove to her I wasn't weak and I could kill anyone I wan
 kind: dialogue
 speaker: Jaehyuk
 image: /assets/aistudio/So_at_that_party_I_killed_Minhyung_9d37a540._
-text: "When I followed him, he was recording the woods with his cellphone, he said 'You scared me." before I attack him and smashed the cellphone."
+text: "When I followed him, he was recording the woods with his cellphone, he said 'You scared me,' before I attack him and smashed the cellphone."
 ---
 kind: dialogue
 speaker: Jaehyuk
@@ -400,13 +400,13 @@ text: "I just wanted to grab your hand and take you away from this town forever.
 kind: dialogue
 speaker: Jaehyuk
 image: /assets/aistudio/_Earlier_yesterday__I_finally_caught_Kyu._It_was_hard__but_he_couldn_t_fight_back._Then_Mingyu_told_me_where_you_were._I_just_wanted_to_grab_your_hand_and_take_you_away_from_this_town_forever._That_s_what_I_decided.__3aa531aa.png
-text: "After I got Suhwan and we went to the road, Hyunjun showed up and started talking. My head was pounding, I couldn't think... Then you ran off to find Siwoo, and I had to follow you."
+text: "After I got Suhwan and we went to the road, Hyunjoon showed up and started talking. My head was pounding, I couldn't think... Then you ran off to find Siwoo, and I had to follow you."
 
 ---
 kind: dialogue
 speaker: Jaehyuk
 image: /assets/aistudio/_Earlier_yesterday__I_finally_caught_Kyu._It_was_hard__but_he_couldn_t_fight_back._Then_Mingyu_told_me_where_you_were._I_just_wanted_to_grab_your_hand_and_take_you_away_from_this_town_forever._That_s_what_I_decided.__3aa531aa.png
-text: "We got to Siwoo's place, but time was running out. Siwoo quickly kicked us out, so we dropped Hyunjun off at home."
+text: "We got to Siwoo's place, but time was running out. Siwoo quickly kicked us out, so we dropped Hyunjoon off at home."
 
 ---
 kind: dialogue

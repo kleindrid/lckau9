@@ -2,7 +2,7 @@ title: Dorm 304 — Living Room
 date: Oct 24 · 20:52
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 1
 text: I’ve already told my mom. I’m dropping out of college and getting out of here.
 
@@ -12,7 +12,7 @@ atSeconds: 5
 text: But... you won't be able to leave town while you're under investigation.
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 9
 text: I'm going to talk to them at the police station. I have nothing to do with this... (saddened) And I have nothing to do with these deaths. They can't force me to stay here.
 
@@ -22,7 +22,7 @@ atSeconds: 15
 text: You said you were afraid of (...), but to me, he seems so normal...
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 19
 text: Has it ever crossed your mind that it could be him?
 
@@ -32,7 +32,7 @@ atSeconds: 23
 text: I don't think he would do something like that.
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 27
 text: Before we went to the party, he stalked (...) all the way down the street.
 
@@ -42,7 +42,7 @@ atSeconds: 31
 text: But he wouldn't kill someone over that, right?
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 35
 text: Huh? What's going on? Why are you defending him?
 
@@ -52,6 +52,6 @@ atSeconds: 39
 text: I'm not...
 
 ---
-speaker: Hyunjun
+speaker: Hyunjoon
 atSeconds: 42
 text: I'm going to sleep...

@@ -10,7 +10,7 @@ image: /assets/aistudio/Doorstepconfrontation_cc5c19a3.jpg
 
 ---
 kind: narration
-text: Arriving at the address Hyunjun gave him, Sanghyeok walks up to the front door carrying the box of Minhyung’s belongings. After a knock, the door cracks open—and Kim Hyukkyu is the one standing inside.
+text: Arriving at the address Hyunjoon gave him, Sanghyeok walks up to the front door carrying the box of Minhyung’s belongings. After a knock, the door cracks open—and Kim Hyukkyu is the one standing inside.
 
 ---
 kind: dialogue

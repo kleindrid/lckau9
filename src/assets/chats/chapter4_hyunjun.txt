@@ -2,7 +2,7 @@ id: hyunjun
 chapter: 4
 order: 1
 trigger: ch4_group_panic
-name: Hyunjun
+name: Hyunjoon
 subtitle: Dorm 304 · Private conversation
 number: +82 10-8812-3041
 avatar: hyunjun
@@ -11,7 +11,7 @@ unread: 1
 ---
 sender: me
 time: 08:45
-text: Hyunjun, talk to me privately for a second. Do you have any information?
+text: Hyunjoon, talk to me privately for a second. Do you have any information?
 
 ---
 sender: them
@@ -84,7 +84,7 @@ text: And Siwoo definitely knows we were dormmates. I'm sure Siwoo showed up on 
 ---
 sender: me
 time: 08:52
-text: You don't have to talk to him, Hyunjun. Just give me a name so I can look into it myself. If we stay quiet, none of us are safe.
+text: You don't have to talk to him, Hyunjoon. Just give me a name so I can look into it myself. If we stay quiet, none of us are safe.
 
 ---
 sender: them

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronLeft, Mic, Pause, Play, RotateCcw, Square } from 'lucide-react';
 import { VoiceRecordingItem, VoiceRecordingLine } from '../../types/phone';
+import { getSpeakerColorClass } from '../../utils/speakerColors';
 
 interface VoiceMemosAppProps {
   recordings: VoiceRecordingItem[];
@@ -31,20 +32,6 @@ const WAVE_BAR_SEEDS = [
   0.81, 0.43, 0.76, 0.91, 0.55, 0.41, 0.84, 0.66, 0.48, 0.79,
   0.61, 0.37, 0.86, 0.54, 0.71, 0.42, 0.63, 0.36,
 ];
-
-function getSpeakerColorClass(speaker: string): string {
-  const s = speaker.toLowerCase();
-  if (s.includes('unknown')) return 'text-red-400';
-  if (s.includes('audio file')) return 'text-red-300';
-  if (s.includes('audio cue')) return 'text-zinc-400';
-  if (s.includes('sanghyeok')) return 'text-emerald-300';
-  if (s.includes('eunhee')) return 'text-rose-300';
-  if (s.includes('jinseong')) return 'text-violet-300';
-  if (s.includes('wangho') || s.includes('hyunjun') || s.includes('minseok')) {
-    return 'text-amber-300';
-  }
-  return 'text-sky-300';
-}
 
 export const VoiceMemosApp: React.FC<VoiceMemosAppProps> = ({
   recordings,

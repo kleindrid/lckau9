@@ -11,7 +11,7 @@ Image: /assets/aistudio/moonpost1_084c4e0b.jpg
 Palette: #b45309, #451a03, #f59e0b
 Caption: Hi
 Comments:
-hyunjun | Hyunjun | hyunjun.c00 | 5h | Stop skipping morning lectures though.
+hyunjun | Hyunjoon | hyunjoon.c00 | 5h | Stop skipping morning lectures though.
 ghost | sua_02 | sua_02 | 15d | wait why did you cut your hair so good 😭
 chaewon | Baek Chaewon | chaewon.35mm | 15d | Didn't even recognize you in the hallway today.
 ghost | haneul.xoxo | haneul.xoxo | 14d | okay model?? answer my kakaotalk lol
@@ -44,7 +44,7 @@ Comments:
 mina | Song Mina | mina.arch | 6d | Wait which floor did you take this on?
 ghost | eunbi_03 | eunbi_03 | 6d | the elevator lighting is doing all the work honestly
 ghost | dain.ly | dain.ly | 6d | cute as always ♡
-hyunjun | Hyunjun | hyunjun.c00 | 5d | You literally went downstairs just for iced coffee and took a mirror pic.
+hyunjun | Hyunjoon | hyunjoon.c00 | 5d | You literally went downstairs just for iced coffee and took a mirror pic.
 
 ---
 Chapter: 1, 2, 3, 4, 5, 6
