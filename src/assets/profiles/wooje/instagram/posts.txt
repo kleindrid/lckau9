@@ -7,7 +7,7 @@ Location: Old District Bistro Terrace
 Time: 12 DAYS AGO
 Likes: 86
 Saved: false
-Image: /assets/aistudio/woojepost1_d0015f15.jpg
+Image: /assets/media/woojepost1_d0015f15.jpg
 Palette: #6d28d9, #2e1065, #a78bfa
 Caption: 
 Comments:

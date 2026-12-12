@@ -6,7 +6,7 @@ title: Realization
 location: Wooje's House
 dateTime: Sun, Nov 1 · 10:15
 summary: After Minseok's call, Sanghyeok brings himself to Wooje’s house, finding four broken friends in the room.
-image: /assets/aistudio/therelization_3de36d12.jpg
+image: /assets/media/therelization_3de36d12.jpg
 
 ---
 kind: narration

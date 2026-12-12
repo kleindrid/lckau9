@@ -30418,7 +30418,7 @@ export default function App() {
                           ch11SuhwanXThoughtDone &&
                           !ch11SuhwanTweetCaptured
                         }
-                        screenshotPreviewUrl="/assets/aistudio/image_05f27885.png"
+                        screenshotPreviewUrl="/assets/media/image_05f27885.png"
                         onProfileViewChange={setXActiveProfileId}
                         onTweetAnimationChange={setXTweetAnimating}
                         onAttemptLeaveBlockedProfile={() => {
@@ -30442,7 +30442,7 @@ export default function App() {
                                     date: 'Saturday, Oct 31 · 11:09',
                                     location: 'Screenshot · X',
                                     palette: ['#f4f4f5', '#cfd6ff', '#18181b'],
-                                    dataUrl: '/assets/aistudio/image_05f27885.png',
+                                    dataUrl: '/assets/media/image_05f27885.png',
                                     favorite: true,
                                     caption:
                                       "Suhwan (@suhwan_gg): 'just found out I was registered way later because my grandma LOST my birth certificate??? no bro how does that even happen'",

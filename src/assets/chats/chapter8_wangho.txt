@@ -139,7 +139,7 @@ text: Are you really okay right now?
 sender: them
 time: 22:11
 delay: 2600
-image: /assets/aistudio/image_feced896.png
+image: /assets/media/image_feced896.png
 text: Yeah, I’m okay. Just better now that I’m talking to you.
 
 ---

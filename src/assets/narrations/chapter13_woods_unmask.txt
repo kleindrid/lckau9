@@ -6,7 +6,7 @@ title: The Clearing — Unmasked
 location: Campus Woods · Moonlit Clearing
 dateTime: Mon, Nov 2 · 01:55
 summary: Mingyu keeps shouting as Wangho slips over to Sanghyeok's side, Suhwan stands pale and frozen, and Siwoo bursts into the clearing furious that he was tied up and his car was stolen—until the masked killer pulls off the mask, revealing Jaehyuk dropping his gun in tears as Suhwan breaks down beside him.
-image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
+image: /assets/media/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: narration

@@ -6,7 +6,7 @@ Chapter: 15
 Time: 42m
 Likes: 37
 Reposts: 5
-Image: /assets/aistudio/siwoofunnytweet_3744a5c2.jpg
+Image: /assets/media/siwoofunnytweet_3744a5c2.jpg
 Text: asked mingyu to make me a quick light snack and he walked out of the kitchen holding this
 Comments:
 mingyu | Mingyu | @jmingyu_fm | 34m | you said you were starving??
@@ -177,7 +177,7 @@ Chapter: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
 Time: 1d
 Likes: 5
 Reposts: 2
-Image: /assets/aistudio/image_b98828c8.png, /assets/aistudio/d5ce88c7a3a95599252c8617b251e275_e0092481.jpg 
+Image: /assets/media/image_b98828c8.png, /assets/media/d5ce88c7a3a95599252c8617b251e275_e0092481.jpg 
 Text: changing all the labs' wallpapers to this photo
 Comments:
 jaehyuk | Jaehyuk | @jh2912 | 1d | if you're bored get a job
@@ -284,7 +284,7 @@ Chapter: 1, 2, 3, 4, 5
 Time: 2d
 Likes: 18
 Reposts: 3
-Image: /assets/aistudio/image_1f7a43ad.png
+Image: /assets/media/image_1f7a43ad.png
 Text: me sitting on the floor in the hallway outside my room at 3am because that's the only outlet my charger still reaches
 Comments:
 jinseong | Park Jinseong | @jinseong_p | 2d | buy a two meter cable you absolute freak
@@ -296,7 +296,7 @@ Chapter: 1, 2, 3, 4, 5
 Time: 4d
 Likes: 24
 Reposts: 5
-Image: /assets/aistudio/image_ec7cb458.png
+Image: /assets/media/image_ec7cb458.png
 Text: jaehyuk waiting outside the clinic with his little customer service smile whenever someone walks by
 Comments:
 jaehyuk | Jaehyuk | @jh2912 | 4d | Delete this.
@@ -309,7 +309,7 @@ Chapter: 1, 2, 3, 4, 5
 Time: 6d
 Likes: 19
 Reposts: 2
-Image: /assets/aistudio/image_a2279446.png
+Image: /assets/media/image_a2279446.png
 Text: got caught in the rain walking back from the convenience store with no umbrella and zero will to live. actual live selfie
 Comments:
 kwanghee | Kwanghee | @kwanghee_live | 6d | did you at least save the snacks
@@ -321,7 +321,7 @@ Chapter: 2, 3, 4, 5
 Time: 8h
 Likes: 14
 Reposts: 2
-Image: /assets/aistudio/image_3fa81047.png
+Image: /assets/media/image_3fa81047.png
 Text: dohyeon opening the door today
 Comments:
 dohyeon | Dohyeon | @dohyeon_v | 7h | Wait until you need a ride again.
@@ -333,7 +333,7 @@ Chapter: 1, 2, 3, 4, 5
 Time: 8d
 Likes: 21
 Reposts: 4
-Image: /assets/aistudio/image_c2e96cdf.png
+Image: /assets/media/image_c2e96cdf.png
 Text: mingyu sitting on the couch 
 Comments:
 mingyu | Mingyu | @jmingyu_fm | 8d | THAT WAS ONE TIME AND THE MIX CAME OUT FIRE
@@ -347,7 +347,7 @@ Community: university
 Time: 11d
 Likes: 16
 Reposts: 1
-Image: /assets/aistudio/image_ea75c83f.png
+Image: /assets/media/image_ea75c83f.png
 Text: me squinting at my phone at 7am trying to read 140 unread messages in the university group chat about one missing microwave lid
 Comments:
 jihoon | Jihoon | @jihoonjjjj | 11d | didn't know you aged forty years overnight

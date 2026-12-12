@@ -796,43 +796,43 @@ export interface AmbienceHandle {
 export type HospitalAmbienceHandle = AmbienceHandle;
 
 const HOSPITAL_AMBIENCE_PATH =
-  '/assets/aistudio/freesound_community-hospital-busy-x-ray-room-tone-56441_c59a4c94.mp3';
+  '/assets/media/freesound_community-hospital-busy-x-ray-room-tone-56441_c59a4c94.mp3';
 
 const SUBURBAN_AMBIENCE_PATH =
-  '/assets/aistudio/Suburban_Neighborhood__Sound_Effect__02da62d0.mp3';
+  '/assets/media/Suburban_Neighborhood__Sound_Effect__02da62d0.mp3';
 
 const DORM_BLOOD_AMBIENCE_PATH =
-  '/assets/aistudio/melodierealm-the-last-memory-453759_67c62886.mp3';
+  '/assets/media/melodierealm-the-last-memory-453759_67c62886.mp3';
 
 const WOOJE_HOUSE_AMBIENCE_PATH =
-  '/assets/aistudio/Time_makes_it_hard_to_handle_abfc912e.mp3';
+  '/assets/media/Time_makes_it_hard_to_handle_abfc912e.mp3';
 
 const KYU_RESCUE_AMBIENCE_PATH =
-  '/assets/aistudio/keyframe_audio-paranormal-134601__1__14d271b4.mp3';
+  '/assets/media/keyframe_audio-paranormal-134601__1__14d271b4.mp3';
 
 const WANGHO_FLAT_AMBIENCE_PATH =
-  '/assets/aistudio/Time_anomaly_e6877fbc.mp3';
+  '/assets/media/Time_anomaly_e6877fbc.mp3';
 
 const OUTSIDE_BUILDING_AMBIENCE_PATH =
-  '/assets/aistudio/freesound_community-road-noise-2-59478_ff239148.mp3';
+  '/assets/media/freesound_community-road-noise-2-59478_ff239148.mp3';
 
 const WOODS_STANDOFF_AMBIENCE_PATH =
-  '/assets/aistudio/simplesound-horror-trailer-443327-Standoff___The_Truth_ef2b03ff.mp3';
+  '/assets/media/simplesound-horror-trailer-443327-Standoff___The_Truth_ef2b03ff.mp3';
 
 const WOODS_UNMASK_AMBIENCE_PATH =
-  '/assets/aistudio/denis-pavlov-music-sad-tragic-dramatic-music-slow-melancholic-194655-Unmasked_dfab590e.mp3';
+  '/assets/media/denis-pavlov-music-sad-tragic-dramatic-music-slow-melancholic-194655-Unmasked_dfab590e.mp3';
 
 const WOODS_CONFESSION_AMBIENCE_PATH =
-  '/assets/aistudio/denis-pavlov-music-abandoned-loss-memory-sad-tragic-grief-music-618376The_Confession_7886c949.mp3';
+  '/assets/media/denis-pavlov-music-abandoned-loss-memory-sad-tragic-grief-music-618376The_Confession_7886c949.mp3';
 
 const WOODS_GRANDMOTHER_FIRE_AMBIENCE_PATH =
-  '/assets/aistudio/konstantinpazuzustudio-the-smiling-entity-horror-ambience-544322The_Grandmother_fire_9cc18c31.mp3';
+  '/assets/media/konstantinpazuzustudio-the-smiling-entity-horror-ambience-544322The_Grandmother_fire_9cc18c31.mp3';
 
 const WOODS_WHOLE_TRUTH_AMBIENCE_PATH =
-  '/assets/aistudio/leberch-funeral-525019The_Whole_Truth_cef84c20.mp3';
+  '/assets/media/leberch-funeral-525019The_Whole_Truth_cef84c20.mp3';
 
 const DEC23_CAR_TRAFFIC_AMBIENCE_PATH =
-  '/assets/aistudio/freesound_community-traffic-on-wet-road-49064_86383a2c.mp3';
+  '/assets/media/freesound_community-traffic-on-wet-road-49064_86383a2c.mp3';
 
 interface LoopingAmbienceOptions {
   loopStartSec?: number;

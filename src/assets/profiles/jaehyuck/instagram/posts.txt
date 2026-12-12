@@ -11,7 +11,7 @@ Location:
 Time: 300 DAYS AGO
 Likes: 309
 Saved: false
-Image: /assets/aistudio/jaehyukpost2_b71a93e6.jpg
+Image: /assets/media/jaehyukpost2_b71a93e6.jpg
 Palette: #064e3b, #022c22, #6ee7b7
 Caption: Thank  you, I will miss you all.
 Comments:
@@ -24,7 +24,7 @@ Location: Old Stairwell
 Time: 16 DAYS AGO
 Likes: 184
 Saved: false
-Image: /assets/aistudio/jaehyukpost2_115db400.jpg
+Image: /assets/media/jaehyukpost2_115db400.jpg
 Palette: #18181b, #27272a, #71717a
 Caption: Imagine falling off there.
 Comments:
@@ -38,7 +38,7 @@ Location: Gyeong-gwan Rail Crossing
 Time: 29 DAYS AGO
 Likes: 217
 Saved: false
-Image: /assets/aistudio/jaehyukpost3_3a2bf752.jpg
+Image: /assets/media/jaehyukpost3_3a2bf752.jpg
 Palette: #09090b, #27272a, #a16207
 Caption: Late. Always. Late
 Comments:
@@ -51,7 +51,7 @@ Location: Back Alley Wall
 Time: 16 DAYS AGO
 Likes: 263
 Saved: false
-Image: /assets/aistudio/jaehyukpost4_9b3e2322.jpg
+Image: /assets/media/jaehyukpost4_9b3e2322.jpg
 Palette: #1c1917, #44403c, #a8a29e
 Caption: Shortcut.
 Comments:
@@ -65,7 +65,7 @@ Location: Old District Perimeter
 Time: 22 DAYS AGO
 Likes: 198
 Saved: false
-Image: /assets/aistudio/jaehyukpost5_66f3370e.jpg
+Image: /assets/media/jaehyukpost5_66f3370e.jpg
 Palette: #09090b, #18181b, #52525b
 Caption: is it? 
 Comments:
@@ -78,7 +78,7 @@ Location: Seongnam Neighborhood
 Time: May 11, 2025
 Likes: 241
 Saved: false
-Image: /assets/aistudio/jaehyukpost1_8101c110.jpg
+Image: /assets/media/jaehyukpost1_8101c110.jpg
 Palette: #022c22, #047857, #34d399
 Caption: How strange.
 Comments:

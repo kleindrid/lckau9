@@ -294,7 +294,7 @@ export const XApp: React.FC<{
   highlightPostNeedle,
   tweetCaptured = false,
   blockLeaveProfile = false,
-  screenshotPreviewUrl = '/assets/aistudio/image_05f27885.png',
+  screenshotPreviewUrl = '/assets/media/image_05f27885.png',
   onTweetCaptured,
   onProfileViewChange,
   onAttemptLeaveBlockedProfile,

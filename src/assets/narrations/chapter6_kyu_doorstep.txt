@@ -6,7 +6,7 @@ title: Doorstep Confrontation with Kyu
 location: Seongnam Side-Street House
 dateTime: Mon, Oct 26 · 17:40
 summary: Sanghyeok brings Minhyung's box to Minseok's address and meets Kim Hyukkyu at the door, learning Minseok vanished after a fight.
-image: /assets/aistudio/Doorstepconfrontation_cc5c19a3.jpg
+image: /assets/media/Doorstepconfrontation_cc5c19a3.jpg
 
 ---
 kind: narration

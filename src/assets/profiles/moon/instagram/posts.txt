@@ -7,7 +7,7 @@ Location:
 Time: 15 days AGO
 Likes: 842
 Saved: false
-Image: /assets/aistudio/moonpost1_084c4e0b.jpg
+Image: /assets/media/moonpost1_084c4e0b.jpg
 Palette: #b45309, #451a03, #f59e0b
 Caption: Hi
 Comments:
@@ -23,7 +23,7 @@ Location: Gyeong-gwan
 Time: 200 DAYS AGO
 Likes: 1120
 Saved: false
-Image: /assets/aistudio/moonpost2_aa8ce2c4.jpg
+Image: /assets/media/moonpost2_aa8ce2c4.jpg
 Palette: #1d4ed8, #1e1b4b, #93c5fd
 Caption: 
 Comments:
@@ -37,7 +37,7 @@ Location: Gyeong-gwan Dorm Elevator
 Time: 6 DAYS AGO
 Likes: 965
 Saved: false
-Image: /assets/aistudio/moonpost3_752cf6e0.jpg
+Image: /assets/media/moonpost3_752cf6e0.jpg
 Palette: #18181b, #3f3f46, #e4e4e7
 Caption: 
 Comments:
@@ -52,7 +52,7 @@ Location: Gyeong-gwan Alleyway
 Time: 10 DAYS AGO
 Likes: 784
 Saved: false
-Image: /assets/aistudio/moonpost4_5aa6c122.jpg
+Image: /assets/media/moonpost4_5aa6c122.jpg
 Palette: #09090b, #27272a, #71717a
 Caption: Walking back after midnight.
 Comments:
@@ -66,7 +66,7 @@ Location: East Coast Beach
 Time: 28 DAYS AGO
 Likes: 1340
 Saved: false
-Image: /assets/aistudio/moonpost2_2861f898.jpg
+Image: /assets/media/moonpost2_2861f898.jpg
 Palette: #0f172a, #1e3a8a, #93c5fd
 Caption: Freezing wind by the water.
 Comments:

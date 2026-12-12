@@ -6,7 +6,7 @@ title: The Clearing — Standoff & The Truth
 location: Campus Woods · Moonlit Clearing
 dateTime: Mon, Nov 2 · 01:46
 summary: Sanghyeok creeps up to the clearing where Wangho and the masked killer are arguing, steps out when the killer aims a gun at Wangho, reveals that Shin Eunhee—not the original Rabbit Killer—is his real mother and Geumjae is not his brother, before Mingyu bursts out of the trees shouting Siwoo's name.
-image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
+image: /assets/media/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: narration

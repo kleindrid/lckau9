@@ -7,7 +7,7 @@ Location: Gyeong-gwan
 Time: 10m
 Likes: 2140
 Saved: false
-Images: /assets/aistudio/image_9e61e0a6.png, /assets/aistudio/image_e8a1fb4c.png, /assets/aistudio/image_a52e4afa.png, /assets/aistudio/image_8737a648.png
+Images: /assets/media/image_9e61e0a6.png, /assets/media/image_e8a1fb4c.png, /assets/media/image_a52e4afa.png, /assets/media/image_8737a648.png
 Palette: #64748b, #94a3b8, #e2e8f0
 Caption: You were my best friend, and for a long time, you were my love. Today dawned clear and quiet, in a way I hadn't known in days; when I looked up at the bright morning sky, I felt something different. I felt that you were okay, in spite of everything. It's hard to accept that the world is going to keep turning or that life is going to keep happening—it doesn't feel fair, or even survivable.
 
@@ -29,7 +29,7 @@ Location: Gyeong-gwan
 Time: 7 DAYS AGO
 Likes: 1245
 Saved: false
-Image: /assets/aistudio/image_b2ea0840.png
+Image: /assets/media/image_b2ea0840.png
 Palette: #1e293b, #475569, #cbd5e1
 Caption: rare quiet afternoon
 Comments:
@@ -45,7 +45,7 @@ Location: Gyeong-gwan
 Time: 14 DAYS AGO
 Likes: 980
 Saved: false
-Image: /assets/aistudio/image_7d3e1318.png
+Image: /assets/media/image_7d3e1318.png
 Palette: #27272a, #3f3f46, #d4d4d8
 Caption: too cold to walk back without a jacket now
 Comments:
@@ -61,7 +61,7 @@ Location: The Bund, Shanghai
 Time: 34 DAYS AGO
 Likes: 1580
 Saved: false
-Image: /assets/aistudio/image_f6899e96.png
+Image: /assets/media/image_f6899e96.png
 Tagged: dohyeon | @dohyeon.vip
 Palette: #09090b, #1e1b4b, #a855f7
 Caption: still thinking about that midnight walk by the river @dohyeon.vip
@@ -78,7 +78,7 @@ Location: Gyeong-gwan Campus Path
 Time: 200 DAYS AGO
 Likes: 845
 Saved: false
-Image: /assets/aistudio/wanghopost1_5ebab974.jpg
+Image: /assets/media/wanghopost1_5ebab974.jpg
 Palette: #4338ca, #1e1b4b, #64748b
 Caption: 
 Comments:
@@ -94,7 +94,7 @@ Location: Campus
 Time: 42 DAYS AGO
 Likes: 1120
 Saved: false
-Image: /assets/aistudio/wanghopost2_b6adb0d0.jpg
+Image: /assets/media/wanghopost2_b6adb0d0.jpg
 Palette: #1e293b, #334155, #64748b
 Caption: webcam pic
 Comments:
@@ -111,7 +111,7 @@ Location: Gyeong-gwan
 Time: 20 DAYS AGO
 Likes: 790
 Saved: false
-Image: /assets/aistudio/wanghopost4_7aafdbb8.jpg
+Image: /assets/media/wanghopost4_7aafdbb8.jpg
 Palette: #0f172a, #1e293b, #64748b
 Caption: 
 Comments:
@@ -126,7 +126,7 @@ Location: Gyeong-gwan Old District
 Time: 2 DAYS AGO
 Likes: 684
 Saved: false
-Image: /assets/aistudio/wanghopost8_20309af7.jpg
+Image: /assets/media/wanghopost8_20309af7.jpg
 Palette: #1e293b, #334155, #475569
 Caption: Lately, it’s been hard to shake the weight in my chest. Some days the loneliness just sits on you, heavy and hollow, no matter how hard you try to keep moving forward. But it’s more than just the silence getting to me this week. The same shadow that took everything from me years ago is creeping around again, stirring up old nightmares I thought were buried. I want to believe everything will be ok, anyway, stay safe.
 Comments:

@@ -53,33 +53,33 @@ const PROFILE_AVATARS = loadProfileAvatars();
 // Uploaded social media icons (WhatsApp, X, Instagram only — never used on Case Files)
 const RAW_SOCIAL_MEDIA_AVATARS: Record<string, string> = {
   ...PROFILE_AVATARS,
-  dohyeon: '/assets/aistudio/Dohyeon_54ba48bc.png',
-  wangho: '/assets/aistudio/Wangho_16f58163_16f58163.png',
-  hyunjun: '/assets/aistudio/Hyunjun_bbecb531.png',
-  jihoon: '/assets/aistudio/Jihoon_6aef5e78.png',
-  kyu: '/assets/aistudio/Hyukkyu_8961c897.png',
-  hyukkyu: '/assets/aistudio/Hyukkyu_8961c897.png',
-  minhyung: '/assets/aistudio/minhyung_faeccdee.png',
-  minseok: '/assets/aistudio/minseok_6f53edbb.png',
-  moon: '/assets/aistudio/Moon_16f68cdc.jpg',
-  chaewon: '/assets/aistudio/BAEKCHAEWON_c6256561.jpg',
-  seoyun: '/assets/aistudio/HANSEOYUN_cebf9276.jpg',
-  soyeon: '/assets/aistudio/KANGSOYEON_dbe80e14.jpg',
-  yuna: '/assets/aistudio/PARKMINA_f4f1bf14.jpg',
-  mina: '/assets/aistudio/SONGMINA_4283b085.jpg',
-  wooje: '/assets/aistudio/Wooje_82a7c0c1.jpeg',
-  geumjae: '/assets/aistudio/geumjae_dd9cc008.jpg',
-  jaehyuk: '/assets/aistudio/jaehyuk_547fff0f.jpg',
-  jaehyuck: '/assets/aistudio/jaehyuk_547fff0f.jpg',
-  kiin: '/assets/aistudio/kiin_ab2cd0d8.jpg',
-  kwanghee: '/assets/aistudio/kwanghee_efd3e62e.jpg',
-  mingyu: '/assets/aistudio/mingyu_8a294312.jpg',
-  sanghyeok: '/assets/aistudio/sanghyeok_d6878c10.jpg',
-  siwoo: '/assets/aistudio/siwoo_cb90276a.jpg',
-  suhwan: '/assets/aistudio/suhwan_4520cf29.jpg',
-  eunji: '/assets/aistudio/eunji_3e4b949a.jpg',
-  jinseong: '/assets/aistudio/image_6662ae42.png',
-  twinskulls: '/assets/aistudio/image_27a05910.png',
+  dohyeon: '/assets/media/Dohyeon_54ba48bc.png',
+  wangho: '/assets/media/Wangho_16f58163_16f58163.png',
+  hyunjun: '/assets/media/Hyunjun_bbecb531.png',
+  jihoon: '/assets/media/Jihoon_6aef5e78.png',
+  kyu: '/assets/media/Hyukkyu_8961c897.png',
+  hyukkyu: '/assets/media/Hyukkyu_8961c897.png',
+  minhyung: '/assets/media/minhyung_faeccdee.png',
+  minseok: '/assets/media/minseok_6f53edbb.png',
+  moon: '/assets/media/Moon_16f68cdc.jpg',
+  chaewon: '/assets/media/BAEKCHAEWON_c6256561.jpg',
+  seoyun: '/assets/media/HANSEOYUN_cebf9276.jpg',
+  soyeon: '/assets/media/KANGSOYEON_dbe80e14.jpg',
+  yuna: '/assets/media/PARKMINA_f4f1bf14.jpg',
+  mina: '/assets/media/SONGMINA_4283b085.jpg',
+  wooje: '/assets/media/Wooje_82a7c0c1.jpeg',
+  geumjae: '/assets/media/geumjae_dd9cc008.jpg',
+  jaehyuk: '/assets/media/jaehyuk_547fff0f.jpg',
+  jaehyuck: '/assets/media/jaehyuk_547fff0f.jpg',
+  kiin: '/assets/media/kiin_ab2cd0d8.jpg',
+  kwanghee: '/assets/media/kwanghee_efd3e62e.jpg',
+  mingyu: '/assets/media/mingyu_8a294312.jpg',
+  sanghyeok: '/assets/media/sanghyeok_d6878c10.jpg',
+  siwoo: '/assets/media/siwoo_cb90276a.jpg',
+  suhwan: '/assets/media/suhwan_4520cf29.jpg',
+  eunji: '/assets/media/eunji_3e4b949a.jpg',
+  jinseong: '/assets/media/image_6662ae42.png',
+  twinskulls: '/assets/media/image_27a05910.png',
 };
 
 const SOCIAL_MEDIA_AVATARS: Record<string, string> = Object.fromEntries(
@@ -615,7 +615,7 @@ export const CH5_JOURNAL_SCRIPT: JournalScriptedIntro =
 export const CH1_MINHYUNG_ALLSTAR_STORY: IgStoryItem = {
   id: 'ig-story-minhyung-ch1',
   accountId: 'minhyung',
-  imageUrl: resolveAssetUrl('/assets/aistudio/image_7f0ea882.png')!,
+  imageUrl: resolveAssetUrl('/assets/media/image_7f0ea882.png')!,
   caption:
     'It still hasn’t fully sunk in... I would do anything to hear that sound one more time. Justice for Allstar.',
   location: 'Seongnam Live Stage',
@@ -625,7 +625,7 @@ export const CH1_MINHYUNG_ALLSTAR_STORY: IgStoryItem = {
 export const CH3_MINSEOK_4EVER_STORY: IgStoryItem = {
   id: 'ig-story-minseok-ch3',
   accountId: 'minseok',
-  imageUrl: resolveAssetUrl('/assets/aistudio/image_5b57a1d4.png')!,
+  imageUrl: resolveAssetUrl('/assets/media/image_5b57a1d4.png')!,
   caption: '',
   time: '1h',
 };
@@ -633,7 +633,7 @@ export const CH3_MINSEOK_4EVER_STORY: IgStoryItem = {
 export const CH4_JAEHYUK_GRASS_STORY: IgStoryItem = {
   id: 'ig-story-jaehyuk-ch4',
   accountId: 'jaehyuk',
-  imageUrl: resolveAssetUrl('/assets/aistudio/image_a6652096.png')!,
+  imageUrl: resolveAssetUrl('/assets/media/image_a6652096.png')!,
   caption: '',
   time: '2h',
 };
@@ -641,7 +641,7 @@ export const CH4_JAEHYUK_GRASS_STORY: IgStoryItem = {
 export const CH5_JIHOON_DINNER_STORY: IgStoryItem = {
   id: 'ig-story-jihoon-ch5',
   accountId: 'jihoon',
-  imageUrl: resolveAssetUrl('/assets/aistudio/image_9fab2999.png')!,
+  imageUrl: resolveAssetUrl('/assets/media/image_9fab2999.png')!,
   caption: 'stop to get food.',
   taggedHandle: '@suhwan.p',
   taggedAccountId: 'suhwan',
@@ -652,7 +652,7 @@ export const CH5_JIHOON_DINNER_STORY: IgStoryItem = {
 export const CH6_SIWOO_GAS_STORY: IgStoryItem = {
   id: 'ig-story-siwoo-mon2am',
   accountId: 'siwoo',
-  imageUrl: resolveAssetUrl('/assets/aistudio/image_f68fb420.png')!,
+  imageUrl: resolveAssetUrl('/assets/media/image_f68fb420.png')!,
   caption: '04:00 AM.',
   taggedHandle: '@dohyeon.vip',
   taggedAccountId: 'dohyeon',
@@ -663,7 +663,7 @@ export const CH6_SIWOO_GAS_STORY: IgStoryItem = {
 export const CH7_WOOJE_JACKET_STORY: IgStoryItem = {
   id: 'ig-story-wooje-ch7',
   accountId: 'wooje',
-  imageUrl: resolveAssetUrl('/assets/aistudio/image_5e8dfc9c.png')!,
+  imageUrl: resolveAssetUrl('/assets/media/image_5e8dfc9c.png')!,
   caption: 'Dohyeon hyung gifted me!!!',
   time: '4h',
 };
@@ -671,7 +671,7 @@ export const CH7_WOOJE_JACKET_STORY: IgStoryItem = {
 export const CH7_TWINSKULLS_CAMPFIRE_STORY: IgStoryItem = {
   id: 'ig-story-twinskulls-ch7',
   accountId: 'twinskulls',
-  imageUrl: resolveAssetUrl('/assets/aistudio/image_06277ca7.png')!,
+  imageUrl: resolveAssetUrl('/assets/media/image_06277ca7.png')!,
   caption:
     'Today’s live stream is going 2be FIRE!!!!!!! If the Bunny shows up, were gonna catch him on live!!',
   location: 'Gyeong-gwan Woods',
@@ -682,7 +682,7 @@ export const CH15_SUHWAN_CATS_STORY: IgStoryItem = {
   id: 'ig-story-suhwan-ch15',
   accountId: 'suhwan',
   imageUrl: resolveAssetUrl(
-    '/assets/aistudio/suhwanstorieswanghohyungcats_d3daa752.jpg'
+    '/assets/media/suhwanstorieswanghohyungcats_d3daa752.jpg'
   )!,
   caption: "wangho hyung's cats",
   taggedHandle: '@wangho.han',
@@ -694,7 +694,7 @@ export const CH15_WOOJE_BIKE_STORY: IgStoryItem = {
   id: 'ig-story-wooje-ch15',
   accountId: 'wooje',
   imageUrl: resolveAssetUrl(
-    '/assets/aistudio/woojestoriestaggingsuhwan_28b11d77.jpg'
+    '/assets/media/woojestoriestaggingsuhwan_28b11d77.jpg'
   )!,
   caption: '',
   taggedHandle: '@suhwan.p',
@@ -707,7 +707,7 @@ export const CH15_MINSEOK_PIZZA_STORY: IgStoryItem = {
   id: 'ig-story-minseok-ch15',
   accountId: 'minseok',
   imageUrl: resolveAssetUrl(
-    '/assets/aistudio/minseokstoryttaggingkyu_e67e2a9d.jpg'
+    '/assets/media/minseokstoryttaggingkyu_e67e2a9d.jpg'
   )!,
   caption: 'a post is not an invite!',
   taggedHandle: '@kyuhyukim',
@@ -719,7 +719,7 @@ export const CH15_MINGYU_PLUSH_STORY: IgStoryItem = {
   id: 'ig-story-mingyu-ch15',
   accountId: 'mingyu',
   imageUrl: resolveAssetUrl(
-    '/assets/aistudio/mingyustorytagginjihoon_ce2584c7.jpg'
+    '/assets/media/mingyustorytagginjihoon_ce2584c7.jpg'
   )!,
   caption: 'found his twin',
   taggedHandle: '@jihoonjjjj',
@@ -730,7 +730,7 @@ export const CH15_MINGYU_PLUSH_STORY: IgStoryItem = {
 export const CH15_SIWOO_FOOD_STORY: IgStoryItem = {
   id: 'ig-story-siwoo-ch15',
   accountId: 'siwoo',
-  imageUrl: resolveAssetUrl('/assets/aistudio/siwooinstastories_b6c129ec.jpg')!,
+  imageUrl: resolveAssetUrl('/assets/media/siwooinstastories_b6c129ec.jpg')!,
   caption: '',
   time: '5h',
 };
@@ -739,7 +739,7 @@ export const CH15_DEC12_HYUNJUN_GRAD_STORY: IgStoryItem = {
   id: 'ig-story-hyunjun-ch15-dec12',
   accountId: 'hyunjun',
   imageUrl: resolveAssetUrl(
-    '/assets/aistudio/hyunjunstorieschap15dec12_88eb59f0.jpg'
+    '/assets/media/hyunjunstorieschap15dec12_88eb59f0.jpg'
   )!,
   caption: 'graduation day 🎓',
   location: 'Gyeong-gwan University',
@@ -750,7 +750,7 @@ export const CH15_DEC12_WANGHO_MEMORIAL_STORY: IgStoryItem = {
   id: 'ig-story-wangho-ch15-dec12',
   accountId: 'wangho',
   imageUrl: resolveAssetUrl(
-    '/assets/aistudio/wanghostoriesdec12youwillalwaysbeloved_a714551a.jpg'
+    '/assets/media/wanghostoriesdec12youwillalwaysbeloved_a714551a.jpg'
   )!,
   caption: 'you will always be loved. 🤍',
   time: '25m',
@@ -1804,7 +1804,7 @@ const CH8_WANGHO_FINAL_FALLBACK_SCRIPT: ScriptedChatStep[] = [
     time: '22:11',
     delayMs: 2600,
     text: 'Yeah, I’m okay. Look—I’m safe at home.',
-    imageUrl: resolveAssetUrl('/assets/aistudio/image_feced896.png'),
+    imageUrl: resolveAssetUrl('/assets/media/image_feced896.png'),
   },
   {
     id: 'ch8-wf-23',
@@ -3537,13 +3537,13 @@ export const WANGHO_DNA_PDF_PAGES = [
     id: 'wangho-dna-pdf-1',
     label: 'Page 1',
     fileName: 'GGUH_DNA_Report_Page1.pdf',
-    imageUrl: '/assets/aistudio/Prancheta_1-100_bba633b9.jpg',
+    imageUrl: '/assets/media/Prancheta_1-100_bba633b9.jpg',
   },
   {
     id: 'wangho-dna-pdf-2',
     label: 'Page 2',
     fileName: 'GGUH_DNA_Report_Page2.pdf',
-    imageUrl: '/assets/aistudio/Prancheta_2-100_53c691e6.jpg',
+    imageUrl: '/assets/media/Prancheta_2-100_53c691e6.jpg',
   },
 ];
 
@@ -4678,7 +4678,7 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'hj-ms-ch11-13',
     sender: 'them',
-    imageUrl: resolveAssetUrl('/assets/aistudio/image_39eb99e2.png'),
+    imageUrl: resolveAssetUrl('/assets/media/image_39eb99e2.png'),
     text: '',
     time: 'Sunday, 17:10',
     delayMs: 1550,
@@ -4700,7 +4700,7 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'hj-ms-ch11-16',
     sender: 'them',
-    imageUrl: resolveAssetUrl('/assets/aistudio/image_e821440e.png'),
+    imageUrl: resolveAssetUrl('/assets/media/image_e821440e.png'),
     text: "Sanghyeok's room is a total mess—it's a ton of papers with all our information and photos everywhere. That guy is a stalker, 100% the killer.",
     time: 'Sunday, 17:12',
     delayMs: 2650,
@@ -5551,7 +5551,7 @@ export const CH13_MINSEOK_NIGHT_SCRIPT: ScriptedChatStep[] = [
     id: 'sh-ms-ch12-m2',
     sender: 'me',
     text: '📷 Image attached',
-    imageUrl: resolveAssetUrl('/assets/aistudio/image_02a9b2a2.png'),
+    imageUrl: resolveAssetUrl('/assets/media/image_02a9b2a2.png'),
     time: 'Monday, 00:29',
     delayMs: 1600,
     read: true,
@@ -6489,7 +6489,7 @@ export const CH14_MINSEOK_HOSPITAL_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH14_PARK_BACKGROUND_IMAGE =
-  '/assets/aistudio/image_8546b89e.png';
+  '/assets/media/image_8546b89e.png';
 
 export const CH14_PARK_SUBTITLES: BlackScreenSubtitleBeat[] = [
   {
@@ -7924,8 +7924,8 @@ export const CH15_JAEHYUK_TRIAL_PDF_PAGES = [
     label: 'Page 1',
     fileName: 'Preliminary_Judicial_Summary_Park_Jaehyuk.pdf',
     imageUrl:
-      resolveAssetUrl('/assets/aistudio/image_dd297548.png') ??
-      '/assets/aistudio/image_dd297548.png',
+      resolveAssetUrl('/assets/media/image_dd297548.png') ??
+      '/assets/media/image_dd297548.png',
   },
 ];
 
@@ -8312,7 +8312,7 @@ export const CH15_MINSEOK_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH15_GRAD_BACKGROUND_IMAGE =
-  '/assets/aistudio/image_c4aa35ad.png';
+  '/assets/media/image_c4aa35ad.png';
 
 export const CH15_GRAD_SUBTITLES: BlackScreenSubtitleBeat[] = [
   {
@@ -8548,12 +8548,12 @@ export const CH15_MINSEOK_NIGHT_SCRIPT: ScriptedChatStep[] = [
     sender: 'me',
     text: '',
     imageUrls: [
-      resolveAssetUrl('/assets/aistudio/image_68782242.png') ??
-        '/assets/aistudio/image_68782242.png',
-      resolveAssetUrl('/assets/aistudio/image__2__e6935056.png') ??
-        '/assets/aistudio/image__2__e6935056.png',
-      resolveAssetUrl('/assets/aistudio/image__1__eef5fac2.png') ??
-        '/assets/aistudio/image__1__eef5fac2.png',
+      resolveAssetUrl('/assets/media/image_68782242.png') ??
+        '/assets/media/image_68782242.png',
+      resolveAssetUrl('/assets/media/image__2__e6935056.png') ??
+        '/assets/media/image__2__e6935056.png',
+      resolveAssetUrl('/assets/media/image__1__eef5fac2.png') ??
+        '/assets/media/image__1__eef5fac2.png',
     ],
     blurredPhotoLabel: '+14 photos',
     time: 'Saturday, 22:01',
@@ -8870,7 +8870,7 @@ export const CH15_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH15_DEC23_CAR_BACKGROUND_IMAGE =
-  '/assets/aistudio/image_65ce1bad.png';
+  '/assets/media/image_65ce1bad.png';
 
 export const CH15_DEC23_CAR_SUBTITLES: BlackScreenSubtitleBeat[] = [
   {
@@ -10744,7 +10744,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     location: '',
     palette: ['#cbd5e1', '#94a3b8', '#475569'],
     dataUrl: resolveAssetUrl(
-      '/assets/aistudio/4b305bbba9ba2151b0e68931d2303492_9f35d319.jpg'
+      '/assets/media/4b305bbba9ba2151b0e68931d2303492_9f35d319.jpg'
     ),
     favorite: true,
     caption: '',
@@ -10756,7 +10756,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'Oct 19 · 16:05',
     location: '',
     palette: ['#0f172a', '#475569', '#bae6fd'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_2f71bb48.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_2f71bb48.png'),
     favorite: false,
     caption: '',
     source: 'camera',
@@ -10767,7 +10767,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'Oct 18 · 11:30',
     location: '',
     palette: ['#334155', '#94a3b8', '#e2e8f0'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_34e6aa77.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_34e6aa77.png'),
     favorite: false,
     caption: '',
     source: 'camera',
@@ -10778,7 +10778,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'Oct 10 · 23:40',
     location: '',
     palette: ['#be123c', '#fda4af', '#f5f5f4'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_90f10aa1.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_90f10aa1.png'),
     favorite: false,
     caption: '',
     source: 'gallery',
@@ -10789,7 +10789,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'Sep 13 · 17:10',
     location: '',
     palette: ['#b45309', '#d97706', '#a8a29e'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_2e5740ba.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_2e5740ba.png'),
     favorite: false,
     caption: '',
     source: 'camera',
@@ -10801,7 +10801,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     location: '',
     palette: ['#78350f', '#92400e', '#d6d3d1'],
     dataUrl: resolveAssetUrl(
-      '/assets/aistudio/9ac0b778907103c0afe4df6f5aba9ebb_e8cb718c.jpg'
+      '/assets/media/9ac0b778907103c0afe4df6f5aba9ebb_e8cb718c.jpg'
     ),
     favorite: false,
     caption: '',
@@ -10814,7 +10814,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     location: '',
     palette: ['#7f1d1d', '#991b1b', '#1f2937'],
     dataUrl: resolveAssetUrl(
-      '/assets/aistudio/f929a65eb338cf7bc317cc33ded6b0d7_a3eb6b58.jpg'
+      '/assets/media/f929a65eb338cf7bc317cc33ded6b0d7_a3eb6b58.jpg'
     ),
     favorite: false,
     caption: '',
@@ -10826,7 +10826,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'Jul 22 · 13:20',
     location: '',
     palette: ['#991b1b', '#d97706', '#e7e5e4'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_18b40cbf.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_18b40cbf.png'),
     favorite: true,
     caption: '',
     source: 'gallery',
@@ -10838,7 +10838,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     location: '',
     palette: ['#f5ebe0', '#e3d5ca', '#d5bdaf'],
     dataUrl: resolveAssetUrl(
-      '/assets/aistudio/e56493ca2058be56006468988bba7aa0_2087155f.jpg'
+      '/assets/media/e56493ca2058be56006468988bba7aa0_2087155f.jpg'
     ),
     favorite: true,
     caption: '',
@@ -10851,7 +10851,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     location: '',
     palette: ['#18181b', '#27272a', '#ea580c'],
     dataUrl: resolveAssetUrl(
-      '/assets/aistudio/e30c2fcfe5a4a21fd9f47ec82c7582d0_a0d77d67.jpg'
+      '/assets/media/e30c2fcfe5a4a21fd9f47ec82c7582d0_a0d77d67.jpg'
     ),
     favorite: false,
     caption: '',
@@ -10864,7 +10864,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     location: '',
     palette: ['#44403c', '#78716c', '#d6d3d1'],
     dataUrl: resolveAssetUrl(
-      '/assets/aistudio/07729bac696f9bd979762f151ed8b653_33a1a0a5.jpg'
+      '/assets/media/07729bac696f9bd979762f151ed8b653_33a1a0a5.jpg'
     ),
     favorite: false,
     caption: '',
@@ -10876,7 +10876,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'May 30 · 17:55',
     location: '',
     palette: ['#365314', '#57534e', '#d6d3d1'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_b5cbfff4.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_b5cbfff4.png'),
     favorite: false,
     caption: '',
     source: 'camera',
@@ -10887,7 +10887,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'May 23 · 13:24',
     location: '',
     palette: ['#57534e', '#a8a29e', '#fef3c7'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_e32903d9.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_e32903d9.png'),
     favorite: false,
     caption: '',
     source: 'gallery',
@@ -10898,7 +10898,7 @@ export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
     date: 'May 12 · 15:45',
     location: '',
     palette: ['#3f6212', '#78350f', '#a8a29e'],
-    dataUrl: resolveAssetUrl('/assets/aistudio/image_e56e31dc.png'),
+    dataUrl: resolveAssetUrl('/assets/media/image_e56e31dc.png'),
     favorite: true,
     caption: '',
     source: 'camera',

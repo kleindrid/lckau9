@@ -6,7 +6,7 @@ title: Where are you?
 location: Dorm 500 · Siwoo's Apartment
 dateTime: Sun, Nov 1 · 22:10
 summary: Twenty minutes after chatting with Sanghyeok, Wangho calls secretly from outside Siwoo's apartment building.
-image: /assets/aistudio/whereareyou_ffb68388.jpg
+image: /assets/media/whereareyou_ffb68388.jpg
 
 ---
 kind: narration

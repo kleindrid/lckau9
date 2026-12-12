@@ -7,7 +7,7 @@ Location: Campus Sidewalk
 Time: 1 DAY AGO
 Likes: 194
 Saved: false
-Image: /assets/aistudio/hyunjuninstapost_cb9bf917.jpg
+Image: /assets/media/hyunjuninstapost_cb9bf917.jpg
 Palette: #334155, #1e293b, #94a3b8
 Caption: stopped on my walk to campus and ended up staring at these two for ten minutes
 Comments:
@@ -21,7 +21,7 @@ Location: Gyeong-gwan
 Time: 4 DAYS AGO
 Likes: 342
 Saved: false
-Image: /assets/aistudio/hyunjuninstapostthanksfriends_5ce8b00c.jpg
+Image: /assets/media/hyunjuninstapostthanksfriends_5ce8b00c.jpg
 Palette: #18181b, #27272a, #f59e0b
 Caption: thanks, friends. we still think about you every day. 🕯️
 Comments:
@@ -35,7 +35,7 @@ Location: Commercial St Gift Shop
 Time: 36 DAYS AGO
 Likes: 112
 Saved: false
-Image: /assets/aistudio/hyunjunpost1_f2665dcd.jpg
+Image: /assets/media/hyunjunpost1_f2665dcd.jpg
 Palette: #475569, #0f172a, #334155
 Caption: 
 Comments:

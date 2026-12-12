@@ -6,7 +6,7 @@ title: The Clearing — The Confession & The Brothers
 location: Campus Woods · Moonlit Clearing
 dateTime: Mon, Nov 2 · 02:02
 summary: Tears stream down Jaehyuk's face as Suhwan refuses to believe he killed anyone and Siwoo accuses him over Dohyeon; Jaehyuk confirms there was no misunderstanding before Sanghyeok reveals that Jaehyuk switched the DNA tests and that Suhwan is actually Wangho's stolen brother—leading Jaehyuk to confess everything his grandmother told him.
-image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
+image: /assets/media/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: narration

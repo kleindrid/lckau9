@@ -160,7 +160,7 @@ const ConfidentialStampBlock: React.FC = () => (
 );
 
 const FolderWatermark: React.FC = () => {
-  const src = resolveAssetUrl('/assets/aistudio/TEMPLATE_JAI_b8241553.png');
+  const src = resolveAssetUrl('/assets/media/TEMPLATE_JAI_b8241553.png');
   if (!src) return null;
   return (
     <div

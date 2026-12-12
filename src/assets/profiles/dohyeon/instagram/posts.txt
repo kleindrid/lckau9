@@ -23,7 +23,7 @@ Location: Incheon International Terminal
 Time: 30 DAYS AGO
 Likes: 1890
 Saved: false
-Image: /assets/aistudio/dohyeonpost3_12369d1c.jpg
+Image: /assets/media/dohyeonpost3_12369d1c.jpg
 Palette: #1e1b4b, #4c1d95, #a78bfa
 Caption: Back in.
 Comments:
@@ -41,7 +41,7 @@ Location: Seoul Underground Meet
 Time: 5 DAYS AGO
 Likes: 1650
 Saved: false
-Image: /assets/aistudio/dohyeonpost2_41abbcd1.jpg
+Image: /assets/media/dohyeonpost2_41abbcd1.jpg
 Palette: #1e1b4b, #4c1d95, #eab308
 Caption: I love it there
 Comments:
@@ -59,7 +59,7 @@ Location: Han River Terrace
 Time: 12 DAYS AGO
 Likes: 1420
 Saved: false
-Image: /assets/aistudio/dohyeonpost4_f0d176e4.jpg
+Image: /assets/media/dohyeonpost4_f0d176e4.jpg
 Palette: #0f172a, #1e293b, #16a34a
 Caption: City stays awake.
 Comments:
@@ -77,7 +77,7 @@ Location: Main Stage Backstage
 Time: 24 DAYS AGO
 Likes: 2110
 Saved: false
-Image: /assets/aistudio/dohyeonpost1_263e2ef6.jpg
+Image: /assets/media/dohyeonpost1_263e2ef6.jpg
 Palette: #312e81, #ec4899, #f8fafc
 Caption: Old jersey still fits.
 Comments:
@@ -94,7 +94,7 @@ Location: Cheongdam-dong, Seoul
 Time: 210 DAYS AGO
 Likes: 2480
 Saved: false
-Image: /assets/aistudio/image_b086f47b.png
+Image: /assets/media/image_b086f47b.png
 Palette: #18181b, #27272a, #e4e4e7
 Caption: Limited drop finally touched down.
 Comments:

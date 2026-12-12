@@ -167,7 +167,7 @@ export const FilesApp: React.FC<FilesAppProps> = ({
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 p-1.5">
               <img
-                src={resolveAssetUrl('/assets/aistudio/pasta_41688744.png')}
+                src={resolveAssetUrl('/assets/media/pasta_41688744.png')}
                 alt="Files"
                 className="h-full w-full object-contain"
               />

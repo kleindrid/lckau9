@@ -7,7 +7,7 @@ Location: Dorm 304 · Gyeong-gwan
 Time: 30d AGO
 Likes: 31
 Saved: false
-Image: /assets/aistudio/Sanghyeokpost1_d66f38d2.jpg
+Image: /assets/media/Sanghyeokpost1_d66f38d2.jpg
 Palette: #18181b, #27272a, #52525b
 Caption: <3
 Comments:

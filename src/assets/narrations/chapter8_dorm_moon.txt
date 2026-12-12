@@ -6,7 +6,7 @@ title: Dorm 304 — Moon's Accusation
 location: Dorm 304 · Living Room
 dateTime: Wed, Oct 28 · 15:00
 summary: Returning to Dorm 304 exhausted at 15:00, Sanghyeok and Hyunjoon are confronted by Moon, who accuses them of being the Bunny Killer, admits he reported seeing the Bunny Killer through the window trying to get into the dorm, and declares he is moving out today.
-image: /assets/aistudio/moonsacusation_98d47330.jpg
+image: /assets/media/moonsacusation_98d47330.jpg
 
 ---
 kind: narration

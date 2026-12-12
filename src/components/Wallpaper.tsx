@@ -16,7 +16,7 @@ export const Wallpaper: React.FC<WallpaperProps> = ({ wallpaper, blurred = false
         }`}
       >
         <img
-          src={resolveAssetUrl('/assets/aistudio/d72e116be9b7c2808b6d0d6d91abae69_63db10f0.jpg')}
+          src={resolveAssetUrl('/assets/media/d72e116be9b7c2808b6d0d6d91abae69_63db10f0.jpg')}
           alt="Gyeong-gwan Night Street Wallpaper"
           className="h-full w-full object-cover"
         />
@@ -84,7 +84,7 @@ export const Wallpaper: React.FC<WallpaperProps> = ({ wallpaper, blurred = false
       >
         <img
           src={resolveAssetUrl(
-            '/assets/aistudio/f7e49e2cd85a9a006f94bc771d3a5fcc_57d75b26.jpg'
+            '/assets/media/f7e49e2cd85a9a006f94bc771d3a5fcc_57d75b26.jpg'
           )}
           alt="Minseok Wallpaper"
           className="h-full w-full object-cover"

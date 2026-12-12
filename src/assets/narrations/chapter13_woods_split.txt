@@ -6,7 +6,7 @@ title: The Woods — The Split & The Ridge Path
 location: Campus Woods · Dark Trail
 dateTime: Mon, Nov 2 · 02:33
 summary: After losing sight of Jaehyuk in the trees, Suhwan breaks down.
-image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
+image: /assets/media/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: narration

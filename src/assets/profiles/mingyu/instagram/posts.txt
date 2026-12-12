@@ -7,7 +7,7 @@ Location: Music Practice Room B
 Time: 5 HOURS AGO
 Likes: 412
 Saved: false
-Image: /assets/aistudio/mingyupost1_21a24bcb.jpg
+Image: /assets/media/mingyupost1_21a24bcb.jpg
 Palette: #4f46e5, #172554, #818cf8
 Caption: Running through the arrangement one more time until it sticks.
 Comments:
@@ -22,7 +22,7 @@ Location: Campus Basement Studio
 Time: 2 DAYS AGO
 Likes: 528
 Saved: false
-Image: /assets/aistudio/mingyupost2_bd24cdab.jpg
+Image: /assets/media/mingyupost2_bd24cdab.jpg
 Palette: #312e81, #0f172a, #6366f1
 Caption: 
 Comments:

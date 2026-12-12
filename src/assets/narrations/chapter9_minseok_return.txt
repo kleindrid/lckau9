@@ -6,7 +6,7 @@ title: Outside His Building — One More Chance
 location: Outside Minseok's Building
 dateTime: Thu, Oct 29 · 12:34
 summary: Sanghyeok locks Minseok's phone and sets it back on the passenger seat seconds before he returns from the minimarket. Outside his building, Minseok drops his detached act—admitting he knows Sanghyeok is investigating, swearing he only wants revenge for the two people he lost, and giving Sanghyeok one more chance.
-image: /assets/aistudio/onemorechance_91dbc1ae.jpg
+image: /assets/media/onemorechance_91dbc1ae.jpg
 
 ---
 kind: narration

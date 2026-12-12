@@ -6,7 +6,7 @@ title: The Woods — End of the Tire Tracks
 location: Campus Woods · Deep Clearing (~3.1 km)
 dateTime: Mon, Nov 2 · 01:36
 summary: After talking to Minseok about the gun, Sanghyeok walks deep into the forest to the end of the muddy tire tracks and finds an empty parked car in the middle of nowhere. Hearing movement nearby, he discovers deep boot prints replacing the tire marks, switches off his flashlight to track them by faint moonlight, and creeps closer until he sees Wangho lying on the ground—and across from him, the Bunny Killer with his own eyes for the first time.
-image: /assets/aistudio/woodscallandplansplitridgepath_71bc2dd8.jpg
+image: /assets/media/woodscallandplansplitridgepath_71bc2dd8.jpg
 
 ---
 kind: narration

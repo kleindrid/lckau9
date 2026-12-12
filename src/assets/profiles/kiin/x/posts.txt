@@ -153,7 +153,7 @@ Chapter: 2, 3, 4
 Time: 12h
 Likes: 5
 Reposts: 3
-Image: /assets/aistudio/kiinpost2_ec64e2cc.jpg
+Image: /assets/media/kiinpost2_ec64e2cc.jpg
 Text: Patrol units sweeping Gyeong-gwan alleyways at dusk as witnesses continue refusing on-record interviews.
 Comments:
 ghost | Old District Watch | @old_district_watch | 11h | Maybe witnesses would talk if the police actually caught whoever broke into their own station.
@@ -165,7 +165,7 @@ Chapter: 1, 2, 3, 4
 Time: 14d
 Likes: 5
 Reposts: 3
-Image: /assets/aistudio/kiinpost1_db432ed1.jpg
+Image: /assets/media/kiinpost1_db432ed1.jpg
 Text: Pulling old regional print archives from the 2008 case file before filing tonight's column.
 Comments:
 ghost | Investigative Desk | @archival_ink | 14d | Always appreciate real legwork through physical print records instead of rumor threads.
@@ -176,7 +176,7 @@ Chapter: 1, 2, 3
 Time: 31d
 Likes: 5
 Reposts: 4
-Image: /assets/aistudio/kiinpost3_18317b9e.jpg
+Image: /assets/media/kiinpost3_18317b9e.jpg
 Text: ERROR REIGNITED (Sep 21): Five AllStar band members dead in Sept 20 Gyeong-gwan garage fire & original 2008 rabbit costume stolen from the police vault. Police urge residents to stay indoors after dark.
 Comments:
 ghost | Gyeong-gwan Resident | @gg_citizen_08 | 31d | How does an actual piece of serial-killer evidence just disappear out of a locked police vault?!
