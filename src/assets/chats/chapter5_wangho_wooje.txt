@@ -6,7 +6,6 @@ chapter: 5
 order: 1
 trigger: ch5_social_checked
 name: Han Wangho
-subtitle: Verified Contact · Protected Ally
 number: +82 10-0000-0404
 avatar: wangho
 unread: 3
@@ -21,7 +20,7 @@ text: Sorry for taking so long to reply, I just got back to my place. That was W
 sender: them
 time: 23:09
 initial: true
-text: He moved here about three years ago to study. He isn't close with his family at all, so we grew close because I was his senior in college.
+text: He moved here about three years ago to study. He isn't close with his family at all, we had some friends in common and grew closer.
 
 ---
 sender: them

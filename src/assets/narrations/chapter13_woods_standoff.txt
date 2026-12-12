@@ -236,7 +236,7 @@ text: "What the fuck does that even mean? That would be a massive coincidence, c
 ---
 kind: dialogue
 speaker: Lee Sanghyeok
-text: "Geumjae isn't his brother. He never was."
+text: "Geumjae isn't your brother. He never was."
 
 ---
 kind: narration

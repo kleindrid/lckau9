@@ -1,8 +1,8 @@
 id: haneul
 name: Kang Haneul
-age: 22
-role: Media Studies Senior · Party Guest
-residence: Seongnam-ro · Studio 3B
+age: 24
+role: Media & Film Senior · Party Guest
+residence: Seongnam-ro 
 attendedParty: true
 status: alive
 alibi: Attended Dohyeon's villa party from 22:30 until 01:05 with fellow media seniors; rideshare log and Seongnam-ro studio CCTV place her back home at 01:22.

@@ -2,7 +2,6 @@ id: unknown
 chapter: 6
 order: 2
 name: Han Wangho
-subtitle: Verified Contact · Protected Ally
 number: +82 10-0000-0404
 avatar: wangho
 unread: 0

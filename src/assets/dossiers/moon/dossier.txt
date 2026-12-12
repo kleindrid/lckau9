@@ -1,7 +1,7 @@
 id: moon
 name: Moon Hyeonjun
 age: 23
-role: Student
+role: Computer Science Senior · Party Guest
 residence: Dorm 304 
 attendedParty: true
 status: alive

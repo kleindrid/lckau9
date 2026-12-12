@@ -446,7 +446,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           <Sparkles className="h-2.5 w-2.5" />
                         </span>
                         <span className="truncate text-[11px] font-medium text-[#7c7c8a]">
-                          {latestJournal.date} · {latestJournal.mood}
+                          {latestJournal.date}
                         </span>
                       </div>
                       <MoreHorizontal className="h-3.5 w-3.5 shrink-0 text-[#9ca3af]" />

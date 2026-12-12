@@ -2,7 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronLeft, Mic, Pause, Play, RotateCcw, Square } from 'lucide-react';
 import { VoiceRecordingItem, VoiceRecordingLine } from '../../types/phone';
-import { getSpeakerColorClass } from '../../utils/speakerColors';
+import {
+  getDialogueCardBorderClass,
+  getDialogueTextColorClass,
+  getSpeakerColorClass,
+} from '../../utils/speakerColors';
 
 interface VoiceMemosAppProps {
   recordings: VoiceRecordingItem[];
@@ -329,35 +333,45 @@ export const VoiceMemosApp: React.FC<VoiceMemosAppProps> = ({
                     : 'Listening through the bedroom door...'}
                 </div>
               ) : (
-                liveVisibleLines.map((line) => (
-                  <motion.div
-                    key={line.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className={`rounded-xl border p-3.5 ${
-                      line.speaker.toLowerCase().includes('unknown')
-                        ? 'border-red-500/40 bg-red-950/35'
-                        : 'border-white/10 bg-[#14161e]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`font-special-elite text-[12.5px] tracking-wide ${getSpeakerColorClass(
-                          line.speaker
-                        )}`}
+                liveVisibleLines.map((line) => {
+                  const lowerSpeaker = line.speaker.toLowerCase();
+                  const isAudioCue = lowerSpeaker.includes('audio cue');
+                  return (
+                    <motion.div
+                      key={line.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      className={`rounded-xl border p-3.5 ${
+                        isAudioCue
+                          ? 'border-white/5 bg-white/[0.03]'
+                          : getDialogueCardBorderClass(line.speaker)
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`font-special-elite text-[12.5px] tracking-wide ${getSpeakerColorClass(
+                            line.speaker
+                          )}`}
+                        >
+                          {line.speaker}
+                        </span>
+                        <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
+                          {formatDuration(line.atSeconds)}
+                        </span>
+                      </div>
+                      <p
+                        className={`mt-1.5 text-[14px] leading-relaxed ${
+                          isAudioCue
+                            ? 'text-zinc-400 italic'
+                            : getDialogueTextColorClass(line.speaker)
+                        }`}
                       >
-                        {line.speaker}
-                      </span>
-                      <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
-                        {formatDuration(line.atSeconds)}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-100">
-                      {line.text}
-                    </p>
-                  </motion.div>
-                ))
+                        {line.text}
+                      </p>
+                    </motion.div>
+                  );
+                })
               )}
               <div ref={transcriptEndRef} />
             </>
@@ -553,13 +567,11 @@ export const VoiceMemosApp: React.FC<VoiceMemosAppProps> = ({
                 <div
                   key={line.id}
                   className={`rounded-xl border p-3.5 ${
-                    lowerSpeaker.includes('unknown')
-                      ? 'border-red-500/40 bg-red-950/35'
-                      : isAudioFile
+                    isAudioFile
                       ? 'border-red-500/25 bg-red-950/20'
                       : isAudioCue
                       ? 'border-white/5 bg-white/[0.03]'
-                      : 'border-white/10 bg-[#14161e]'
+                      : getDialogueCardBorderClass(line.speaker)
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -580,7 +592,7 @@ export const VoiceMemosApp: React.FC<VoiceMemosAppProps> = ({
                         ? 'text-zinc-400 italic'
                         : isAudioFile
                         ? 'font-mono text-[12px] text-zinc-200'
-                        : 'text-zinc-100'
+                        : getDialogueTextColorClass(line.speaker)
                     }`}
                   >
                     {line.text}

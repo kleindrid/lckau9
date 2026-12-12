@@ -8,7 +8,7 @@ time: 18:45
 unread: true
 body: Officer Lee Sanghyeok,
 
-Before you board the train back to Seoul tonight, I wanted to send a proper thank-you on behalf of the Special Investigation Unit and everyone here at Central Precinct.
+Before you board back Seoul tonight, I wanted to send a proper thank-you on behalf of the Special Investigation Unit and everyone here at Central Precinct.
 
 Looking back over every report from the past week, none of this would have ended the way it did without you. From the moment you first reached out after losing the Chief Lieutenant, you noticed connections the rest of the precinct missed—including the missing Dorm 304 keys on Minhyung's case file, the hidden link to Cold Case #GG-0814, and the quiet pattern tying Park Jaehyuk and his grandmother back to 2008.
 

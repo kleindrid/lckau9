@@ -1,7 +1,7 @@
 id: minji
 name: Im Minji
-age: 23
-role: Hospitality Senior · Party Guest
+age: 24
+role: Nursing Senior · Party Guest
 residence: Dorm 600 · Riverside Annex
 attendedParty: true
 status: alive

@@ -1,7 +1,7 @@
 id: suhwan
 name: Suhwan
 age: 20
-role: Student
+role: Computer Science Freshman · Party Guest
 residence: Seongnam Residential Block
 attendedParty: true
 status: alive

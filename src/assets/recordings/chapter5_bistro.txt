@@ -8,7 +8,7 @@ date: Oct 25 · 21:15
 ---
 speaker: Han Wangho
 atSeconds: 1
-text: Hi… I wasn't sure if you would come…
+text: Hi… I honestly wasn't sure if you'd show up.
 
 ---
 speaker: Lee Sanghyeok
@@ -18,74 +18,92 @@ text: I read Inspector Kang's encrypted briefing. He vouched for you.
 ---
 speaker: Han Wangho
 atSeconds: 12
-text: Well, yes. He was one of the key pillars who uncovered the truth in 2008 alongside Kyu's mother—and right after the original killer died, Kang adopted me as his legal ward and cared for me until I turned eighteen. This time won't be different.
+text: Right. Kang always does what he thinks is best.
 
 ---
 speaker: Lee Sanghyeok
-atSeconds: 19
-text: Hm… Do you have any information? Why did you want to meet?
+atSeconds: 18
+text: Hm… Do you actually have information? Why did you wanna meet?
 
 ---
 speaker: Han Wangho
-atSeconds: 21
-text: I've been digging into the 2008 case files again. The original killer took my baby brother somewhere. Then they killed her and no one has a trace of where he could’ve been. I’ve been searching for him for years. 
+atSeconds: 22
+text: Well, the original killer took my baby brother somewhere, and I’m still looking for him.
 
 ---
 speaker: Lee Sanghyeok
-atSeconds: 28
-text: I know that. 
-
----
-speaker: Han Wangho
 atSeconds: 30
-text: Thinking about the ages. If my brother survived, he would be around twenty right now, the exact same age as the university kids caught up in this mess.
+text: I read the case notes.
 
 ---
 speaker: Han Wangho
-atSeconds: 37
-text: Look at who the Bunny Killer is targeting and who is being framed. Someone from 2008 is finishing what they started, or using the children left behind as pawns.
+atSeconds: 33
+text: Then you did the math. If he's alive, he'd be twenty right now. University age.
+
+---
+speaker: Han Wangho
+atSeconds: 39
+text: Look… I didn't ask to meet just to hand you theories. I want your help with my new neighbor, Shin Geumjae.
 
 ---
 speaker: Lee Sanghyeok
-atSeconds: 45
-text: You think the Bunny Killer is someone linked to the original killer? Or that someone connected to your brother is involved in Minhyung's murder?
+atSeconds: 47
+text: Shin Geumjae? They just moved there not long after the AllStar band tragedy, right?
 
 ---
 speaker: Han Wangho
-atSeconds: 50
-text: Both. Inspector Kang told me you're undercover inside Dorm 304, so you have eyes where the precinct can't reach. Watch the people around you closely, especially anyone with missing years in their background or ties to the old district.
+atSeconds: 53
+text: Yeah. His mom mentioned he was adopted, he's twenty years old, and when I saw him, he looked a little like the memories I have of my brother.
 
 ---
 speaker: Lee Sanghyeok
-atSeconds: 58
-text: That's still speculation, Wangho. Do you actually have any new information?
+atSeconds: 61
+text: Did you bring this to Inspector Kang?
 
 ---
 speaker: Han Wangho
-atSeconds: 63
-text: I've lived in Gyeong-gwan my entire life. I know almost every family in this town, and I can vouch for whose bloodlines and ties are genuine and who suddenly showed up with no family links anywhere, or is actively hiding where they came from.
+atSeconds: 66
+text: I did, and he didn't trust it at all, he has a ton of things to look for, and my missing sibling who we dont even know if he's alive or in the country is not a priority right now... Plus, I know Geumjae goes to the university.
 
 ---
 speaker: Han Wangho
-atSeconds: 72
-text: Also, you should go after Kim Hyukkyu. He lost his older sister in 2008, and even though his mother survived—she's the heroine who orchestrated the plan that forced the original killer to reveal herself and burn down her own hideout—Kyu's never stopped digging into the case. If you press him, he won't hesitate to give you everything he knows.
+atSeconds: 74
+text: You're undercover on campus… you can get close to him without raising alarms, see if there's anything real behind what I'm feeling.
 
 ---
 speaker: Lee Sanghyeok
-atSeconds: 80
-text: I can't just knock on his door and interrogate him. I can't break my cover like that.
+atSeconds: 81
+text: You seem to know quite a bit about my assignment.
 
 ---
 speaker: Han Wangho
-atSeconds: 88
-text: You're right… it's too dangerous. Someone who can effortlessly break into a police lieutenant's house and murder him won't hesitate to kill you the second they suspect who you really are.
+atSeconds: 85
+text: I pay attention. Especially when it comes to my neighbors.
+
+---
+speaker: Han Wangho
+atSeconds: 92
+text: I know it's just a theory of mine, but whoever did that to the AllStar band and to Minhyung must be linked to the original killer somehow.
 
 ---
 speaker: Lee Sanghyeok
-atSeconds: 94
-text: But I guess… If you’re willing to help…
+atSeconds: 97
+text: I've actually had that same theory. If that's true, I'll have to dig into everyone's past in this town… and that's going to take a while.
+
+
+---
+speaker: Han Wangho
+atSeconds: 106
+text: Inspector Kang told me you have above-average intelligence, so I thought… maybe you could help me.
+
+---
+speaker: Lee Sanghyeok
+atSeconds: 112
+text: I don't know if I can help by getting close to him, he's not a direct suspect in the case. But I can try looking into–
 
 ---
 speaker: Unknown Voice
-atSeconds: 98
-text: Wangho hyung?! Wait—why didn't you tell me you were here?!
+atSeconds: 117
+text: Wangho hyung?! Wait, why didn't you tell me you were here?!
+
+

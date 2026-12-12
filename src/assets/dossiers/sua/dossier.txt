@@ -1,7 +1,7 @@
 id: sua
 name: Choi Sua
 age: 21
-role: Humanities Junior · Campus Witness
+role: History Junior · Campus Witness
 residence: Dorm 400 · North Wing
 attendedParty: false
 status: alive

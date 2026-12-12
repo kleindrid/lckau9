@@ -2,7 +2,7 @@ id: soyeon
 name: Kang Soyeon
 age: 21
 role: Fine Arts Senior · Party Guest
-residence: Dorm 500 · East Courtyard
+residence: Dorm 502 
 attendedParty: true
 status: alive
 alibi: Arrived at Dohyeon's villa around 22:30 with her sketchbook club friends; shared a taxi back to Dorm 500 at 01:05.

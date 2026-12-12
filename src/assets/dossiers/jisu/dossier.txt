@@ -1,7 +1,7 @@
 id: jisu
 name: Ahn Jisu
 age: 24
-role: Graduate Teaching Assistant · Party Guest
+role: Literature Senior · Party Guest
 residence: Seongnam-ro · Apt 204
 attendedParty: true
 status: alive

@@ -297,6 +297,96 @@ export const playMessageSendSound = (): void => {
   }
 };
 
+let cachedPageNoiseBuffer: AudioBuffer | null = null;
+
+const getPageNoiseBuffer = (ctx: AudioContext): AudioBuffer => {
+  if (
+    cachedPageNoiseBuffer &&
+    cachedPageNoiseBuffer.sampleRate === ctx.sampleRate
+  ) {
+    return cachedPageNoiseBuffer;
+  }
+
+  const seconds = 0.32;
+  const length = Math.floor(ctx.sampleRate * seconds);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  let prev = 0;
+  for (let i = 0; i < length; i++) {
+    const white = Math.random() * 2 - 1;
+    // Slight high-shelf crispness typical of textured paper fiber friction
+    data[i] = white * 0.72 - prev * 0.28;
+    prev = white;
+  }
+
+  cachedPageNoiseBuffer = buffer;
+  return buffer;
+};
+
+export const playPageTurnSound = (direction: 'prev' | 'next' = 'next'): void => {
+  const ctx = ensureRunningContext();
+  if (!ctx) return;
+
+  try {
+    const now = ctx.currentTime;
+    const buffer = getPageNoiseBuffer(ctx);
+
+    // 1. Primary airy paper arc sweep
+    const sweepSrc = ctx.createBufferSource();
+    sweepSrc.buffer = buffer;
+
+    const sweepFilter = ctx.createBiquadFilter();
+    sweepFilter.type = 'bandpass';
+    sweepFilter.Q.setValueAtTime(1.15, now);
+    if (direction === 'next') {
+      sweepFilter.frequency.setValueAtTime(1250, now);
+      sweepFilter.frequency.exponentialRampToValueAtTime(2800, now + 0.14);
+    } else {
+      sweepFilter.frequency.setValueAtTime(2550, now);
+      sweepFilter.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+    }
+
+    const sweepGain = ctx.createGain();
+    sweepGain.gain.setValueAtTime(0.0001, now);
+    sweepGain.gain.linearRampToValueAtTime(0.14, now + 0.032);
+    sweepGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.185);
+
+    sweepSrc.connect(sweepFilter);
+    sweepFilter.connect(sweepGain);
+    sweepGain.connect(ctx.destination);
+    sweepSrc.start(now, Math.random() * 0.05, 0.21);
+
+    // 2. Crisp paper-edge flutter & subtle page settle
+    const edgeSrc = ctx.createBufferSource();
+    edgeSrc.buffer = buffer;
+
+    const edgeHp = ctx.createBiquadFilter();
+    edgeHp.type = 'highpass';
+    edgeHp.frequency.setValueAtTime(2600, now);
+
+    const edgeBp = ctx.createBiquadFilter();
+    edgeBp.type = 'bandpass';
+    edgeBp.frequency.setValueAtTime(direction === 'next' ? 3700 : 3200, now);
+    edgeBp.Q.setValueAtTime(1.5, now);
+
+    const edgeGain = ctx.createGain();
+    edgeGain.gain.setValueAtTime(0.0001, now);
+    edgeGain.gain.linearRampToValueAtTime(0.055, now + 0.018);
+    edgeGain.gain.exponentialRampToValueAtTime(0.012, now + 0.095);
+    edgeGain.gain.linearRampToValueAtTime(0.042, now + 0.135);
+    edgeGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+
+    edgeSrc.connect(edgeHp);
+    edgeHp.connect(edgeBp);
+    edgeBp.connect(edgeGain);
+    edgeGain.connect(ctx.destination);
+    edgeSrc.start(now, 0.02 + Math.random() * 0.05, 0.23);
+  } catch {
+    // Ignore playback errors in restricted environments
+  }
+};
+
 export const stopIncomingRingtone = (): void => {
   if (ringtoneTimer !== null) {
     window.clearInterval(ringtoneTimer);

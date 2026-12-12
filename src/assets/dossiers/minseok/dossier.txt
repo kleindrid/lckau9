@@ -1,7 +1,7 @@
 id: minseok
 name: Ryu Minseok 
 age: 24
-role: Student 
+role: Computer Science Senior · Party Guest
 residence: Seongnam Side-Street
 attendedParty: true
 status: alive
@@ -34,5 +34,5 @@ chapter: 7
 trigger: ch7_minseok_statement
 time: Oct 27 · 09:42
 title: Ch. 07 Update — Survivor Statement at Precinct
-text: Reappeared alive at GGPD on Tuesday morning after wandering lost in the forest since Sunday night. Testified that the masked Bunny Killer abducted him at ~22:00 from the Seongnam house, tied him in an abandoned house, and confronted Kwanghee at gunpoint. Minseok wrenched the revolver free for Kwanghee before fleeing on Kwanghee's orders as six gunshots rang out.
+text: Reappeared alive at GGPD on Tuesday morning after wandering lost in the forest since Sunday night. Testified that the masked Bunny Killer abducted him at ~22:00 from the Seongnam house, tied him in an abandoned house, and confronted Kwanghee at gunpoint. Minseok wrenched the revolver free for Kwanghee before fleeing on Kwanghee's orders as three gunshots rang out.
 

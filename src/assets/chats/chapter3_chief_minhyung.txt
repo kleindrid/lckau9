@@ -3,7 +3,6 @@ chapter: 3
 order: 1
 trigger: minhyung_news
 name: Chief Lieutenant
-subtitle: Command · Gyeong-gwan Police Dept.
 number: +82 10-4402-0100
 avatar: police
 unread: 1

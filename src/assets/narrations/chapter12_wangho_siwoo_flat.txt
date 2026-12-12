@@ -3,14 +3,14 @@
 id: narration-ch12-wangho-siwoo-flat
 chapter: 12
 title: Where are you?
-location: Seongnam Flats · Siwoo's Apartment
+location: Dorm 500 · Siwoo's Apartment
 dateTime: Sun, Nov 1 · 22:10
 summary: Twenty minutes after chatting with Sanghyeok, Wangho calls secretly from outside Siwoo's apartment building.
 image: /assets/aistudio/whereareyou_ffb68388.jpg
 
 ---
 kind: narration
-text: Down the narrow hallway of the Seongnam Flats, Wangho tucked the phone deep inside his coat pocket, muting the line as he raised his hand and knocked on Siwoo's apartment door.
+text: Down the narrow hallway of Dorm 500, Wangho tucked the phone deep inside his coat pocket, muting the line as he raised his hand and knocked on Siwoo's apartment door.
 
 ---
 kind: narration
@@ -117,9 +117,10 @@ kind: dialogue
 speaker: Han Wangho
 text: "He’s taking so long…"
 
+---
 kind: dialogue
 speaker: Lee Sanghyeok
-text: "Leave, please.”
+text: "Leave, please."
 
 ---
 kind: dialogue

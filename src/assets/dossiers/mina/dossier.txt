@@ -1,6 +1,6 @@
 id: mina
 name: Song Mina
-age: 20
+age: 22
 role: Architecture Sophomore · Party Guest
 residence: Dorm 400 · North Wing
 attendedParty: true

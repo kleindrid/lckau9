@@ -2,7 +2,6 @@ id: unknown
 chapter: 5
 order: 1
 name: Unknown Number
-subtitle: Unverified Contact
 number: +82 10-0000-0404
 avatar: unknown
 unread: 0

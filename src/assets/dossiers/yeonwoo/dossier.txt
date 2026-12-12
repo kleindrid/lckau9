@@ -1,7 +1,7 @@
 id: yeonwoo
 name: Shin Yeonwoo
 age: 22
-role: Vocal Arts Junior · Party Guest
+role: Fine Arts Junior · Party Guest
 residence: Dorm 500 · East Courtyard
 attendedParty: true
 status: alive

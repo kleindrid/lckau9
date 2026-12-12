@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Search, X } from 'lucide-react';
 import { AppId, NoteItem, PhoneOwner, WhatsAppChat } from '../types/phone';
+import { getChatOnlineStatus } from '../utils/chatStatus';
 import { AppIcon } from './AppIcons';
 
 interface SpotlightSearchProps {
@@ -73,7 +74,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
     ? chats.filter(
         (c) =>
           c.name.toLowerCase().includes(q) ||
-          c.subtitle.toLowerCase().includes(q)
+          getChatOnlineStatus(c).toLowerCase().includes(q)
       )
     : [];
 
@@ -155,7 +156,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
                   <div>
                     <p className="text-[14px] font-medium text-white">{chat.name}</p>
                     <p className="truncate text-[12px] text-zinc-400">
-                      {chat.subtitle}
+                      {getChatOnlineStatus(chat)}
                     </p>
                   </div>
                   <span className="text-[11px] text-emerald-400">Open</span>

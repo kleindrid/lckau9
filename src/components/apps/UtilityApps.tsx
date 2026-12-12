@@ -39,6 +39,7 @@ import {
   WeatherCity,
 } from '../../types/phone';
 import { AVAILABLE_WEATHER_CITIES } from '../../data/initialData';
+import { playPageTurnSound } from '../../utils/sounds';
 
 /* ---------------- 1. PHOTOS / GALLERY & CAMERA ROLL ---------------- */
 const PHOTO_MONTH_META: {
@@ -1374,15 +1375,36 @@ function renderFormattedNoteLine(rawLine: string, lineIdx: number): React.ReactN
 export const NotesApp: React.FC<{
   notes: NoteItem[];
   readOnly?: boolean;
+  soundMuted?: boolean;
   onSaveNote: (note: NoteItem) => void;
   onCreateNote: () => NoteItem;
   onDeleteNote: (id: string) => void;
-}> = ({ notes, readOnly = false, onSaveNote, onCreateNote, onDeleteNote }) => {
+}> = ({
+  notes,
+  readOnly = false,
+  soundMuted = false,
+  onSaveNote,
+  onCreateNote,
+  onDeleteNote,
+}) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isEditingContent, setIsEditingContent] = useState(false);
   const [query, setQuery] = useState('');
+  const detailScrollRef = useRef<HTMLDivElement>(null);
+
+  const filtered = notes.filter(
+    (n) =>
+      n.title.toLowerCase().includes(query.toLowerCase()) ||
+      n.body.toLowerCase().includes(query.toLowerCase())
+  );
 
   const editingNote = notes.find((n) => n.id === editingId) ?? null;
+
+  useEffect(() => {
+    if (editingId && detailScrollRef.current) {
+      detailScrollRef.current.scrollTop = 0;
+    }
+  }, [editingId]);
 
   if (editingNote) {
     const paragraphs = (editingNote.body || '')
@@ -1390,6 +1412,20 @@ export const NotesApp: React.FC<{
       .split(/\n\s*\n+/)
       .map((block) => block.split('\n').filter((l) => l.trim().length > 0))
       .filter((lines) => lines.length > 0);
+
+    const orderedNotes = filtered.some((n) => n.id === editingNote.id)
+      ? filtered
+      : notes;
+    const currentIndex = orderedNotes.findIndex((n) => n.id === editingNote.id);
+    // notes are sorted newest-chapter-first, so index + 1 is earlier (anterior)
+    // and index - 1 is later (sucessor)
+    const prevNote =
+      currentIndex >= 0 && currentIndex < orderedNotes.length - 1
+        ? orderedNotes[currentIndex + 1]
+        : null;
+    const nextNote = currentIndex > 0 ? orderedNotes[currentIndex - 1] : null;
+    const chronologicalPos =
+      currentIndex >= 0 ? orderedNotes.length - currentIndex : 1;
 
     return (
       <div className="flex h-full flex-col bg-[#121214] pt-[90px] pb-6 text-white">
@@ -1459,39 +1495,78 @@ export const NotesApp: React.FC<{
             />
           </div>
         ) : (
-          <div className="no-scrollbar flex-1 overflow-y-auto px-5 pt-4 pb-8">
-            <h2 className="text-[22px] font-bold leading-snug tracking-tight text-white">
-              {editingNote.title || 'Untitled Note'}
-            </h2>
-            {editingNote.updatedAt && (
-              <p className="mt-1 text-[12px] font-medium text-[#ffd60a]/80">
-                {editingNote.updatedAt}
-              </p>
-            )}
-            <div className="mt-3.5 border-t border-white/10 pt-4">
-              {paragraphs.length === 0 ? (
-                <p className="text-[14px] italic text-zinc-500">Empty note</p>
-              ) : (
-                <div className="space-y-5">
-                  {paragraphs.map((lines, pIdx) => (
-                    <div key={pIdx} className="space-y-2">
-                      {lines.map((line, lIdx) => renderFormattedNoteLine(line, lIdx))}
-                    </div>
-                  ))}
-                </div>
+          <>
+            <div
+              ref={detailScrollRef}
+              className="no-scrollbar flex-1 overflow-y-auto px-5 pt-4 pb-6"
+            >
+              <h2 className="text-[22px] font-bold leading-snug tracking-tight text-white">
+                {editingNote.title || 'Untitled Note'}
+              </h2>
+              {editingNote.updatedAt && (
+                <p className="mt-1 text-[12px] font-medium text-[#ffd60a]/80">
+                  {editingNote.updatedAt}
+                </p>
               )}
+              <div className="mt-3.5 border-t border-white/10 pt-4">
+                {paragraphs.length === 0 ? (
+                  <p className="text-[14px] italic text-zinc-500">Empty note</p>
+                ) : (
+                  <div className="space-y-5">
+                    {paragraphs.map((lines, pIdx) => (
+                      <div key={pIdx} className="space-y-2">
+                        {lines.map((line, lIdx) => renderFormattedNoteLine(line, lIdx))}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+
+            {orderedNotes.length > 1 && (
+              <div className="flex shrink-0 items-center justify-between gap-2 border-t border-white/10 bg-[#121214] px-4 pt-2.5 pb-1">
+                <button
+                  type="button"
+                  disabled={!prevNote}
+                  onClick={() => {
+                    if (!prevNote) return;
+                    if (!soundMuted) playPageTurnSound('prev');
+                    setIsEditingContent(false);
+                    setEditingId(prevNote.id);
+                  }}
+                  aria-label="Previous note"
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-white/10 bg-[#1c1c1e] px-3 text-[12.5px] font-semibold whitespace-nowrap text-[#ffd60a] transition-colors hover:bg-[#262629] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ChevronLeft className="h-4 w-4 shrink-0" />
+                  <span>Previous</span>
+                </button>
+
+                <span className="text-[11.5px] font-medium text-zinc-400 tabular-nums">
+                  {chronologicalPos} / {orderedNotes.length}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={!nextNote}
+                  onClick={() => {
+                    if (!nextNote) return;
+                    if (!soundMuted) playPageTurnSound('next');
+                    setIsEditingContent(false);
+                    setEditingId(nextNote.id);
+                  }}
+                  aria-label="Next note"
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-white/10 bg-[#1c1c1e] px-3 text-[12.5px] font-semibold whitespace-nowrap text-[#ffd60a] transition-colors hover:bg-[#262629] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="h-4 w-4 shrink-0" />
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     );
   }
-
-  const filtered = notes.filter(
-    (n) =>
-      n.title.toLowerCase().includes(query.toLowerCase()) ||
-      n.body.toLowerCase().includes(query.toLowerCase())
-  );
 
   return (
     <div className="flex h-full flex-col bg-[#121214] px-4 pt-[90px] pb-6 text-white">
@@ -1841,8 +1916,8 @@ const MAP_PINS: CityMapPin[] = [
   },
   {
     id: 'seongnam-flats',
-    name: 'Seongnam Flats',
-    shortLabel: 'Seongnam Flats',
+    name: 'Dorm 500',
+    shortLabel: 'Dorm 500',
     category: 'city',
     x: 928,
     y: 370,

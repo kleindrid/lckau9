@@ -130,7 +130,7 @@ text: “What? Moon, you were at the police station?”
 ---
 kind: dialogue
 speaker: Moon
-text: “I was, and I told them everything I saw. Last night I looked through the window and saw the Bunny Killer right outside trying to get into the dorm. He only turned back and left when he saw me inside.”
+text: “I was, and I told them everything I saw. Last night I looked through the window and saw the Bunny Killer right outside trying to get into the dorm. He only turned back and left when he saw me awake.”
 
 ---
 kind: narration
@@ -139,7 +139,7 @@ text: Hyunjoon let his laptop slip slightly to the side and shot to his feet in 
 ---
 kind: dialogue
 speaker: Hyunjoon
-text: “I can't believe you actually think it's us, Moon. My god, they already think I'm a suspect. Why did you do that, Moon?”
+text: “I can't believe you actually think it's us, Moon. Oh my god, they already think I'm a suspect! Why did you do that, Moon?”
 
 ---
 kind: narration

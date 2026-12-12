@@ -14,7 +14,7 @@ Police officials credited two decisive pillars with cracking the Rabbit killer�
 ---
 heading: THE SURVIVORS AND THE VANISHED CHILD
 text:
-Among the devastating losses, older sibling survived the night the attacker broke into the Han residence by hiding inside an upstairs closet while his parents were killed. In the most haunting detail left unresolved in the case file, police confirmed that the their youngest vanished from his crib during the chaos of that final home invasion. Search dogs lost the scent near the old rail overpass, and no ransom demand was ever received.
+Among the devastating losses, Han’s older child survived the night the attacker broke into the Han residence by hiding inside an upstairs closet while his parents were killed. In the most haunting detail left unresolved in the case file, police confirmed that the their youngest vanished f during the chaos of that final home invasion. Search dogs lost the scent near the old rail overpass, and no ransom demand was ever received.
 
 ---
 heading: EVIDENCE SEALED AS COLD CASE
@@ -29,3 +29,6 @@ text:
 In solemn tribute to every victim of the 2008 Gyeong-gwan spree—and in continuing hope for the youngest missing child—the Gyeong-gwan Herald Archive publishes the official memorial roll:
 
 Kang Sunghoon | Kim Gyuri | Jang Jieun | Han Eunkwang | Han Jieun | Han Yunho | Park Daehyun | Lee Sora  | Kim Eunwoo  | Ryu Minjae  | Park Jiyeon  | Lee Dohyun  |
+
+
+

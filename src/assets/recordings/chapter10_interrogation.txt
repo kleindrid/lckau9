@@ -36,7 +36,7 @@ text: But the situation is different now. Including the fact that in his stateme
 ---
 speaker: Sanghyeok
 atSeconds: 27
-text: He was losing his mind!
+text: He was losing his mind.
 
 ---
 speaker: Hyunjoon
@@ -101,7 +101,7 @@ text: (silence for several long seconds)
 ---
 speaker: Sanghyeok
 atSeconds: 101
-text: Hyunjoon, do you know what I found out? That you lie. (low, cold voice)
+text: Hyunjoon, do you know what I found out? That you lie. 
 
 ---
 speaker: Hyunjoon
@@ -136,7 +136,7 @@ text: What…? (gasp of shock)
 ---
 speaker: Sanghyeok
 atSeconds: 133
-text: See? I told you he lies.
+text: See? 
 
 ---
 speaker: Audio Cue

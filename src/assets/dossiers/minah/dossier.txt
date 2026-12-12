@@ -1,7 +1,7 @@
 id: minah
 name: Song Minah
 age: 27
-role: Apparel Showroom Buyer · Party Guest
+role: Convenience Store Cashier · Party Guest
 residence: Seongnam-ro · Officetel 8F
 attendedParty: true
 status: alive

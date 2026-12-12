@@ -328,87 +328,8 @@ export const CH5_BISTRO_RECORDING_SCRIPT: VoiceRecordingItem =
     id: 'chapter5_bistro',
     title: 'Riverside Bistro — Corner Booth',
     date: 'Oct 25 · 21:15',
-    durationSeconds: 80,
-    lines: [
-      {
-        id: 'bistro-1',
-        speaker: 'Han Wangho',
-        atSeconds: 1,
-        text: "Sit with your back to the partition and keep the phone flat under your sleeve. Don't look toward the entrance—if anyone from the precinct spots us together, both our covers are blown.",
-      },
-      {
-        id: 'bistro-2',
-        speaker: 'Lee Sanghyeok',
-        atSeconds: 6,
-        text: "I read Inspector Kang's encrypted briefing. He vouched for you, Han Wangho—the boy who survived the 2008 home invasion and became his legal ward until turning eighteen right after the original killer died. Why operate completely off-grid instead of working inside the station?",
-      },
-      {
-        id: 'bistro-3',
-        speaker: 'Han Wangho',
-        atSeconds: 12,
-        text: "Because Gyeong-gwan PD isn't just leaking—someone inside is actively steering this case. In 2008, my parents were killed and my baby brother vanished without a trace. Half the witness logs from that night mysteriously disappeared from precinct archives.",
-      },
-      {
-        id: 'bistro-4',
-        speaker: 'Lee Sanghyeok',
-        atSeconds: 19,
-        text: "Look at what happened before dawn. Dohyeon handed over Minhyung's camera—left behind inside the house—plus other recordings and a possible passcode for Minhyung's locked phone found at the scene. Hours later, the Lieutenant and his wife were murdered at home with the locked phone and every drive smashed before anyone could access them.",
-      },
-      {
-        id: 'bistro-5',
-        speaker: 'Han Wangho',
-        atSeconds: 26,
-        text: "Whoever struck his house knew the exact hour he planned to inspect those drives and try unlocking that phone. Even the 2008 rabbit costume wasn't broken out of the evidence vault—an internal officer badge cleared that vault door at 01:12 AM the night AllStar died.",
-      },
-      {
-        id: 'bistro-6',
-        speaker: 'Lee Sanghyeok',
-        atSeconds: 33,
-        text: "An inside badge... Then the person feeding targets to the Bunny Killer knows our movements in real time. Inside Dorm 304, Hyunjoon told me Son Siwoo was tailing Minhyung around Dohyeon's party all night, yet Moon kept defending Siwoo behind closed doors.",
-      },
-      {
-        id: 'bistro-7',
-        speaker: 'Han Wangho',
-        atSeconds: 40,
-        text: "Siwoo's roommate Mingyu is close to that same circle, and Siwoo has been tangled up with Ryu Minseok, Jihoon, and Kyu for months. Think about the link between AllStar and Dohyeon's villa guest list—both trace right back to the families involved in 2008.",
-      },
-      {
-        id: 'bistro-8',
-        speaker: 'Lee Sanghyeok',
-        atSeconds: 47,
-        text: "No one ever got past the lock screen on Minhyung's phone before it was destroyed, and the camera only had what he filmed inside the house. Do you actually have a lead on who's behind this?",
-      },
-      {
-        id: 'bistro-9',
-        speaker: 'Han Wangho',
-        atSeconds: 53,
-        text: "I've lived in Gyeong-gwan my entire life. I know almost every family in this town, and I can vouch for whose bloodlines and ties are genuine and who suddenly showed up with no family links anywhere, or is actively hiding where they came from.",
-      },
-      {
-        id: 'bistro-10',
-        speaker: 'Han Wangho',
-        atSeconds: 60,
-        text: "Also, you should go after Kim Hyukkyu. He lost his older sister in 2008—while his mother survived and became a citywide heroine alongside Inspector Kang by orchestrating the move that forced the original killer to expose herself and burn down her own hideout—so Kyu's never stopped digging into the case. If you press him, he won't hesitate to give you everything he knows.",
-      },
-      {
-        id: 'bistro-11',
-        speaker: 'Lee Sanghyeok',
-        atSeconds: 66,
-        text: "I can't just knock on his door and interrogate him. I can't break my cover like that.",
-      },
-      {
-        id: 'bistro-12',
-        speaker: 'Unknown Voice',
-        atSeconds: 73,
-        text: "Wangho hyung?! Wait—why didn't you tell me you were here?!",
-      },
-      {
-        id: 'bistro-13',
-        speaker: 'Han Wangho',
-        atSeconds: 77,
-        text: "(sharp whisper) Keep your voice down—stop the recording right now!",
-      },
-    ],
+    durationSeconds: 106,
+    lines: [],
   };
 
 export const LOADED_GALLERY_PHOTOS: PhotoItem[] = [];
@@ -448,71 +369,64 @@ const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = 
   {
     chapter: 7,
     entry: {
-      id: 'j7',
+      id: 'j31',
       title: "Day 07 — The Survivor's Voice",
-      body: "At 10:00 AM during class, Inspector Kang emailed asking if I was in class, then sent over Ryu Minseok's recorded precinct testimony. Minseok returned alive on foot early this morning after wandering lost in the woods since Sunday night. According to his statement, a violent fight erupted Sunday evening when Kyu came home and found Kwanghee with Jaehyuk—both Kyu and Jaehyuk fought with Kwanghee, Kyu kicked him out, Jihoon followed Jaehyuk outside, and Kyu never slept at home. Around 10 p.m., the masked Bunny Killer abducted Minseok from the house and dragged him to an abandoned building on the outskirts of town. Kwanghee showed up looking for him (likely lured by the Bunny Killer), only for the Bunny Killer—speaking with a raspy, possibly voice-changed voice—to taunt him about burn scars caused by Kwanghee's family and call him just like his father. Minseok freed one wrist, knocked the revolver loose, and threw it to Kwanghee, but Kwanghee yelled for him to run instead of shooting right away. As Minseok fled, six shots echoed behind him and only the Bunny Killer's silhouette remained standing. At the end of the tape, an investigative agent questioned Minseok suspiciously—pressing him on whether Kwanghee is truly dead and demanding the house's address, which Minseok only knew lies at the very edge of town past the road to the next city—before the recording cut off abruptly.",
+      body: "At 10:00 AM during class, Inspector Kang emailed asking if I was in class, then sent over Ryu Minseok's recorded precinct testimony. Minseok returned alive on foot early this morning after wandering lost in the woods since Sunday night. According to his statement, a violent fight erupted Sunday evening when Kyu came home and found Kwanghee with Jaehyuk—both Kyu and Jaehyuk fought with Kwanghee, Kyu kicked him out, Jihoon followed Jaehyuk outside, and Kyu never slept at home. Around 10 p.m., the masked Bunny Killer abducted Minseok from the house and dragged him to an abandoned building on the outskirts of town. Kwanghee showed up looking for him (likely lured by the Bunny Killer), only for the Bunny Killer—speaking with a raspy, possibly voice-changed voice—to taunt him about the burn scars caused by Kwanghee's family, saying Kwanghee would soon meet his father in hell and that Minseok would watch it all. Minseok freed one wrist, knocked the revolver loose, and threw it to Kwanghee, but Kwanghee yelled for him to run instead of shooting right away. As Minseok fled, three shots echoed behind him and only the Bunny Killer's silhouette remained standing. At the end of the tape, an investigative agent questioned Minseok suspiciously—pressing him on whether Kwanghee is truly dead, demanding the house's address (which Minseok only knew lies at the very edge of town past the road to the next city), and asking for physical details; Minseok said the bulky costume hid too much to be sure, though the killer is definitely taller than him and he thinks it's a guy—before the recording cut off abruptly.",
       date: 'Tuesday, Oct 27',
-      mood: 'Shaken',
     },
   },
   {
     chapter: 6,
     entry: {
-      id: 'j6',
+      id: 'j30',
       title: 'Day 06 — Precinct Breach',
       body: "Inspector Kang called from the station at 08:15 while Park Dohyeon was losing control in his office. Dohyeon has been using his father's police badge and credentials to probe local patrol routes on his own, and claimed another victim died last night before a woman interrupted demanding a restraining order against Han Wangho—right before the call dropped. Hyunjoon also warned me that Moon has been skipping university classes while police travel restrictions keep everyone inside Gyeong-gwan.",
       date: 'Monday, Oct 26',
-      mood: 'Guarded',
     },
   },
   {
     chapter: 5,
     entry: {
-      id: 'j5',
+      id: 'j29',
       title: 'Day 05 — Weighing the Offer',
       body: "The Chief Lieutenant is gone and every local channel at the station has gone dark. Whoever messaged me from that blocked number already knows Inspector Kang Minhyeok by name. I'm thinking about accepting this unknown number's proposal—only if we meet somewhere public and safe. If they truly answer to the inspector, they might be my only real ally left in Gyeong-gwan.",
       date: 'Sunday, Oct 25',
-      mood: 'Cautious',
     },
   },
   {
     chapter: 4,
     entry: {
-      id: 'j4',
+      id: 'j28',
       title: 'Day 04 — Blackout at Dawn',
       body: 'The Chief Lieutenant and his wife were assassinated in their home before dawn, and every electronic device—including Minhyung’s still-locked phone recovered at the crime scene and the camera he left inside the house that Dohyeon handed over alongside other recordings and a possible passcode—was smashed to pieces before anyone ever had access to the videos on his phone. My precinct lifeline is gone. Hyunjoon is ready to flee Dorm 304, but his testimony leaves clear leads: Siwoo followed Minhyung all night at the party, and classmate Ryu Minseok was always seen with him.',
       date: 'Sunday, Oct 25',
-      mood: 'Urgent',
     },
   },
   {
     chapter: 3,
     entry: {
-      id: 'j3',
+      id: 'j27',
       title: 'Day 03 — Behind Locked Doors',
       body: 'Police patrols are sweeping Gyeong-gwan after another attack. Moon is openly watching every move I make in the hallway, and Hyunjoon keeps his duffel bag packed by the door. Holding my cover steady until Chief Lieutenant clears the next step.',
       date: 'Saturday, Oct 24',
-      mood: 'Tense',
     },
   },
   {
     chapter: 2,
     entry: {
-      id: 'j2',
+      id: 'j26',
       title: 'Day 02 — Morning Market Run',
       body: 'Walked down Main Street to Downtown Gyeong-gwan after last night’s vehicle arson. Hyunjoon asked me to keep the dorm gate bolted from the inside and stick to the main road. Precinct archive files and Dohyeon’s connections point closer to how the 2008 rabbit disguise vanished.',
       date: 'Friday, Oct 23',
-      mood: 'Alert',
     },
   },
   {
     chapter: 1,
     entry: {
-      id: 'j1',
+      id: 'j25',
       title: 'Day 01 — 04:00 AM Check',
       body: 'Arrived in Gyeong-gwan and settled into Dorm 304 alongside Hyunjoon, Moon, and Lee Minhyung. Weeks after the September 20 AllStar murders and the missing 2008 rabbit costume, the whole city is still shaken by Kim K.’s reporting. Moon is already watching me too closely, and Hyunjoon looks ready to bolt.',
       date: 'Thursday, Oct 22',
-      mood: 'Focused',
     },
   },
 ];
@@ -573,7 +487,6 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
       id: CH8_JOURNAL_SCRIPT.id,
       title: CH8_JOURNAL_SCRIPT.title,
       date: CH8_JOURNAL_SCRIPT.date,
-      mood: CH8_JOURNAL_SCRIPT.mood,
       body: fullCh8Body,
     };
 
@@ -592,7 +505,6 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
 
       const j9Entry: JournalEntry = {
         ...CH9_JOURNAL_ENTRY,
-        mood: 'Analytical · Guarded',
         body: fullCh9Body,
       };
 
@@ -611,7 +523,6 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
 
         const j10Entry: JournalEntry = {
           ...CH10_JOURNAL_ENTRY,
-          mood: 'Suspicious · Tense',
           body: fullCh10Body,
         };
 
@@ -636,7 +547,6 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
 
           const j11Entry: JournalEntry = {
             ...CH11_JOURNAL_ENTRY,
-            mood: 'Exhausted · Guarded',
             body: fullCh11Body,
           };
 
@@ -661,80 +571,8 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
 
             const j12Entry: JournalEntry = {
               ...CH12_JOURNAL_ENTRY,
-              mood: 'Dread · Urgent',
               body: fullCh12Body,
             };
-
-            if (chapterId >= 14) {
-              const fullCh13Body = [
-                CH13_JOURNAL_ENTRY.body,
-                CH13_JOURNAL_AFTER_MINSEOK_ADDENDUM,
-                CH13_JOURNAL_AFTER_SPY_SUHWAN_ADDENDUM,
-                CH13_JOURNAL_AFTER_MINSEOK_NIGHT_ADDENDUM,
-                CH13_JOURNAL_AFTER_MINSEOK_DORM_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_KILLER_ADDENDUM,
-                CH13_JOURNAL_AFTER_SPY_SUHWAN_WOODS_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_STANDOFF_ADDENDUM,
-                CH13_JOURNAL_AFTER_SPY_SUHWAN_CROWD_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_UNMASK_ADDENDUM,
-                CH13_JOURNAL_AFTER_SPY_JIHOON_PANIC_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_CONFESSION_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_BACKSTORY_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_BACKSTORY_PART2_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_BACKSTORY_PART3_ADDENDUM,
-                CH13_JOURNAL_AFTER_SPY_JIHOON_EXPLAIN_ADDENDUM,
-                CH13_JOURNAL_AFTER_WOODS_SPLIT_ADDENDUM,
-                CH13_JOURNAL_AFTER_NOV2_NEWS_ADDENDUM,
-              ]
-                .filter(Boolean)
-                .join('\n\n');
-
-              const j13Entry: JournalEntry = {
-                ...CH13_JOURNAL_ENTRY,
-                mood: 'Resolved · Exhausted',
-                body: fullCh13Body,
-              };
-
-              if (chapterId >= 15) {
-                const fullCh14Body = [
-                  CH14_JOURNAL_ENTRY.body,
-                  CH14_JOURNAL_AFTER_HOSPITAL_ADDENDUM,
-                  CH14_JOURNAL_AFTER_SUHWAN_ADDENDUM,
-                  CH14_JOURNAL_AFTER_KANG_MAIL_ADDENDUM,
-                  CH14_JOURNAL_AFTER_WANGHO_EVENING_ADDENDUM,
-                ]
-                  .filter(Boolean)
-                  .join('\n\n');
-
-                const j14Entry: JournalEntry = {
-                  ...CH14_JOURNAL_ENTRY,
-                  mood: 'Reflective · Packing Up',
-                  body: fullCh14Body,
-                };
-
-                return [
-                  CH15_JOURNAL_ENTRY,
-                  j14Entry,
-                  j13Entry,
-                  j12Entry,
-                  j11Entry,
-                  j10Entry,
-                  j9Entry,
-                  j8Entry,
-                  ...baseEntries,
-                ];
-              }
-
-              return [
-                j13Entry,
-                j12Entry,
-                j11Entry,
-                j10Entry,
-                j9Entry,
-                j8Entry,
-                ...baseEntries,
-              ];
-            }
 
             return [
               j12Entry,
@@ -764,10 +602,9 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
 export const INITIAL_JOURNAL: JournalEntry[] = getJournalForChapter(1);
 
 export const CH5_JOURNAL_SCRIPT: JournalScriptedIntro =
-  loadJournalScriptedIntro('j5') ?? {
-    id: 'j5',
+  loadJournalScriptedIntro('j29') ?? {
+    id: 'j29',
     title: 'Day 05 — Weighing the Offer',
-    mood: 'Cautious',
     date: 'Sunday, Oct 25',
     prefilledText:
       'The Chief Lieutenant is gone and every local channel at the station has gone dark. Whoever messaged me from that blocked number already knows Inspector Kang Minhyeok by name. ',
@@ -1106,7 +943,7 @@ export const CH6_JOURNAL_AFTER_KANG_HYUNJUN_ADDENDUM =
   "Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother, then liked two of Minseok's Instagram posts and sent him a polite DM explaining I was Minhyung's dormmate and had some things he left behind. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the Bunny Killer. Two hours passed with still no reply from Minseok, so I asked Hyunjoon where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.";
 
 export const CH6_NOTE_AFTER_KANG_HYUNJUN_ADDENDUM =
-  "- Ch. 6 Afternoon (17:13): Geumjae's X & Instagram have zero photos of him. Inspector Kang confirmed no sealed records exist on Wangho's brother beyond public files, noted Wangho has been following Geumjae's family demanding a DNA test, and reiterated our top priority is identifying the Bunny Killer. Messaged Minseok politely on IG about Minhyung's belongings (no reply after 2 hours). Hyunjoon confirmed Minseok lives at Seongnam Side-Street House off Seongnam-ro with Jung Jihoon and Kim Hyukkyu; going over now to drop off Minhyung's things.";
+  "- Ch. 6 Afternoon (17:13): Geumjae's X & Instagram have zero photos of him. Inspector Kang confirmed no sealed records exist on Wangho's brother beyond public files—except Jang Miyeon's unpublicized testimony that the original killer was infertile, carried deep anger and insecurity about it, and may have stolen the Han baby to raise as her own before she died. Kang noted Wangho has been following Geumjae's family demanding a DNA test and reiterated our top priority is identifying the Bunny Killer. Messaged Minseok politely on IG about Minhyung's belongings (no reply after 2 hours). Hyunjoon confirmed Minseok lives at Seongnam Side-Street House off Seongnam-ro with Jung Jihoon and Kim Hyukkyu; going over now to drop off Minhyung's things.";
 
 export type { BlackScreenSubtitleBeat };
 
@@ -1318,12 +1155,11 @@ export const CH7_SANGHYEOK_CLASS_REPLY_SCRIPT: MailScriptedCompose =
   };
 
 export const CH7_JOURNAL_ENTRY: JournalEntry =
-  loadJournalEntryById('j7') ?? {
-    id: 'j7',
+  loadJournalEntryById('j31') ?? {
+    id: 'j31',
     title: "Day 07 — The Survivor's Voice",
-    body: "At 10:00 AM during class, Inspector Kang emailed asking if I was in class, then sent over Ryu Minseok's recorded precinct testimony. Minseok returned alive on foot early this morning after wandering lost in the woods since Sunday night. According to his statement, a violent fight erupted Sunday evening when Kyu came home and found Kwanghee with Jaehyuk—both Kyu and Jaehyuk fought with Kwanghee, Kyu kicked him out, Jihoon followed Jaehyuk outside, and Kyu never slept at home. Around 10 p.m., the masked Bunny Killer abducted Minseok from the house and dragged him to an abandoned building on the outskirts of town. Kwanghee showed up looking for him (likely lured by the Bunny Killer), only for the Bunny Killer—speaking with a raspy, possibly voice-changed voice—to taunt him about burn scars caused by Kwanghee's family and call him just like his father. Minseok freed one wrist, knocked the revolver loose, and threw it to Kwanghee, but Kwanghee yelled for him to run instead of shooting right away. As Minseok fled, six shots echoed behind him and only the Bunny Killer's silhouette remained standing. At the end of the tape, an investigative agent questioned Minseok suspiciously—pressing him on whether Kwanghee is truly dead and demanding the house's address, which Minseok only knew lies at the very edge of town past the road to the next city—before the recording cut off abruptly.",
+    body: "At 10:00 AM during class, Inspector Kang emailed asking if I was in class, then sent over Ryu Minseok's recorded precinct testimony. Minseok returned alive on foot early this morning after wandering lost in the woods since Sunday night. According to his statement, a violent fight erupted Sunday evening when Kyu came home and found Kwanghee with Jaehyuk—both Kyu and Jaehyuk fought with Kwanghee, Kyu kicked him out, Jihoon followed Jaehyuk outside, and Kyu never slept at home. Around 10 p.m., the masked Bunny Killer abducted Minseok from the house and dragged him to an abandoned building on the outskirts of town. Kwanghee showed up looking for him (likely lured by the Bunny Killer), only for the Bunny Killer—speaking with a raspy, possibly voice-changed voice—to taunt him about the burn scars caused by Kwanghee's family, saying Kwanghee would soon meet his father in hell and that Minseok would watch it all. Minseok freed one wrist, knocked the revolver loose, and threw it to Kwanghee, but Kwanghee yelled for him to run instead of shooting right away. As Minseok fled, three shots echoed behind him and only the Bunny Killer's silhouette remained standing. At the end of the tape, an investigative agent questioned Minseok suspiciously—pressing him on whether Kwanghee is truly dead, demanding the house's address (which Minseok only knew lies at the very edge of town past the road to the next city), and asking for physical details; Minseok said the bulky costume hid too much to be sure, though the killer is definitely taller than him and he thinks it's a guy—before the recording cut off abruptly.",
     date: 'Tuesday, Oct 27',
-    mood: 'Shaken',
   };
 
 export const CH7_MINSEOK_IG_DM_OPENING: DirectMessageItem[] = [
@@ -1649,10 +1485,9 @@ export const CH7_JOURNAL_AFTER_KANG_NIGHT_ADDENDUM =
   "Update (19:56): Inspector Kang just sent a confidential email ordering me to meet him at precinct headquarters tonight—sending an unmarked unit to escort me quietly so nobody catches us together. They pulled the McDonald's security cameras along with CCTV from several nearby establishments and caught clear suspect movement. Heavy work ahead before dawn.";
 
 export const CH8_JOURNAL_SCRIPT: JournalScriptedIntro =
-  loadJournalScriptedIntro('j8') ?? {
-    id: 'j8',
+  loadJournalScriptedIntro('j32') ?? {
+    id: 'j32',
     title: 'Day 08 — Overnight CCTV Log',
-    mood: 'Exhausted',
     date: 'Wednesday, Oct 28',
     prefilledText:
       "Just walked out of the police precinct as the sun started rising. Spent the entire night with Inspector Kang going frame by frame through the surveillance footage pulled from McDonald's and the surrounding streets.\n\n[McDonald's & Public Streets Timeline — Sunday Night / Early Monday]\n• 22:30 – 23:58: Jihoon and Suhwan appear sitting at a table inside the diner. At 23:12, Jihoon takes the exact photo he posted on his Instagram story—proving it wasn't an old throwback, it was taken in real time.\n• 00:05: Traffic cameras pick both of them up walking along the main avenue, completely ignoring the curfew and the Bunny Killer warnings echoing over local radio.\n• 00:20: They cut past the 24-hour supermarket parking lot and head straight toward the gates of Gyeong-gwan University campus.\n• The Blind Spot: The campus has no internal CCTV on the cross paths. Jihoon and Suhwan vanish into the university's blind spots for more than four hours.\n• 04:45 – 05:00: The exact same supermarket and avenue cameras catch them making the reverse trip, walking back exhausted toward Suhwan's house. The McDonald's timestamp lines up with the story, yet that 00:20 to 04:45 gap inside a deserted, unlit campus during a curfew leaves a massive hole. What were two college students doing in there all night?\n\n[Gas Station Convenience Camera — Secondary Highway Exit]\nInspector Kang scrubbed ahead on a poorly angled camera mounted outside a gas station convenience store near the secondary highway exit:\n• 03:40 AM: Two figures pull in on a motorcycle with no visible license plate, both wearing heavy black hoodies with the hoods drawn tight.\n• The Visual Match: From their build, posture, and the distinct luxury designer sweatpants pattern—the exact same style I saw hours earlier at the hospital—Kang and I confirmed they are Park Dohyeon and Son Siwoo.\n• The Strange Contact: The bike pulls up beside a dark sedan with heavily tinted windows. Siwoo climbs off the back seat and hands a thin envelope or small package through to the driver.\n• 04:55 AM: Just before 05:00 AM, the motorcycle accelerates around the camera's blind spot and disappears onto the secondary highway. This matches what I already found on X (coded posts at 04:00 AM from the gas station), proves a third party in the dark sedan is involved, and connects directly to Siwoo's desperate attempt at the ER pharmacy to buy controlled prescription painkillers with loose change.\n\n",
@@ -2065,11 +1900,10 @@ export const CH9_HYUNJUN_GUARDS_FALLBACK_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH9_JOURNAL_ENTRY: JournalEntry =
-  loadJournalEntryById('j9') ?? {
-    id: 'j9',
+  loadJournalEntryById('j33') ?? {
+    id: 'j33',
     title: 'Day 09 — Dormitory Watch',
     date: 'Thursday, Oct 29',
-    mood: 'Alert',
     body: "Inspector Kang replied to my email this morning after checking the property log from Lee Minhyung's crime scene. The only item found on Minhyung's body was his cell phone, tucked deep inside an inner pocket of his coat—almost as if he knew he was going to be attacked. There was no mention of his Dorm 304 keys or any other belongings on the reports. Kang agreed my concern is valid and confirmed the police are already aware of Moon Hyeonjun's report from yesterday.",
   };
 
@@ -2173,6 +2007,7 @@ export const CH9_MINSEOK_RETURN_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH9_MINSEOK_RETURN_NARRATION_MEMO.beats;
 
 export const CH9_JOURNAL_AFTER_MINSEOK_RETURN_ADDENDUM =
+  loadJournalAddendumById('ch9_minseok_return') ??
   "Update (12:34): I locked Minseok's phone and returned it to the passenger seat right before he got back from the minimarket. When we parked outside his building, he didn't move to leave—he looked straight at me and said he knows I'm investigating everything. He swore he's someone I can trust, that the Bunny Killer took away two people he loved deeply and scarred him mentally and physically, and that all he wants is revenge and an end to this nightmare. I couldn't risk blowing my cover, so I stayed silent. Before stepping out toward his house, his voice dropped lower than usual: 'I'll give you one more chance.'";
 
 export const CH9_WANGHO_DNA_OPENING: WhatsAppMessage[] = [
@@ -2289,9 +2124,11 @@ export const CH9_WANGHO_DNA_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH9_JOURNAL_AFTER_WANGHO_DNA_ADDENDUM =
+  loadJournalAddendumById('ch9_wangho_dna') ??
   "Update (14:18): Back at the dorm at 14:00, Wangho messaged me in complete shock—the DNA test came back positive. Geumjae is really his missing younger brother. I had to talk him down from confronting Geumjae or tipping off the woman raising him; if Geumjae was kidnapped or bought, she's directly tied to a major crime and could put both of them in danger if she realizes Wangho knows. Wangho asked me to come over to his place right away to calm down and show me a few things. I agreed to stop by briefly before heading back to my own investigation.";
 
 export const CH9_NIGHT_JOURNAL_UPDATE_TEXT =
+  loadJournalAddendumById('ch9_night') ??
   "Update (22:00 — Wangho's Residence): Han Wangho received the DNA test results. The lab report came back positive for a sibling match with Geumjae. I carried out a detailed visual inspection of the document (letterhead, formatting, signatures, and protocol data): at first glance, no formal irregularities or obvious signs of tampering were detected. The paperwork appears legitimate. Despite the documentary validation, I maintain strong analytical reservations. There is a dissonance in the timeline and broader context that triggers a manipulation alert. I chose not to voice my suspicions for now: the subject (Wangho) is in a state of extreme emotional vulnerability and euphoria. An immediate challenge without solid material evidence would destabilize him. I spent the afternoon at the subject's residence. He showed me personal files, childhood photos, and health records from his original family. During the review of the infant photographic material, I performed a preliminary phenotypic comparison. I found no anatomical correspondence or distinct facial markers between the child in the photos and Geumjae's current bone structure. However, the visual examination was superficial. I need to investigate this further.";
 
 export const CH9_DORM_BODY_NARRATION_MEMO: NarrationMemoItem =
@@ -2561,13 +2398,13 @@ export const CH10_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH10_JOURNAL_ENTRY: JournalEntry = {
-  id: 'j10',
-  title: 'Day 10 — Unmasked',
-  date: 'Friday, Oct 30',
-  mood: 'Exposed · On Edge',
-  body: "Left Central Precinct after the 03:42 AM interrogation in Interview Room 02. Moon gave a statement accusing me before vanishing from Dorm 304, Hyunjoon claimed I hide a box in my room only for the searching officer to find nothing, and Jinseong pointed out that both Hyunjoon and I skipped class—while Hyunjoon insisted he was interning at the lab until late. At 09:45, I messaged Wangho to ask how he was holding up, then went to tell Minseok what happened on Instagram—only to see his latest post captioned 'Did you like my photos, detective?' In DMs, he admitted he saw my police badge when I dropped my wallet the first time I brought Minhyung's things and that he had been stalking me for weeks. When I told him Moon was a victim too, he broke down demanding revenge; I talked him down and reluctantly agreed to let him help on the condition that he tells me everything about his friends and cooperates. Still with no reply from Wangho, I checked X—only to see him having a surprisingly calm morning with Geumjae while panic spreads across campus.",
-};
+export const CH10_JOURNAL_ENTRY: JournalEntry =
+  loadJournalEntryById('j34') ?? {
+    id: 'j34',
+    title: 'Day 10 — Unmasked',
+    date: 'Friday, Oct 30',
+    body: "Left Central Precinct after the 03:42 AM interrogation in Interview Room 02. Moon gave a statement accusing me before vanishing from Dorm 304, Hyunjoon claimed I hide a box in my room only for the searching officer to find nothing, and Jinseong pointed out that both Hyunjoon and I skipped class—while Hyunjoon insisted he was interning at the lab until late. At 09:45, I messaged Wangho to ask how he was holding up, then went to tell Minseok what happened on Instagram—only to see his latest post captioned 'Did you like my photos, detective?' In DMs, he admitted he saw my police badge when I dropped my wallet the first time I brought Minhyung's things and that he had been stalking me for weeks. When I told him Moon was a victim too, he broke down demanding revenge; I talked him down and reluctantly agreed to let him help on the condition that he tells me everything about his friends and cooperates. Still with no reply from Wangho, I checked X—only to see him having a surprisingly calm morning with Geumjae while panic spreads across campus.",
+  };
 
 export const CH10_WOOJE_IG_DM_OPENING: DirectMessageThread['messages'] = [
   {
@@ -2693,6 +2530,7 @@ export const CH10_WOOJE_IG_DM_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH10_JOURNAL_AFTER_WOOJE_DM_ADDENDUM =
+  loadJournalAddendumById('ch10_wooje_dm') ??
   "18:00 Update: Woke up from a heavy sleep to an Instagram DM from Wooje asking if I know where Wangho went. He hasn't heard from him either—guessing he might be with Dohyeon—and added that his friend Suhwan isn't answering his phone either.";
 
 export const CH10_SUHWAN_ARREST_NARRATION_MEMO: NarrationMemoItem =
@@ -2711,6 +2549,7 @@ export const CH10_SUHWAN_ARREST_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH10_SUHWAN_ARREST_NARRATION_MEMO.beats;
 
 export const CH10_JOURNAL_AFTER_SUHWAN_ARREST_ADDENDUM =
+  loadJournalAddendumById('ch10_suhwan_arrest') ??
   "18:35 Update: Checked the spots Wangho usually goes around town—no sign of him anywhere. Walking back through the residential lane past Suhwan's house, I saw two patrol cars outside with flashing lights. Suhwan's grandmother and Jaehyuk were pleading with two officers out front while the third officer pushed Suhwan into the back of the lead cruiser, with the second car waiting just meters behind. I stayed back in the shadows and didn't intervene—just logged every detail mentally.";
 
 export const CH10_MINSEOK_SUHWAN_ARREST_SCRIPT: ScriptedChatStep[] = [
@@ -2951,9 +2790,11 @@ export const CH10_MINSEOK_WA_PDF_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH10_JOURNAL_AFTER_MINSEOK_SUHWAN_ADDENDUM =
+  loadJournalAddendumById('ch10_minseok_suhwan') ??
   "18:42 Update: Messaged Minseok on Instagram to let him know Suhwan was arrested right in front of his grandmother and Jaehyuk. Minseok said Wooje had just texted him saying Suhwan had vanished. When he asked what I needed to know about his friends and offered access to his phone, he dropped his WhatsApp number so he could send everything directly.";
 
 export const CH10_JOURNAL_AFTER_MINSEOK_PDF_ADDENDUM =
+  loadJournalAddendumById('ch10_minseok_pdf') ??
   "18:52 Update: Moved over to WhatsApp with Minseok. Within minutes he sent over a compiled PDF covering Jihoon, Kyu, Hyunjoon, Wooje, Dohyeon, Suhwan, and Jaehyuk—laying out how they met, how close they actually are, their routines, schedules, and who hangs out with who.";
 
 export const CH10_WANGHO_NIGHT_OPENING: WhatsAppMessage[] = [
@@ -3180,6 +3021,7 @@ export const CH10_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH10_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM =
+  loadJournalAddendumById('ch10_wangho_night') ??
   "20:42 Update: After going through Minseok's files back at the dorm, Wangho finally checked his phone at 20:14. He spent the day walking with Geumjae while his parents were in Seoul for work and learned Geumjae's birth certificate lists July 2006 (only months off from Wangho's brother in December 2005) and that his mom told him he was adopted from a shelter in late 2009 with no info on his biological parents. Even more alarming, Wangho remembered Geumjae's mother told him on move-in day that she knew the original killer—having worked at her house around that time before moving away well before 2008—and claimed she had a son Wangho's age who died at the beach in 2002. If that son didn't actually die, he could be our killer. Heading to the police station to dig into her past and open a formal case.";
 
 export const CH10_MINSEOK_SPY_OPENING: WhatsAppMessage[] = [
@@ -3305,6 +3147,7 @@ export const CH10_MINSEOK_SPY_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH10_JOURNAL_AFTER_MINSEOK_SPY_ADDENDUM =
+  loadJournalAddendumById('ch10_minseok_spy') ??
   "21:16 Update: Minseok messaged again at 21:00 asking if I had read his file and ended up sending me 'Spy'—a cloned remote-sync app mirroring his own WhatsApp chats—so I can check his conversations whenever I want. He even teased that he knows I looked through his phone earlier, calling me slick and a stalker while offering full access to help dig up any leads among his friends.";
 
 export const CH11_MINSEOK_WOOJE_OPENING: WhatsAppMessage[] = [
@@ -3423,15 +3266,16 @@ export const CH11_MINSEOK_WOOJE_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH11_JOURNAL_ENTRY: JournalEntry = {
-  id: 'j11',
-  title: 'Day 11 — Spy Feed: Suhwan Missing',
-  date: 'Saturday, Oct 31',
-  mood: 'Alarmed · Focused',
-  body: "At 10:54 AM, Minseok's cloned WhatsApp lit up on the Spy app. Wooje messaged Minseok in panic saying Jaehyuk told him Suhwan was arrested last night for alleged street muggings—only for the two-cruiser police transport to be ambushed, leaving three officers dead (one in the front cruiser with Suhwan and two others in the back cruiser a few meters behind) and Suhwan missing. Police suspect Suhwan killed all three officers and fled, but Minseok pointed out he was handcuffed inside the front car. Wait—I watched Suhwan get arrested outside his house at 18:22 yesterday, and now he's gone just like Kwanghee. Did the Bunny Killer intercept the police transport?",
-};
+export const CH11_JOURNAL_ENTRY: JournalEntry =
+  loadJournalEntryById('j35') ?? {
+    id: 'j35',
+    title: 'Day 11 — Spy Feed: Suhwan Missing',
+    date: 'Saturday, Oct 31',
+    body: "At 10:54 AM, Minseok's cloned WhatsApp lit up on the Spy app. Wooje messaged Minseok in panic saying Jaehyuk told him Suhwan was arrested last night for alleged street muggings—only for the two-cruiser police transport to be ambushed, leaving three officers dead (one in the front cruiser with Suhwan and two others in the back cruiser a few meters behind) and Suhwan missing. Police suspect Suhwan killed all three officers and fled, but Minseok pointed out he was handcuffed inside the front car. Wait—I watched Suhwan get arrested outside his house at 18:22 yesterday, and now he's gone just like Kwanghee. Did the Bunny Killer intercept the police transport?",
+  };
 
 export const CH11_JOURNAL_AFTER_SUHWAN_X_ADDENDUM =
+  loadJournalAddendumById('ch11_suhwan_x') ??
   "11:09 Update: After reading Wooje and Minseok's messages about Suhwan vanishing, something clicked and I checked Suhwan's X profile. Scrolling back 330 days, I found a post where Suhwan wrote that he was registered way later because his grandma supposedly 'lost' his birth certificate—and Jihoon joked asking how anyone loses a whole birth certificate. Geumjae's birth certificate was altered from December 2005 to July 2006. Now Suhwan turns out to have been registered late too. I screenshotted the post immediately. Could Suhwan be connected to the 2008 missing children?!";
 
 export const CH11_PRECINCT_EUNHEE_NARRATION_MEMO: NarrationMemoItem =
@@ -3459,6 +3303,7 @@ export const CH11_EUNHEE_INTERROGATION_RECORDING: VoiceRecordingItem =
   };
 
 export const CH11_JOURNAL_AFTER_EUNHEE_ADDENDUM =
+  loadJournalAddendumById('ch11_eunhee') ??
   "11:46 Update: Back at the precinct connecting the birth certificate discrepancies and Suhwan's disappearance, I overheard Geumjae's adoptive mother—Shin Eunhee—in the main hall demanding to keep her restraining order against Wangho. I stepped out and quietly suggested Inspector Kang review her file with me before letting her walk away. During questioning, she insisted Geumjae's late 2009 adoption was completely legal and claimed her biological son's body was never found at the beach in 2002—saying she'd rather believe he drowned than think someone evil took him. She felt zero empathy for Wangho and still wanted the order upheld even if DNA proves Geumjae is his brother. The moment Kang told her Geumjae is an adult and she has no legal authority to block him from seeing Wangho, Eunhee snapped, threw out the order, and threatened to pack up and leave town immediately.";
 
 export const CH11_AFTER_EUNHEE_NARRATION_MEMO: NarrationMemoItem =
@@ -3477,6 +3322,7 @@ export const CH11_AFTER_EUNHEE_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH11_AFTER_EUNHEE_NARRATION_MEMO.beats;
 
 export const CH11_JOURNAL_AFTER_KANG_ANALYSIS_ADDENDUM =
+  loadJournalAddendumById('ch11_kang_analysis') ??
   "11:48 Update: After Eunhee stormed out, I stepped out from behind the two-way mirror and laid out the timeline for Inspector Kang—what if she didn't just lose a child in 2002, what if she took Wangho's brother too, and her biological son is alive and behind the killings? Kang decided to let her leave under unmarked police surveillance so she lowers her guard and makes a mistake. Worse, housing registry records show Eunhee was the very last resident to move back onto that block—just one week before the band garage arson started the murders again. When I asked about her missing son's birth certificate, Kang said she claimed she destroyed all his documents years ago. Before turning back to his desk, Kang looked at me and remarked how easy it is for anyone to lie about their real age on paper—just like me.";
 
 export const CH11_WANGHO_AFTERNOON_SCRIPT: ScriptedChatStep[] = [
@@ -3561,13 +3407,13 @@ export const CH11_WANGHO_AFTERNOON_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'wh-sh-ch11-13',
     sender: 'me',
-    text: "If he didn't actually die back, the age range matches some suspects on our lists.",
+    text: "If he didn't actually die back, the age range matches some suspects on our suspects list.",
     time: 'Saturday, 16:25',
   },
   {
     id: 'wh-sh-ch11-14',
     sender: 'me',
-    text: 'Dohyeon, Jaehyuk, Siwoo, Hyunjoon, Jinseong...',
+    text: 'Dohyeon, Hyunjoon, Junho, Jaehyuk, the reporter Kiin, Siwoo, Jinseong, Jiu... and me.',
     time: 'Saturday, 16:26',
   },
   {
@@ -3702,7 +3548,8 @@ export const WANGHO_DNA_PDF_PAGES = [
 ];
 
 export const CH11_JOURNAL_AFTER_WANGHO_AFTERNOON_ADDENDUM =
-  "16:40 Update: At 16:15, right as I reached out to Wangho, he messaged at the exact same instant in a panic—Geumjae had just texted him that Shin Eunhee snapped and ordered him to pack his bags to leave town. I calmed Wangho down and explained that Eunhee came by the precinct earlier and that an unmarked police cruiser is already set to tail her every move. When I laid out our suspicion that her biological son from 2002 might still be alive—fitting the age range of Dohyeon, Jaehyuk, Siwoo, Hyunjoon, or Jinseong, though anyone can falsify an age on paper—Wangho realized how close to home this hits. Made him promise not to confront Eunhee or Geumjae, keep his doors locked until I get there, and promised that once this nightmare ends we will finally go out somewhere quiet together. Before ending the chat, I asked him to send over the clinic's online DNA test file, and he forwarded both pages of the GGUH Labs full-siblings DNA analysis report.";
+  loadJournalAddendumById('ch11_wangho_afternoon') ??
+  "16:40 Update: At 16:15, right as I reached out to Wangho, he messaged at the exact same instant in a panic—Geumjae had just texted him that Shin Eunhee snapped and ordered him to pack his bags to leave town. I calmed Wangho down and explained that Eunhee came by the precinct earlier and that an unmarked police cruiser is already set to tail her every move. When I laid out our suspicion that her biological son from 2002 might still be alive—fitting the 26–29 age range on our dossiers (Dohyeon, Hyunjoon, Junho, Sohee, Jaehyuk, Kiin, Minah, Siwoo, Haeun, Jinseong, Jiu, and Kwanghee), though anyone can falsify an age on paper—Wangho realized how close to home this hits. Made him promise not to confront Eunhee or Geumjae, keep his doors locked until I get there, and promised that once this nightmare ends we will finally go out somewhere quiet together. Before ending the chat, I asked him to send over the clinic's online DNA test file, and he forwarded both pages of the GGUH Labs full-siblings DNA analysis report.";
 
 export const CH11_MINSEOK_INVESTIGATE_SCRIPT: ScriptedChatStep[] = [
   {
@@ -3752,6 +3599,7 @@ export const CH11_MINSEOK_INVESTIGATE_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH11_JOURNAL_AFTER_MINSEOK_INVESTIGATE_ADDENDUM =
+  loadJournalAddendumById('ch11_minseok_investigate') ??
   "18:28 Update: After calming Wangho down earlier, I decided to put Minseok's offer to work and enter full investigative mode. I messaged Minseok at 18:23 instructing him to casually reach out to Jihoon—first to feel out what Suhwan had been mixed up in or where he might be hiding, and then to slip in a question about Siwoo supposedly being spotted at the hospital and whether he is sick or on heavy medication. Minseok agreed to probe Jihoon right away while I monitor the conversation through Spy.";
 
 export const CH11_KANG_FATHER_MAIL_SCRIPT: MailScriptedCompose =
@@ -3764,6 +3612,7 @@ export const CH11_KANG_FATHER_MAIL_SCRIPT: MailScriptedCompose =
   };
 
 export const CH11_JOURNAL_AFTER_KANG_FATHER_MAIL_ADDENDUM =
+  loadJournalAddendumById('ch11_kang_father_mail') ??
   "18:29 Update: Right after putting Minseok onto Jihoon, I realized we cannot let Shin Eunhee slip out of town while claiming all her missing son's documents were destroyed. I emailed Inspector Kang urging him to approach Geumjae's father separately and push him hard for information about their biological son—his real birth year, any hidden records or photos, and what really happened in 2002—because getting answers on that boy right now is crucial.";
 
 export const CH11_MINSEOK_JIHOON_OPENING: WhatsAppMessage[] = [
@@ -3857,6 +3706,7 @@ export const CH11_MINSEOK_JIHOON_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH11_JOURNAL_AFTER_SPY_JIHOON_ADDENDUM =
+  loadJournalAddendumById('ch11_spy_jihoon') ??
   "18:39 Update: Monitoring Minseok's cloned WhatsApp live via Spy paid off. At 18:30, Minseok messaged Jihoon asking about Suhwan—and Jihoon admitted he had just spoken with Suhwan and is currently on his way with Mingyu to meet him and bring food and supplies. Jihoon refused to share the location and warned Minseok to stay put with Wooje. When Minseok slipped in the question about Siwoo acting strange at the hospital or taking heavy medication, Jihoon claimed he had no clue and had never heard anything about that before heading out to meet Suhwan.";
 
 export const CH11_MINSEOK_KYU_OPENING: WhatsAppMessage[] = [
@@ -3969,6 +3819,7 @@ export const CH11_MINSEOK_KYU_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH11_JOURNAL_AFTER_SPY_KYU_ADDENDUM =
+  loadJournalAddendumById('ch11_spy_kyu') ??
   "18:46 Update: At 18:40, right after Jihoon stopped replying, Kyu messaged Minseok on Spy in a panic—saying Jihoon vanished too and that Dohyeon is lurking outside Kyu's house right now. Minseok immediately said he was heading over, insisting nobody should be left alone. When Kyu warned that Dohyeon might have a gun, Minseok fired back: 'yeah, and he doesn't know if I HAVE a gun either.' Wait—Minseok has a gun?!";
 
 export const CH11_MINSEOK_KYU_ALERT_OPENING: WhatsAppMessage[] = [
@@ -4074,6 +3925,7 @@ export const CH11_MINSEOK_KYU_ALERT_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH11_JOURNAL_AFTER_MINSEOK_KYU_ALERT_ADDENDUM =
+  loadJournalAddendumById('ch11_minseok_kyu_alert') ??
   "18:53 Update: At 18:47, Minseok messaged me on WhatsApp in a panic asking if I saw Kyu's texts about Dohyeon lurking outside. I warned him not to play the hero or walk into a trap, told him to stick with Kyu inside with everything locked, and urged him to call the police—but Minseok snapped that he doesn't trust the cops after they let Hyeonjun die in his dorm even with guards posted. When I pressed him on whether he actually had a gun, he admitted he was bluffing to keep Dohyeon scared. Since I'm still tracking Jihoon and Mingyu's trail to Suhwan, we split up: Minseok is covering Kyu and promised to update me as soon as he gets inside—or call me first if anything goes wrong.";
 
 export const CH11_KYU_RESCUE_NARRATION_MEMO: NarrationMemoItem =
@@ -4092,6 +3944,7 @@ export const CH11_KYU_RESCUE_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH11_KYU_RESCUE_NARRATION_MEMO.beats;
 
 export const CH11_JOURNAL_AFTER_KYU_RESCUE_ADDENDUM =
+  loadJournalAddendumById('ch11_kyu_rescue') ??
   "19:43 Update: After driving the route between Suhwan's house and the municipal jail with no trace of Jihoon or Mingyu, Minseok's incoming pocket call dragged me straight into an emergency at Kyu's house. Over the line, I heard the Bunny Killer smash down the locked bathroom door where Minseok and Kyu were hiding—before a heavy blow hit the floor and Dohyeon's voice told them to run downstairs and call the police. I screeched up outside just in time to see the Bunny Killer leap from the upper window into the woods with Dohyeon sprinting right after him. Kyu and Minseok broke into a furious argument on the sidewalk before I forced Minseok to stay with Kyu and take him straight to the police station rather than running blind into the dark woods after a killer and someone we don't even know is truly on our side.";
 
 export const CH11_MINSEOK_NIGHT_SCRIPT: ScriptedChatStep[] = [
@@ -4124,6 +3977,7 @@ export const CH11_MINSEOK_NIGHT_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH11_JOURNAL_AFTER_NIGHT_MINSEOK_ADDENDUM =
+  loadJournalAddendumById('ch11_night_minseok') ??
   "23:20 Update: Hours of searching the woods turned up no sign of the Bunny Killer, though we found a body near the entrance of the trees. Knowing it would only push Minseok deeper into panic, I deleted that part before sending it and only told him we didn't find the Bunny Killer and that I was on my way to the station.";
 
 export const CH11_WANGHO_NIGHT_OPENING: WhatsAppMessage[] = [
@@ -4204,15 +4058,16 @@ export const CH11_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH11_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM =
+  loadJournalAddendumById('ch11_wangho_night') ??
   "23:39 Update: Once I got back home, Wangho texted at 23:25 asking how I was holding up. He said he had a terrible gut feeling—he watched Shin Eunhee and Geumjae actually packing their belongings, and Geumjae told him she is using the killings as an excuse to pull him out of town before he can even try for a dorm spot. I told him to get some sleep and hold onto hope, even as the weight of tonight refuses to settle.";
 
-export const CH12_JOURNAL_ENTRY: JournalEntry = {
-  id: 'j12',
-  title: 'Day 12 — 04:00 AM Transmission',
-  date: 'Sunday, Nov 1',
-  mood: 'Alert · Unsettled',
-  body: "04:00 AM — Sunday, November 1. Another sleepless hour before dawn. Suddenly, the Spy clone mirroring Minseok's WhatsApp lit up with an unexpected message from Park Suhwan—the very first time he has reached out since vanishing after the police transport ambush.",
-};
+export const CH12_JOURNAL_ENTRY: JournalEntry =
+  loadJournalEntryById('j36') ?? {
+    id: 'j36',
+    title: 'Day 12 — 04:00 AM Transmission',
+    date: 'Sunday, Nov 1',
+    body: "04:00 AM — Sunday, November 1. Another sleepless hour before dawn. Suddenly, the Spy clone mirroring Minseok's WhatsApp lit up with an unexpected message from Park Suhwan—the very first time he has reached out since vanishing after the police transport ambush.",
+  };
 
 export const CH12_MINSEOK_SUHWAN_OPENING: WhatsAppMessage[] = [
   {
@@ -4289,21 +4144,21 @@ export const CH12_MINSEOK_SUHWAN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sw-ms-ch12-11',
     sender: 'them',
-    text: "After waiting for a while, another car pulled up out of the dark. I couldn't see who stepped out—all I saw was someone approaching the back cruiser a few meters behind us...",
+    text: "After waiting for a while, someone appeared out of the dark. I couldn't see who it was, all I saw was him approaching the back cruiser a few meters behind us...",
     time: 'Sunday, 04:06',
     delayMs: 2550,
   },
   {
     id: 'sw-ms-ch12-12',
     sender: 'them',
-    text: 'And then I heard the gunshots. The person who pulled up was the killer—he shot the two officers in the back cruiser first, then walked forward and shot the officer at my cruiser right in front of me.',
+    text: 'And then I heard the gunshots. It was the killer, he shot the two officers in the back cruiser first, then walked forward and shot the officer at my cruiser right in front of me.',
     time: 'Sunday, 04:07',
     delayMs: 2400,
   },
   {
     id: 'sw-ms-ch12-13',
     sender: 'them',
-    text: "I went into complete panic, but he didn't touch me. He just got back in his car and drove away.",
+    text: "I went into complete panic, but he didn't touch me. He just took the rear police car and disappeared.",
     time: 'Sunday, 04:08',
     delayMs: 1950,
   },
@@ -4422,7 +4277,8 @@ export const CH12_MINSEOK_SUHWAN_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_SUHWAN_ADDENDUM =
-  "04:19 Update: Reading Suhwan's Spy messages changed the entire board. He told Minseok he was riding in the front police cruiser with one officer while two others trailed in a second cruiser a few meters behind; when the front cruiser broke down, he tried calling Jihoon first and then called Mingyu, sending ONLY Mingyu his exact GPS pin. Soon after, another car pulled up—the Bunny Killer stepped out, fatally shot the two officers in the back cruiser a few meters behind, and then walked up and shot Suhwan's officer right in front of him before leaving Suhwan unharmed. Mingyu showed up later and took him to a remote abandoned cabin. Worse still, Suhwan confessed he robbed three people, thinks he killed someone, and says Jihoon and Mingyu left the cabin together before nightfall—meaning Jihoon may be walking right alongside the Bunny Killer.";
+  loadJournalAddendumById('ch12_spy_suhwan') ??
+  "04:19 Update: Reading Suhwan's Spy messages changed the entire board. He told Minseok he was riding in the front police cruiser with one officer while two others trailed in a second cruiser a few meters behind; when the front cruiser broke down, he tried calling Jihoon first and then called Mingyu, sending ONLY Mingyu his exact GPS pin. Soon after, the Bunny Killer arrived on foot without a car of his own, fatally shot the two officers in the back cruiser a few meters behind, and then walked up and shot Suhwan's officer right in front of him before leaving Suhwan unharmed. He then took the rear police car and vanished into the dark. Mingyu showed up later and took Suhwan to a remote abandoned cabin. Worse still, Suhwan confessed he robbed three people, thinks he killed someone, and says Jihoon and Mingyu left the cabin together before nightfall—meaning Jihoon may be walking right alongside the Bunny Killer.";
 
 export const CH12_MINSEOK_JIHOON_OPENING: WhatsAppMessage[] = [
   {
@@ -4501,9 +4357,11 @@ export const CH12_MINSEOK_JIHOON_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_JIHOON_ADDENDUM =
+  loadJournalAddendumById('ch12_spy_jihoon') ??
   "04:31 Update: Moments after Suhwan's warning, Minseok messaged Jihoon at 04:22. Jihoon answered from Wooje's house—saying he came home to an empty place earlier and got scared—and seemed stunned by the accusation against Mingyu. Pressed on where Mingyu went, Jihoon admitted Mingyu is probably at Jaehyuk's house, spiraling badly and terrified he might hurt himself after everything happening to Suhwan. Minseok told Jihoon to stay with Wooje and said he is on his way over.";
 
 export const CH12_JOURNAL_AFTER_NOV1_NEWS_ADDENDUM =
+  loadJournalAddendumById('ch12_nov1_news') ??
   "07:30 Update: Breaking news tore across Gyeong-gwan this morning as the city remains trapped in chaos after October 31st. Police confirmed they found the bodies of both Park Dohyeon and Park Jinseong in the woods. Dohyeon's cause of death appeared to be blunt-force trauma from falling from height onto unstable terrain, while Jinseong died from a direct fatal wound. Because the victims and methods of killing no longer follow any strict pattern, investigators openly doubt the killer is acting alone—and the entire city remains on continuous high alert.";
 
 export const CH12_MINSEOK_CALL_SCRIPT: {
@@ -4664,6 +4522,7 @@ export const CH12_MINSEOK_CALL_SCRIPT: {
 };
 
 export const CH12_JOURNAL_AFTER_MINSEOK_CALL_ADDENDUM =
+  loadJournalAddendumById('ch12_minseok_call') ??
   "10:00 Update: After seeing the fury boiling over on X following Dohyeon and Jinseong's deaths, Minseok called me around 10:00 AM. He is holed up at Wooje's house with Wooje, Wangho, and Jihoon—while Kyu refused to leave work and went to the hospital in total denial. Minseok said Wangho is completely shattered over Dohyeon and can barely speak, and admitted he is furious over everything unraveling—including Suhwan's text accusing Mingyu. I asked if I could come over to Wooje's house; I needed to see Wangho in person. I'm heading out now.";
 
 export const CH12_WOOJE_HOUSE_NARRATION_MEMO: NarrationMemoItem =
@@ -4682,6 +4541,7 @@ export const CH12_WOOJE_HOUSE_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH12_WOOJE_HOUSE_NARRATION_MEMO.beats;
 
 export const CH12_JOURNAL_AFTER_WOOJE_HOUSE_ADDENDUM =
+  loadJournalAddendumById('ch12_wooje_house') ??
   "10:25 Update: I arrived at Wooje's house with a small bouquet for Wangho. Inside, Jihoon lay staring blankly at the ceiling while Wooje slept under a sedative. In the bedroom, Wangho broke down crying and lashed out at me for hiding the truth yesterday—asking why the Bunny Killer hadn't come after him or me yet if finishing the job was the goal. That question hit like a jolt: across every erratic killing—the band fire, the woman in the car, Hyeonjun exposing the hideout—there was one isolated murder with an unmistakable motive. I ordered Wangho to lock down inside with Minseok, Jihoon, and Wooje without splitting up, gave him the flowers, held him one last time, and walked back out to follow the lead.";
 
 export const CH12_KANG_JAEWON_MAIL: MailItem =
@@ -4725,6 +4585,7 @@ Shin Jaewon`,
   };
 
 export const CH12_JOURNAL_AFTER_KANG_JAEWON_MAIL_ADDENDUM =
+  loadJournalAddendumById('ch12_kang_jaewon_mail') ??
   "16:05 Update: Inspector Kang replied after reaching out to Geumjae's father, Shin Jaewon, separately—forwarding Jaewon's formal submission detailing how their biological son, Shin Seungmin, vanished at the coast twenty-two years ago while the housekeeper was employed by their family, along with hospital birth records, baby footprints, and childhood photographs. Kang asked me to come down to the precinct immediately so we can examine the documents together in person.";
 
 export const CH12_MINSEOK_HYUNJUN_OPENING: WhatsAppMessage[] = [
@@ -4868,6 +4729,7 @@ export const CH12_MINSEOK_HYUNJUN_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_HYUNJUN_ADDENDUM =
+  loadJournalAddendumById('ch12_spy_hyunjun') ??
   "17:15 Update: At 17:00, Spy intercepted a frantic exchange between Hyunjoon and Minseok. Hyunjoon has been tailing me for days—he spotted me at the sharehouse and caught me outside Jaehyuk's front door before chasing me back to campus. Convinced I'm the killer, he sent a dusk photo from the parking lot swearing he meant it—and when Minseok urged him to go home, Hyunjoon snapped \"I'M HOME\" and sent a photo from inside my Dorm 304 room showing scattered case files, information sheets, and photos all over the floor. Calling me a stalker and 100% the killer, he suddenly texted that I was back and said he was going to hide and follow me—leaving Minseok calling him crazy while Hyunjoon stopped responding completely.";
 
 export const CH12_MINSEOK_SUHWAN_EVENING_OPENING: WhatsAppMessage[] = [
@@ -5061,6 +4923,7 @@ export const CH12_MINSEOK_SUHWAN_EVENING_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_SUHWAN_EVENING_ADDENDUM =
+  loadJournalAddendumById('ch12_spy_suhwan_evening') ??
   "19:20 Update: At 19:00, Suhwan got signal again after Jaehyuk brought him a portable battery and texted Minseok. He said Hyunjoon had just run into them panicking that I'm the killer, while Suhwan insisted it is Mingyu and declared he is heading straight to Siwoo's place to confront him instead of leaving town. Worse still—Suhwan confessed to Minseok that he was the one who killed Jinseong, claiming Jinseong charged at him with a knife and he acted in self-defense. Shaken, Minseok told him to just be safe before Suhwan promised to text once he arrives.";
 
 export const CH12_MINSEOK_KYU_OPENING: WhatsAppMessage[] = [
@@ -5141,6 +5004,7 @@ export const CH12_MINSEOK_KYU_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_KYU_ADDENDUM =
+  loadJournalAddendumById('ch12_spy_kyu') ??
   "21:22 Update: Right after Suhwan's terrifying confession, Minseok began flooding Kyu's WhatsApp—asking if he had already made it home and begging him to come straight over to Wooje's house. Over the next two hours, Minseok sent increasingly desperate messages pleading for any sign that he was safe, but Kyu never read or answered a single one.";
 
 export const CH12_WANGHO_NIGHT_OPENING: WhatsAppMessage[] = [
@@ -5255,6 +5119,7 @@ export const CH12_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM =
+  loadJournalAddendumById('ch12_wangho_night') ??
   "21:40 Update: At 21:28, Wangho messaged me in a panic asking where I was and begging to know if I was alive. When he asked why Dohyeon had gone to Kyu's house, I told him Siwoo might know—explaining my suspicion that Kwanghee owed them money and Dohyeon went there trying to collect before stumbling into the Bunny Killer. Wangho said he needed to talk to Siwoo and asked me to trust him before calling soon. I warned him to be extremely careful since Siwoo is a suspect and agreed to wait, and Wangho shared his live location with me for 15 hours.";
 
 export const CH12_MINSEOK_SUHWAN_LATE_OPENING: WhatsAppMessage[] = [
@@ -5345,6 +5210,7 @@ export const CH12_MINSEOK_SUHWAN_LATE_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH12_JOURNAL_AFTER_SPY_SUHWAN_LATE_ADDENDUM =
+  loadJournalAddendumById('ch12_spy_suhwan_late') ??
   "22:08 Update: At 22:00, Suhwan messaged Minseok again saying they went to Siwoo's place—Mingyu wasn't there, and Siwoo refused to say a word, kicking them out and threatening to call the cops. Suhwan said Jaehyuk dropped Hyunjoon back at our place while he returned near the counter, and Minseok snapped back that Wangho had already left Wooje's house—leaving just him, Jihoon, and Wooje—while Kyu still wasn't answering at all.";
 
 export const CH12_WANGHO_CALL_SCRIPT: {
@@ -5401,7 +5267,7 @@ export const CH12_WANGHO_CALL_SCRIPT: {
       speaker: 'Lee Sanghyeok',
       atSeconds: 20,
       kind: 'thought',
-      text: "Opening Wangho's live location tracker... The pin sits directly on the Seongnam Flats where Son Siwoo lives.",
+      text: "Opening Wangho's live location tracker... The pin sits directly on Dorm 500 where Son Siwoo lives.",
     },
     {
       id: 'ch12-wh-call-7',
@@ -5424,8 +5290,8 @@ export const CH12_WANGHO_FLAT_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch12-wangho-siwoo-flat') ?? {
     id: 'narration-ch12-wangho-siwoo-flat',
     chapter: 12,
-    title: "Seongnam Flats — Siwoo's Door & The Broken Line",
-    location: "Seongnam Flats · Siwoo's Apartment",
+    title: "Dorm 500 — Siwoo's Door & The Broken Line",
+    location: "Dorm 500 · Siwoo's Apartment",
     dateTime: 'Sun, Nov 1 · 22:10',
     summary:
       "Wangho bluffs his way into Siwoo's apartment to bait him into talking about Dohyeon, whispers nervously to Sanghyeok while Siwoo goes into Jinseong's bedroom, and is cut off by a heavy impact and a boot crushing the phone into silence.",
@@ -5436,15 +5302,8 @@ export const CH12_WANGHO_FLAT_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH12_WANGHO_FLAT_NARRATION_MEMO.beats;
 
 export const CH12_JOURNAL_AFTER_WANGHO_FLAT_ADDENDUM =
-  "22:14 Update: At 22:10, Wangho called me secretly. When I checked his shared live location, my stomach dropped—he had gone straight to the Seongnam Flats where Son Siwoo lives. Before I could make him leave, he muted the line in his pocket and talked his way inside Siwoo's apartment, trying to bait him into revealing what he and Dohyeon were moving by waving cash around. Suspicious, Siwoo went into Jinseong's room to fetch something. Wangho unmuted the call trembling in the living room, admitting he couldn't just sit back and watch me do everything alone. I whispered for him to get out immediately—then a heavy bang slammed across the line, followed by the deafening crunch of a boot stomping over his phone, a sharp crack, and dead silence. His live location signal went dark.";
-
-export const CH13_JOURNAL_ENTRY: JournalEntry = {
-  id: 'j13',
-  title: "Day 13 — Empty Flat at Siwoo's",
-  date: 'Monday, Nov 2',
-  mood: 'Frantic · Urgent',
-  body: "00:15 AM — Monday, November 2. I raced straight to Seongnam Flats after Wangho's line was crushed, only to find Siwoo's apartment completely empty—neither Wangho nor Siwoo is here. Worse, I'm reading Suhwan's latest messages on Spy and Minseok says Wangho stormed out while Kyu vanished too.",
-};
+  loadJournalAddendumById('ch12_wangho_flat') ??
+  "22:14 Update: At 22:10, Wangho called me secretly. When I checked his shared live location, my stomach dropped—he had gone straight to Dorm 500 where Son Siwoo lives. Before I could make him leave, he muted the line in his pocket and talked his way inside Siwoo's apartment, trying to bait him into revealing what he and Dohyeon were moving by waving cash around. Suspicious, Siwoo went into Jinseong's room to fetch something. Wangho unmuted the call trembling in the living room, admitting he couldn't just sit back and watch me do everything alone. I whispered for him to get out immediately—then a heavy bang slammed across the line, followed by the deafening crunch of a boot stomping over his phone, a sharp crack, and dead silence. His live location signal went dark.";
 
 export const CH13_MINSEOK_OPENING_SCRIPT: ScriptedChatStep[] = [
   {
@@ -5504,9 +5363,6 @@ export const CH13_MINSEOK_OPENING_SCRIPT: ScriptedChatStep[] = [
     time: 'Monday, 00:20',
   },
 ];
-
-export const CH13_JOURNAL_AFTER_MINSEOK_ADDENDUM =
-  "00:20 Update: Minseok swears he tried to stop Wangho, but Wangho refused to listen and stormed out while Minseok stayed back with the others because they were even more terrified—and Kyu has disappeared and stopped answering him too. Standing inside Siwoo's empty apartment with neither Wangho nor Siwoo in sight, I told Minseok I'm reading Suhwan's messages right now and ordered him to keep Suhwan talking.";
 
 export const CH13_MINSEOK_SUHWAN_OPENING: WhatsAppMessage[] = [
   {
@@ -5681,9 +5537,6 @@ export const CH13_MINSEOK_SUHWAN_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH13_JOURNAL_AFTER_SPY_SUHWAN_ADDENDUM =
-  "00:31 Update: Just as I told Minseok to keep Suhwan talking, Suhwan texted Minseok on Spy saying Mingyu had come straight to the shed—swearing he never killed anyone and accusing Siwoo instead. Suhwan sent a 42-second voice note of Mingyu claiming he caught Siwoo holding a gun from 'a friend,' mentioning someone screaming at their door that morning looking for Siwoo, and insisting he went to Jaehyuk's house and the supermarket. Unsettled, Minseok demanded Suhwan share his live location—which placed them miles deep inside the eastern forest. Minseok immediately ordered them to stop walking and stay hidden until morning because Siwoo has already killed people in those woods, telling Suhwan to wait for Jaehyuk to come pick them up in his car since they are unarmed and exhausted.";
-
 export const CH13_MINSEOK_NIGHT_OPENING: WhatsAppMessage[] = [
   {
     id: 'ms-sh-ch12-m1',
@@ -5795,9 +5648,6 @@ export const CH13_MINSEOK_NIGHT_SCRIPT: ScriptedChatStep[] = [
     read: true,
   },
 ];
-
-export const CH13_JOURNAL_AFTER_MINSEOK_NIGHT_ADDENDUM =
-  "00:35 Update: Minseok texted asking where I am. I sent him a photo of fresh tire tracks leading off the straight path along the campus woods straight into the forest—if the Bunny Killer has Wangho, he's transporting him by car through routes he already knows. I told Minseok to go to Dorm 304, have Wooje and Jihoon wait there too, and share his live location with them so everyone knows where each other is.";
 
 export const CH13_MINSEOK_DORM_OPENING: WhatsAppMessage[] = [
   {
@@ -6021,9 +5871,6 @@ export const CH13_MINSEOK_DORM_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH13_JOURNAL_AFTER_MINSEOK_DORM_ADDENDUM =
-  "01:34 Update: At 01:10 Minseok reached Dorm 304. I instructed him to lift my mattress and take my concealed service pistol—strictly for self-defense unless someone directly attacks him or the others. Once he swore not to act recklessly and slipped back out unseen, I shared my live location 3 km deep along the forest trail and sent him the route. Now we converge to end this.";
-
 export const CH13_WOODS_KILLER_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-killer') ?? {
     id: 'narration-ch13-woods-killer',
@@ -6038,9 +5885,6 @@ export const CH13_WOODS_KILLER_NARRATION_MEMO: NarrationMemoItem =
 
 export const CH13_WOODS_KILLER_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_KILLER_NARRATION_MEMO.beats;
-
-export const CH13_JOURNAL_AFTER_WOODS_KILLER_ADDENDUM =
-  "01:40 Update: Pushing past the 3 km mark deep in the forest, the tire tracks finally ended at an empty car parked in the middle of nowhere. Hearing movement nearby, I saw the tire ruts give way to deep boot prints, shut off my flashlight, and followed them by faint moonlight toward the growing sounds—until I reached a clearing, saw Wangho lying motionless on the forest floor, and laid eyes on the Bunny Killer himself for the very first time.";
 
 export const CH13_MINSEOK_SUHWAN_WOODS_OPENING: WhatsAppMessage[] = [
   {
@@ -6106,9 +5950,6 @@ export const CH13_MINSEOK_SUHWAN_WOODS_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH13_JOURNAL_AFTER_SPY_SUHWAN_WOODS_ADDENDUM =
-  "01:44 Update: Moments later on Spy, Suhwan panicked and messaged Minseok saying he could hear voices far off in the woods—sounding like two people fighting. Minseok immediately realized the killer must be right there and ordered them to stay completely quiet without making a sound. When Suhwan stammered that he'd try, Minseok told him he is heading straight toward them now and that he has a gun—leaving Suhwan stunned all over again.";
-
 export const CH13_WOODS_STANDOFF_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-standoff') ?? {
     id: 'narration-ch13-woods-standoff',
@@ -6123,9 +5964,6 @@ export const CH13_WOODS_STANDOFF_NARRATION_MEMO: NarrationMemoItem =
 
 export const CH13_WOODS_STANDOFF_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_STANDOFF_NARRATION_MEMO.beats;
-
-export const CH13_JOURNAL_AFTER_WOODS_STANDOFF_ADDENDUM =
-  "01:52 Update: Stepped out into the clearing as the masked killer aimed a gun straight at Wangho. I told him he isn't the villain in this story and revealed the truth—that the original Rabbit Killer was never pregnant and could never have been his mother, and that his real mother is Shin Eunhee while Geumjae was never his brother. He admitted he rigged the DNA test himself, shaken under the mask—right before Mingyu burst out of the darkness screaming Siwoo's name.";
 
 export const CH13_MINSEOK_SUHWAN_CROWD_OPENING: WhatsAppMessage[] = [
   {
@@ -6162,9 +6000,6 @@ export const CH13_MINSEOK_SUHWAN_CROWD_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH13_JOURNAL_AFTER_SPY_SUHWAN_CROWD_ADDENDUM =
-  "01:54 Update: Moments later on Spy, Suhwan texted Minseok saying they found the killer and that a whole crowd is gathering around him near the woods. Minseok panicked and replied that he is running straight there right now.";
-
 export const CH13_WOODS_UNMASK_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-unmask') ?? {
     id: 'narration-ch13-woods-unmask',
@@ -6179,9 +6014,6 @@ export const CH13_WOODS_UNMASK_NARRATION_MEMO: NarrationMemoItem =
 
 export const CH13_WOODS_UNMASK_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_UNMASK_NARRATION_MEMO.beats;
-
-export const CH13_JOURNAL_AFTER_WOODS_UNMASK_ADDENDUM =
-  "01:58 Update: While Mingyu pointed at the masked figure yelling for everyone to kill him, Wangho slipped away to my side. Seconds later Siwoo stumbled out from behind Mingyu screaming that the killer had tied him up in his room and stolen his car—proving it wasn't Siwoo under the mask. In the center of the clearing, the killer finally pulled the mask off and broke down crying as Suhwan begged him in terror to take the costume off. Jaehyuk dropped his gun onto the forest floor in tears, with Suhwan crying right beside him.";
 
 export const CH13_MINSEOK_JIHOON_PANIC_OPENING: WhatsAppMessage[] = [
   {
@@ -6271,9 +6103,6 @@ export const CH13_MINSEOK_JIHOON_PANIC_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH13_JOURNAL_AFTER_SPY_JIHOON_PANIC_ADDENDUM =
-  "02:01 Update: Moments later on Spy, Jihoon flooded Minseok's WhatsApp with frantic unanswered messages—asking where Minseok is, why everyone disappeared, and why nobody is replying, screaming that it feels like only he and Wooje exist in the world right now and begging everyone to tell him they are still alive.";
-
 export const CH13_WOODS_CONFESSION_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-confession') ?? {
     id: 'narration-ch13-woods-confession',
@@ -6288,9 +6117,6 @@ export const CH13_WOODS_CONFESSION_NARRATION_MEMO: NarrationMemoItem =
 
 export const CH13_WOODS_CONFESSION_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_CONFESSION_NARRATION_MEMO.beats;
-
-export const CH13_JOURNAL_AFTER_WOODS_CONFESSION_ADDENDUM =
-  "02:07 Update: Unmasked and in tears, Jaehyuk refused to hide behind any misunderstanding—admitting plainly that it was always him. When Suhwan begged to know why, I told the clearing the rest of the truth: both boys were deceived and stolen, and Jaehyuk switched the DNA tests so Wangho wouldn't learn that his real brother is Suhwan standing right in front of him. Cornered by Wangho, Jaehyuk confessed he knew from the very first day—his grandmother told him Suhwan was Wangho's brother, made him swear to keep the secret after his mother took Suhwan away, and left him alone raising Suhwan on the edge of town after she died.";
 
 export const CH13_WOODS_BACKSTORY_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-backstory') ?? {
@@ -6307,9 +6133,6 @@ export const CH13_WOODS_BACKSTORY_NARRATION_MEMO: NarrationMemoItem =
 export const CH13_WOODS_BACKSTORY_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_BACKSTORY_NARRATION_MEMO.beats;
 
-export const CH13_JOURNAL_AFTER_WOODS_BACKSTORY_ADDENDUM =
-  "02:14 Update: In tears, Jaehyuk laid out the entire chain of events—how his grandmother's constant grief, forced antidepressants, suicide attempt, and the original killer's diary twisted his mind until voices haunted him day and night. After stealing the precinct keys at Dohyeon's party and taking the bunny costume the next night, he burned the AllStar band garage to spark terror—and silenced the woman in the parked car three weeks later after she recognized him and called his grandmother. As Suhwan broke down apologizing to Wangho for the mugging and Wangho recognized his lost brother Yunho in Suhwan's face, I confirmed the DNA test had been falsified and told Jaehyuk his grandmother and Eunhee used him—though Jaehyuk still refused to excuse his own choices.";
-
 export const CH13_WOODS_BACKSTORY_PART2_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-backstory-part2') ?? {
     id: 'narration-ch13-woods-backstory-part2',
@@ -6325,9 +6148,6 @@ export const CH13_WOODS_BACKSTORY_PART2_NARRATION_MEMO: NarrationMemoItem =
 export const CH13_WOODS_BACKSTORY_PART2_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_BACKSTORY_PART2_NARRATION_MEMO.beats;
 
-export const CH13_JOURNAL_AFTER_WOODS_BACKSTORY_PART2_ADDENDUM =
-  "02:22 Update: Jaehyuk confessed the entire timeline without holding back: murdering Minhyung at the party to prove he wasn't weak, wiping out the Chief Lieutenant and his wife after Dohyeon mentioned Minhyung's recording, snapping after Hyukkyu's confrontation at Kwanghee's house, abducting Minseok to the shed, and shooting Kwanghee while letting Minseok escape. He admitted slaughtering the livestreaming YouTubers, killing Hyeonjun after being spotted through the window, hijacking the patrol cruisers when Suhwan was arrested before turning back at Suhwan's terror, killing Jinseong in the rain, fleeing Dohyeon into the fatal crash, kidnapping Kyu, knocking out Siwoo to take Wangho, and running out of fuel right in this clearing—just as his grandmother took Kyu herself. Before anyone could move, a ringtone cut through the woods: his grandmother was calling his phone.";
-
 export const CH13_WOODS_BACKSTORY_PART3_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-backstory-part3') ?? {
     id: 'narration-ch13-woods-backstory-part3',
@@ -6342,9 +6162,6 @@ export const CH13_WOODS_BACKSTORY_PART3_NARRATION_MEMO: NarrationMemoItem =
 
 export const CH13_WOODS_BACKSTORY_PART3_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_BACKSTORY_PART3_NARRATION_MEMO.beats;
-
-export const CH13_JOURNAL_AFTER_WOODS_BACKSTORY_PART3_ADDENDUM =
-  "02:29 Update: Under my direction, Jaehyuk answered his grandmother's call and stalled her by blaming car trouble while confirming he had Wangho. Panic erupted the moment Jaehyuk whispered that Kyu was held at an isolated abandoned brick kiln past the logging trail—wired with manual explosives she plans to trigger if police approach or once she finishes the list. Minseok stepped out of the trees with the handgun pressed straight to Jaehyuk's forehead, demanding answers before I talked him down and reclaimed the weapon. I sent Siwoo and Mingyu toward the main road to silently intercept the authorities without sirens. When Jaehyuk warned his grandmother would detonate immediately if he arrived without Wangho, Wangho stepped forward over my objection and insisted on walking in beside him to buy us time to rescue Kyu.";
 
 export const CH13_MINSEOK_JIHOON_EXPLAIN_OPENING: WhatsAppMessage[] = [
   {
@@ -6471,9 +6288,6 @@ export const CH13_MINSEOK_JIHOON_EXPLAIN_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH13_JOURNAL_AFTER_SPY_JIHOON_EXPLAIN_ADDENDUM =
-  "02:32 Update: On Spy, Minseok finally replied to Jihoon's frantic messages—telling him that he, Siwoo, Wangho, Suhwan, and Mingyu are all together and unhurt, and that they are going to rescue Kyu from the killer. When Jihoon asked where Jaehyuk was, Minseok hesitated before answering with two words: \"Its him.\"";
-
 export const CH13_WOODS_SPLIT_NARRATION_MEMO: NarrationMemoItem =
   loadNarrationMemo('narration-ch13-woods-split') ?? {
     id: 'narration-ch13-woods-split',
@@ -6488,20 +6302,6 @@ export const CH13_WOODS_SPLIT_NARRATION_MEMO: NarrationMemoItem =
 
 export const CH13_WOODS_SPLIT_SUBTITLES: BlackScreenSubtitleBeat[] =
   CH13_WOODS_SPLIT_NARRATION_MEMO.beats;
-
-export const CH13_JOURNAL_AFTER_WOODS_SPLIT_ADDENDUM =
-  "02:37 Update: After losing Jaehyuk in the dense trees, Suhwan broke down sobbing in Minseok's arms. When I urged everyone to fall back toward the main road, Wangho stepped in—gently calming Suhwan and guiding him out toward the road after pressing a quiet kiss to my cheek. Once they vanished into the tree line, Minseok collapsed into my arms, terrified of losing anyone else. I grounded him, pulled up the map grid, and traced the old ridge path two kilometers north to the brick factory before setting out.";
-
-export const CH13_JOURNAL_AFTER_NOV2_NEWS_ADDENDUM =
-  "08:30 Update: Morning broadcasts across Gyeong-gwan confirmed the end of the nightmare. Our predawn operation at the brick kiln succeeded—Kim Hyukkyu was freed without serious injuries and remains under routine hospital observation. Inside the compound, Jaehyuk killed his own grandmother before sustaining gunshot wounds; he is currently being treated under heavy guard before standing trial. The reports briefly traced his grandmother's 2008 obsession and confirmed that the child lost in 2008 has finally returned home. The city-wide alert has been lifted, the murder mystery is officially closed, and Gyeong-gwan can finally begin returning to normal over the next few days.";
-
-export const CH14_JOURNAL_ENTRY: JournalEntry = {
-  id: 'j14',
-  title: 'Day 14 — The Weight After the Case',
-  date: 'Tuesday, Nov 3',
-  mood: 'Weary · Grounded',
-  body: '13:00 — Tuesday, November 3. The brick kiln operation ended the killings, Hyukkyu is safe under hospital observation, and the suspect is under heavy guard—yet the real cost of everything over the past two weeks is settling in. I need to check on Minseok at the hospital.',
-};
 
 export const CH14_MINSEOK_HOSPITAL_SCRIPT: ScriptedChatStep[] = [
   {
@@ -6687,9 +6487,6 @@ export const CH14_MINSEOK_HOSPITAL_SCRIPT: ScriptedChatStep[] = [
     read: true,
   },
 ];
-
-export const CH14_JOURNAL_AFTER_HOSPITAL_ADDENDUM =
-  "13:13 Update: Checked in on Minseok at the hospital. Kyu is physically out of danger and already talking, though deeply shaken and furious with Minseok for hiding Kwanghee's death. With Jihoon on the way alongside Wangho and Suhwan, Minseok admitted he can't bear facing Dorm 304 right now—feeling like the case ended only after costing half of himself. I promised to pick him up and take him somewhere quiet the moment Jihoon arrives.";
 
 export const CH14_PARK_BACKGROUND_IMAGE =
   '/assets/aistudio/image_8546b89e.png';
@@ -7010,9 +6807,6 @@ export const CH14_SUHWAN_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH14_JOURNAL_AFTER_SUHWAN_ADDENDUM =
-  "18:12 Update: An unfamiliar number texted me at 18:00—it turned out to be Suhwan. Shaken and overwhelmed, he asked whether Jaehyuk will face prosecution and admitted he doesn't know how to breathe, let alone accept Wangho as an older brother after discovering he was lied to about his own mother and past. I reminded him to take things one hour at a time and not to carry anyone else's crimes as his identity—whatever they stole from his past, his kindness and who he is today belong to him.";
-
 export const CH14_HYUNJUN_OPENING: WhatsAppMessage[] = [
   {
     id: 'hj-sh-ch14-open-1',
@@ -7280,9 +7074,6 @@ export const CH14_KANG_THANKING_MAIL: MailItem =
     unread: true,
   };
 
-export const CH14_JOURNAL_AFTER_KANG_MAIL_ADDENDUM =
-  "18:45 Update: Inspector Kang Minhyeok sent a formal thank-you letter before my train back to Seoul—confirming my final transfer clearance is signed off and thanking me on behalf of the Special Investigation Unit and the Chief Lieutenant's memory. After everything we lost getting here, hearing it put in writing feels quiet and heavy all at once.";
-
 export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-wh-ch14-1',
@@ -7408,6 +7199,62 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
     sender: 'me',
     text: 'But if you do decide to move, I completely support you. This city really is strange, and I just want you to be okay.',
     time: 'Tuesday, 19:37',
+    read: true,
+  },
+  {
+    id: 'wh-sh-ch14-18a',
+    sender: 'them',
+    text: 'You know what gets me...',
+    time: 'Tuesday, 19:37',
+    delayMs: 1650,
+  },
+  {
+    id: 'wh-sh-ch14-18b',
+    sender: 'them',
+    text: "I've known Suhwan for a while now. Like, we were never close or anything, I'd never even spoken to him, but he was close to almost all my friends...",
+    time: 'Tuesday, 19:37',
+    delayMs: 2450,
+  },
+  {
+    id: 'wh-sh-ch14-18c',
+    sender: 'them',
+    text: "And I was friends with Jaehyuk... and I never, ever suspected a thing.",
+    time: 'Tuesday, 19:37',
+    delayMs: 2050,
+  },
+  {
+    id: 'wh-sh-ch14-18d',
+    sender: 'them',
+    text: "I thought that because he had a grandmother, a brother, it couldn't possibly be him. But my God... he was right in front of me the whole time.",
+    time: 'Tuesday, 19:38',
+    delayMs: 2550,
+  },
+  {
+    id: 'wh-sh-ch14-18e',
+    sender: 'them',
+    text: "He was right in front of my face for nine months, hyung, and I never noticed... I never felt anything.",
+    time: 'Tuesday, 19:38',
+    delayMs: 2250,
+  },
+  {
+    id: 'wh-sh-ch14-18f',
+    sender: 'them',
+    text: 'Jaehyuk lied to me, he deceived me... the entire time, he talked to me knowing my baby was with him.',
+    time: 'Tuesday, 19:38',
+    delayMs: 2350,
+  },
+  {
+    id: 'wh-sh-ch14-18g',
+    sender: 'them',
+    text: 'That is so bizarre, so... it hurts so much.',
+    time: 'Tuesday, 19:38',
+    delayMs: 1850,
+  },
+  {
+    id: 'sh-wh-ch14-18h',
+    sender: 'me',
+    text: "There was no way you could have known. Now he's back home. ",
+    time: 'Tuesday, 19:38',
     read: true,
   },
   {
@@ -7546,7 +7393,7 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-wh-ch14-26l',
     sender: 'me',
-    text: 'But then I started looking for motives behind the killings, and everything began to connect.',
+    text: 'But then I started looking for reasons behind the killings, and everything began to connect.',
     time: 'Tuesday, 19:44',
     read: true,
   },
@@ -7560,7 +7407,7 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-wh-ch14-26n',
     sender: 'me',
-    text: "The killer was picking random victims, sure, but Kwanghee was definitely targeted out of revenge. Trying to break into Kyu's house again only reinforced that, it was personal, tied to revenge.",
+    text: "The killer was picking some random victims to create panic, sure, but Kwanghee was definitely targeted out of revenge. Trying to break into Kyu's house again only reinforced that, it was personal, tied to revenge.",
     time: 'Tuesday, 19:45',
     read: true,
   },
@@ -7595,7 +7442,7 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-wh-ch14-26s',
     sender: 'me',
-    text: "After that, Eunhee's husband confirmed everything, so I had my certainty.",
+    text: "After that, Eunhee's husband confirmed everything, so I had my certainty. Jaehyuk worked at the hospital, so he could easily change the tests.",
     time: 'Tuesday, 19:45',
     read: true,
   },
@@ -7623,7 +7470,7 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'wh-sh-ch14-26w',
     sender: 'them',
-    text: 'And honestly, thank you for handling it the way you did. If the police had rushed in blind, Me and Hyukkyu might not have made it out.',
+    text: 'And honestly, thank you for handling it the way you did. If the police had rushed in, me and Hyukkyu might not have made it out.',
     time: 'Tuesday, 19:46',
     delayMs: 2450,
   },
@@ -7644,7 +7491,7 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-wh-ch14-26z',
     sender: 'me',
-    text: "I never bought it, though. Looking at the timeline and how personal the attacks were, they had zero motive to do any of this.",
+    text: "I never bought it, though. They had zero motive to do any of this.",
     time: 'Tuesday, 19:46',
     read: true,
   },
@@ -7755,16 +7602,6 @@ export const CH14_WANGHO_SCRIPT: ScriptedChatStep[] = [
   },
 ];
 
-export const CH14_JOURNAL_AFTER_WANGHO_EVENING_ADDENDUM =
-  "19:48 Update: After Suhwan and Hyunjoon both reached out, I checked in on Wangho before leaving Gyeong-gwan. Geumjae is thinking about studying abroad, Suhwan is staying with Wooje while his house remains sealed, and Siwoo finally told Wangho how Dohyeon had only been trying to help him recover what Kwanghee owed. Wangho asked to come over and help me pack so he wouldn't sit alone with everything.";
-
-export const CH15_JOURNAL_ENTRY: JournalEntry = {
-  id: 'j15',
-  title: 'Day 15 — Twenty-Five Days Later',
-  date: 'Saturday, Nov 28',
-  mood: 'Quiet · Settling In',
-  body: '10:00 — Saturday, November 28. Twenty-five days have passed since I packed up in Gyeong-gwan and returned to Seoul. Wangho finally left that old house behind and moved into a brighter place with Suhwan slowly settling in beside him, Geumjae got his visa ready to study abroad, and back on campus Minseok, Hyunjoon, Jihoon, and Mingyu are preparing to cross the graduation stage next week—remembering the friends who never got to stand beside them. Even Kiin is back to writing about bakery cream buns and crosswalk timers. After everything we lived through, watching them step into ordinary life again feels like the real closure.',
-};
 
 export const CH15_WANGHO_SCRIPT: ScriptedChatStep[] = [
   {
@@ -8294,7 +8131,7 @@ export const CH15_SUHWAN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'sh-suh-ch15-25',
     sender: 'me',
-    text: 'In short... he will be spending the rest of his life away in a secure psychiatric medical facility receiving care, rather than a normal prison cell.',
+    text: 'In short... he will be spending the rest of his life there but will pass thr extense psychological treatments.',
     time: 'Saturday, 19:27',
     dateLabel: 'Saturday, Nov 28',
     read: true,
@@ -8310,7 +8147,7 @@ export const CH15_SUHWAN_SCRIPT: ScriptedChatStep[] = [
   {
     id: 'suh-sh-ch15-27',
     sender: 'them',
-    text: "Knowing he'll be in a medical facility and that they acknowledged what she did to him... it brings a strange kind of relief, even if it's still heavy.",
+    text: "Knowing  that they acknowledged what she did to him... it brings a strange kind of relief, even if it's still heavy.",
     time: 'Saturday, 19:28',
     dateLabel: 'Saturday, Nov 28',
     delayMs: 2550,
@@ -10271,7 +10108,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-jihoon',
     name: 'Jihoon',
-    subtitle: 'Online',
+    subtitle: 'Offline',
     number: '+82 10-7712-4091',
     avatarUrl: SOCIAL_MEDIA_AVATARS.jihoon,
     lastTime: 'Wed · 00:16',
@@ -10287,7 +10124,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-jh-2',
         sender: 'them',
-        text: "I noticed, Min... Kyu has been really closed off. Just give him some time, the fight with Kwanghee really messed with his head.",
+        text: "Hyung has been really closed off. Just give him some time, the fight with Kwanghee really messed with his head.",
         time: 'Tuesday, 23:18',
       },
       {
@@ -10300,7 +10137,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-jh-4',
         sender: 'them',
-        text: "I know what happened to you on Sunday night wasn't okay. I'm not going to force you to talk about anything.",
+        text: "I'm not going to force you to talk about anything.",
         time: 'Tuesday, 23:22',
       },
       {
@@ -10403,7 +10240,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-kyu',
     name: 'Kyu',
-    subtitle: 'Last seen today 01:02 PM',
+    subtitle: 'Offline',
     number: '+82 10-9140-8821',
     avatarUrl: SOCIAL_MEDIA_AVATARS.kyu,
     lastTime: 'Mon · 23:52',
@@ -10430,13 +10267,13 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-kyu-4',
         sender: 'them',
-        text: "I walked past campus and saw people from Dorm 304 saying you were over there. Why didn't you just come home?",
+        text: "Why didn't you just come home?",
         time: 'Monday, 17:18',
       },
       {
         id: 'ms-kyu-5',
         sender: 'them',
-        text: "Jihoon said you haven't even touched your bag. I'm pulling double hospital shifts all week—I don't have time to keep chasing you.",
+        text: "Jihoon said you haven't even touched your bag. I'm pulling double hospital shifts all week, I don't have time to keep chasing you.",
         time: 'Monday, 20:05',
       },
       {
@@ -10450,7 +10287,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-wooje',
     name: 'Wooje',
-    subtitle: 'Online',
+    subtitle: 'Offline',
     number: '+82 10-5504-3912',
     avatarUrl: SOCIAL_MEDIA_AVATARS.wooje,
     lastTime: 'Thu · 09:10',
@@ -10493,7 +10330,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-hyunjun',
     name: 'Hyunjoon',
-    subtitle: 'Last seen today 11:23 AM',
+    subtitle: 'Offline',
     number: '+82 10-8812-3041',
     avatarUrl: SOCIAL_MEDIA_AVATARS.hyunjun,
     lastTime: 'Wed · 14:20',
@@ -10508,14 +10345,14 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-hj-2',
         sender: 'me',
-        text: "I'm staying at a friend's place for a bit. Thanks for checking in.",
+        text: "I'm taking some days off to clear my head. but thanks for checking in hyung",
         time: 'Tuesday, 18:45',
         read: true,
       },
       {
         id: 'ms-hj-3',
         sender: 'them',
-        text: "Wait—did you see TwinSkulls? Be careful out there today, seriously.",
+        text: "Be careful out there today, seriously.",
         time: 'Wednesday, 14:20',
       },
     ],
@@ -10523,7 +10360,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-moon',
     name: 'Moon',
-    subtitle: 'Last seen today 01:23 PM',
+    subtitle: 'Offline',
     number: '+82 10-6321-3042',
     avatarUrl: SOCIAL_MEDIA_AVATARS.moon,
     lastTime: 'Wed · 17:00',
@@ -10538,7 +10375,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-mn-2',
         sender: 'me',
-        text: "Thanks Moon.",
+        text: "yes...",
         time: 'Wednesday, 16:40',
         read: true,
       },
@@ -10552,7 +10389,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-mn-4',
         sender: 'them',
-        text: "Honestly, it still hasn't really sunk in that Minhyung's gone. He was such a good friend to both of us.",
+        text: "Honestly, it still hasn't really sunk in.",
         time: 'Wednesday, 16:45',
       },
       {
@@ -10627,7 +10464,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-kh-4',
         sender: 'them',
-        text: "I was seeing Jaehyuk too...",
+        text: "...",
         time: 'Sunday, 21:16',
       },
       {
@@ -10640,7 +10477,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-kh-6',
         sender: 'them',
-        text: "it's complicated to explain like this... I know I messed up big time, I'm gonna try to fix it",
+        text: "I messed up big time, I'm gonna try to fix it. I started seeing him before we got back togheter and things just happened very fast...",
         time: 'Sunday, 21:21',
       },
       {
@@ -10686,7 +10523,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
       {
         id: 'ms-kh-13',
         sender: 'me',
-        text: "i forgive you for what you did, just tell me you're alive please, i won't come after you just give me a sign",
+        text: "i forgive you for what you did, just tell me you're alive please, i won't come after you hyung, just give me a sign :()",
         time: 'Tuesday, 15:13',
         read: false,
       },
@@ -10696,7 +10533,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-suhwan',
     name: 'Suhwan',
-    subtitle: 'Online',
+    subtitle: 'Offline',
     number: '+82 10-4489-1120',
     avatarUrl: SOCIAL_MEDIA_AVATARS.suhwan,
     lastTime: 'Tue · 20:28',
@@ -10804,7 +10641,7 @@ const RAW_MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
   {
     id: 'minseok-minhyung',
     name: 'Lee Minhyung',
-    subtitle: 'Classmate',
+    subtitle: 'Offline',
     number: '+82 10-4402-0188',
     avatarUrl: SOCIAL_MEDIA_AVATARS.minhyung,
     lastTime: 'Sat · 10:22',
@@ -10877,19 +10714,25 @@ export const MINSEOK_PHONE_NOTES: NoteItem[] = [
     id: 'ms-note-1',
     title: 'shopping list',
     body: '- Milk + iced coffee cans\n- Cough drops\n- Bandages & bottled water\n- Extra phone charger cable\n- shampoo extra\n- candy bar to suhwan\n-',
-    updatedAt: 'Today, 11:50',
+    updatedAt: 'Oct 12, 11:50',
   },
   {
     id: 'ms-note-2',
     title: 'want to play',
     body: '- Minesweeper (hard)\n- that stupid rhythm game on mute',
-    updatedAt: 'Yesterday, 22:14',
+    updatedAt: 'Sep 13, 22:14',
   },
   {
-    id: 'ms-note-4',
+    id: 'ms-note-3',
     title: '...',
     body: 'quiet hallways and late lights,\nkeeping every word inside.\nif the night gets way too cold,\nstill i’m here until you hold.',
-    updatedAt: 'Sunday, 01:42',
+    updatedAt: 'Oct 19, 01:42',
+  },
+   {
+    id: 'ms-note-3',
+    title: '<3',
+    body: 'cat\n quiet',
+    updatedAt: 'Oct 15, 01:42',
   },
 ];
 

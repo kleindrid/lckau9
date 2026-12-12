@@ -1,7 +1,7 @@
 id: yeji
 name: Hwang Yeji
 age: 25
-role: Independent Magazine Stylist · Party Guest
+role: Autonomous Hairstylist · Party Guest
 residence: Gyeong-gwan Old District
 attendedParty: true
 status: alive

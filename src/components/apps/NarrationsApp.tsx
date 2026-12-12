@@ -9,10 +9,9 @@ import {
   Play,
   X,
 } from 'lucide-react';
-import { NarrationMemoItem } from '../../types/phone';
+import { BlackScreenSubtitleBeat, NarrationMemoItem } from '../../types/phone';
 import { resolveAssetUrl } from '../../utils/assets';
 import {
-  getDialogueCardBorderClass,
   getSpeakerColorClass,
 } from '../../utils/speakerColors';
 import {
@@ -119,6 +118,56 @@ export const NarrationBackdropImage: React.FC<{ image?: string }> = ({
         </motion.div>
       )}
     </AnimatePresence>
+  );
+};
+
+export const NarrationBeatMotion: React.FC<{
+  beat: BlackScreenSubtitleBeat;
+  hasBlurredBackdrop?: boolean;
+  renderText?: (text: string) => React.ReactNode;
+}> = ({ beat, hasBlurredBackdrop = true, renderText }) => {
+  const isDialogue = beat.kind === 'dialogue';
+
+  return (
+    <motion.div
+      key={beat.id}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className={`relative z-10 my-auto flex flex-col items-center ${
+        hasBlurredBackdrop
+          ? 'w-full max-w-[325px] rounded-2xl border border-white/10 bg-black/50 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]'
+          : 'px-1'
+      }`}
+    >
+      {isDialogue && beat.speaker ? (
+        <span
+          className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
+            beat.speaker
+          )}`}
+        >
+          {beat.speaker}
+        </span>
+      ) : (
+        <div className="mb-2.5 flex items-center gap-2 text-[9.5px] font-semibold tracking-[0.22em] text-zinc-400/85 uppercase">
+          <span className="h-px w-4 bg-zinc-500/50" />
+          <span>Narration</span>
+          <span className="h-px w-4 bg-zinc-500/50" />
+        </div>
+      )}
+      <p
+        className={`max-w-[295px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
+          isDialogue
+            ? 'font-medium text-white'
+            : hasBlurredBackdrop
+            ? 'font-normal text-zinc-100 italic'
+            : 'font-normal text-zinc-300 italic'
+        }`}
+      >
+        {renderText ? renderText(beat.text) : beat.text}
+      </p>
+    </motion.div>
   );
 };
 
@@ -589,39 +638,10 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
 
         <AnimatePresence mode="wait">
           {beat && (
-            <motion.div
-              key={beat.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.32, ease: 'easeOut' }}
-              className={`relative z-10 my-auto flex flex-col items-center ${
-                hasBlurredBackdrop
-                  ? 'rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]'
-                  : 'px-1'
-              }`}
-            >
-              {beat.kind === 'dialogue' && beat.speaker && (
-                <span
-                  className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                    beat.speaker
-                  )}`}
-                >
-                  {beat.speaker}
-                </span>
-              )}
-              <p
-                className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                  beat.kind === 'narration'
-                    ? hasBlurredBackdrop
-                      ? 'font-normal text-zinc-100 italic'
-                      : 'font-normal text-zinc-300 italic'
-                    : 'font-medium text-white'
-                }`}
-              >
-                {beat.text}
-              </p>
-            </motion.div>
+            <NarrationBeatMotion
+              beat={beat}
+              hasBlurredBackdrop={hasBlurredBackdrop}
+            />
           )}
         </AnimatePresence>
 
@@ -710,24 +730,24 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({
                 key={beat.id}
                 className={`rounded-xl border p-3.5 ${
                   beat.kind === 'dialogue'
-                    ? getDialogueCardBorderClass(beat.speaker)
+                    ? 'border-white/12 bg-[#161824]'
                     : 'border-white/8 bg-[#12141e]'
                 }`}
               >
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <span
-                    className={`text-[10.5px] tracking-[0.14em] uppercase ${
-                      beat.kind === 'dialogue'
-                        ? `font-special-elite text-[11.5px] ${getSpeakerColorClass(
-                            beat.speaker
-                          )}`
-                        : 'font-semibold text-indigo-300/80'
-                    }`}
-                  >
-                    {beat.kind === 'dialogue' && beat.speaker
-                      ? beat.speaker
-                      : 'Narration'}
-                  </span>
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  {beat.kind === 'dialogue' && beat.speaker ? (
+                    <span
+                      className={`font-special-elite text-[11.5px] tracking-[0.14em] uppercase ${getSpeakerColorClass(
+                        beat.speaker
+                      )}`}
+                    >
+                      {beat.speaker}
+                    </span>
+                  ) : (
+                    <span className="text-[10.5px] font-semibold tracking-[0.16em] text-zinc-400 uppercase">
+                      Narration
+                    </span>
+                  )}
                   <span className="font-mono text-[10px] text-zinc-500 tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>

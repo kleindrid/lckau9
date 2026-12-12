@@ -1,7 +1,7 @@
 id: seojun
 name: Cho Seojun
-age: 22
-role: Cinematography Junior · Film Lab Peer
+age: 23
+role: Media & Film Junior · Party Guest
 residence: Dorm 400 · North Wing
 attendedParty: false
 status: alive

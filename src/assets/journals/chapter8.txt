@@ -1,6 +1,6 @@
-id: j8
+id: j32
 chapter: 8
-title: Day 08 — Overnight CCTV Log
+title: Overnight CCTV Log
 date: Wednesday, Oct 28
 mood: Exhausted
 prefilledText: Just walked out of the police precinct as the sun started rising. Spent the entire night with Inspector Kang going frame by frame through the surveillance footage pulled from McDonald's and the surrounding streets.
@@ -22,9 +22,9 @@ prefilledText: Just walked out of the police precinct as the sun started rising.
 
 Inspector Kang scrubbed ahead on a poorly angled camera mounted outside a gas station convenience store near the secondary highway exit:
 
-• 03:40 AM: Two figures pull in on a motorcycle with no visible license plate, both wearing heavy black hoodies with the hoods drawn tight.
+• 03:40 AM: Two figures pull in on a motorcycle.
 
-• The Visual Match: From their build, posture, and the distinct luxury designer sweatpants pattern—the exact same style I saw hours earlier at the hospital—Kang and I confirmed they are Park Dohyeon and Son Siwoo.
+• The Visual Match: From their build, posture, and the distinct luxury designer jacket, Kang and I confirmed they are Park Dohyeon and Son Siwoo. Records after matched that the motorcycle was indeed Dohyeon’s
 
 • The Strange Contact: The bike pulls up beside a dark sedan with heavily tinted windows. Siwoo climbs off the back seat and hands a thin envelope or small package through to the driver.
 
@@ -32,4 +32,7 @@ Inspector Kang scrubbed ahead on a poorly angled camera mounted outside a gas st
 
 
 typedText: Kang also pulled one final clip: at 21:45, Kyu shows up at the convenience store two blocks from the hospital where he works, buying a coffee and a bottle of water—the only street footage of Kyu anywhere. After reviewing every file frame by frame until dawn, the police team found no other faces from the dossiers on public cameras. Heading back to Dorm 304 now with two secrets I didn't tell Kang: Wooje was at the hospital wearing Dohyeon's jacket and watching Wangho and Geumjae, and Siwoo tried to buy controlled prescription medication without a valid signature.
+
 body: Just walked out of the police precinct as the sun started rising. Spent the entire night with Inspector Kang going frame by frame through the surveillance footage pulled from McDonald's and the surrounding streets.
+
+

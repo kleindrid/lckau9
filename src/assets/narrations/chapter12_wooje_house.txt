@@ -110,7 +110,7 @@ text: "Tell me... Who's going to be next to die? Me? You? Honestly, I'm just wai
 
 ---
 kind: narration
-text: Sanghyeok froze. Why hadn't the Bunny Killer gone after Wangho yet—or Kyu? Was he trying to tear away everyone important to them first?
+text: Sanghyeok froze. Reasons. 
 
 ---
 kind: narration

@@ -1,8 +1,8 @@
 id: yuna
 name: Park Yuna
 age: 20
-role: Business Freshman · Party Guest
-residence: Dorm 500 · East Courtyard
+role: Political Science Freshman · Party Guest
+residence: Dorm 500 
 attendedParty: true
 status: alive
 alibi: Stayed mostly in the downstairs kitchen and living room with classmates; walked back to Dorm 500 in a group of four at 00:55.

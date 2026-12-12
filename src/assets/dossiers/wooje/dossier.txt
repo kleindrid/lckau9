@@ -1,7 +1,7 @@
 id: wooje
 name: Wooje
 age: 22
-role: Student
+role: Computer Science Junior · Party Guest
 residence: Gyeong-gwan Old District
 attendedParty: true
 status: alive

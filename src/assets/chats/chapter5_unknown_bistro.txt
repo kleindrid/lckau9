@@ -3,7 +3,6 @@ chapter: 5
 order: 1
 trigger: ch5_wangho_mail_read
 name: Unknown Number
-subtitle: Unverified Contact
 number: +82 10-0000-0404
 avatar: unknown
 unread: 1

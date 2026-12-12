@@ -6,7 +6,6 @@ chapter: 7
 order: 1
 trigger: ch7_minseok_statement
 name: Hyunjoon
-subtitle: Dorm 304 · Private conversation
 number: +82 10-8812-3041
 avatar: hyunjun
 unread: 1

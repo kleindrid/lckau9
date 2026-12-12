@@ -276,6 +276,26 @@ image: /assets/aistudio/I_needed_to_find_Suhwan_tonight_0615a778._
 text: "Then it started raining, and I lost Suhwan."
 
 ---
+kind: dialogue
+speaker: Siwoo
+text: "No. He would never do that."
+
+---
+kind: dialogue
+speaker: Siwoo
+text: "Jinseong would never hurt someone like that. He's not a pyscho like you."
+
+---
+kind: dialogue
+speaker: Jaehyuk
+text: "I needed to protect Suhwan. I dont care about what he would or would not do."
+
+---
+kind: dialogue
+speaker: Siwoo
+text: "Ah, sure... you're just rotten."
+
+---
 kind: narration
 image: /assets/aistudio/_I_went_to_Kyu_s_house_to_end_this_once_and_for_all_30729bdf._
 text: He swallows the lump in his throat. Suhwan let out a deep sigh.

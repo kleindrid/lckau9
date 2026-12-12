@@ -48,17 +48,17 @@ text: (shudders) The Bunny Killer started provoking Kwanghee in an extremely ras
 ---
 speaker: Ryu Minseok
 atSeconds: 72
-text: Kwanghee said he didn't know who he was and had nothing to do with whatever happened in the past. (catches breath) But the Bunny Killer mocked him... he said Kwanghee was just like his father... unfaithful, selfish, and irresponsible with the people around him, only closing his eyes to things when it suited him. And he said Kwanghee was going to pay for every single detail, and that I would watch it all from a front row seat.
+text: Kwanghee said he didn't know who he was and had nothing to do with whatever happened in the past. (catches breath) But the Bunny Killer mocked him... he kept repeating that Kwanghee's family did this to him—the burn scars—and told Kwanghee that very soon he was going to meet his father in hell. And that I would watch it all from a front row seat.
 
 ---
 speaker: Ryu Minseok
 atSeconds: 83
-text: (sobs) Kwanghee begged him in tears to let me go... saying I had nothing to do with it. But the Bunny Killer started laughing... hysterically and uncontrollably... (voice shakes) He screamed that Kwanghee lived only for his own sick desires, just like his father, and that he deserved the exact same fate.
+text: (sobs) Kwanghee begged him in tears to let me go... saying I had nothing to do with it. But the Bunny Killer started laughing... hysterically and uncontrollably... (voice shakes) He screamed that Kwanghee's family ruined him and gave him those burns, that Kwanghee was going to join his father in hell very soon, and that I would watch every second of it.
 
 ---
 speaker: Ryu Minseok
 atSeconds: 93
-text: (winces) While the Bunny Killer was speechifying and boasting, I noticed the rope around my wrists was old and worn out by the dampness... I forced my hand and managed to free my left wrist. Kwanghee kept trying to hold the Bunny Killer's attention, telling him to take off the mask and settle scores with him if his problem was with his father.
+text: (winces) While the Bunny Killer was speechifying and boasting, I noticed the rope around my wrists was old and worn out by the dampness... I forced my hand and managed to free my left wrist. Kwanghee kept trying to hold the Bunny Killer's attention, telling him to take off the mask and stop dragging me into whatever his family had done.
 
 ---
 speaker: Ryu Minseok
@@ -83,7 +83,7 @@ text: (breaks down crying) I screamed for Kwanghee to shoot right away... I begg
 ---
 speaker: Ryu Minseok
 atSeconds: 140
-text: I turned and ran out of the room. As soon as I passed through the door, I heard something heavy hit the floor... followed by six shots fired in rapid succession. The muzzle flashes lit up the house... For a moment I thought Kwanghee had gotten rid of the Bunny Killer, so I turned back. I stopped running and tried to look back, but I only saw the silhouette in the rabbit costume still standing in the dark... (whispering, terrified)
+text: I turned and ran out of the room. As soon as I passed through the door, I heard something heavy hit the floor... followed by three shots fired in rapid succession. The muzzle flashes lit up the house... For a moment I thought Kwanghee had gotten rid of the Bunny Killer, so I turned back. I stopped running and tried to look back, but I only saw the silhouette in the rabbit costume still standing in the dark... (whispering, terrified)
 
 ---
 speaker: Ryu Minseok
@@ -93,7 +93,7 @@ text: I went into total panic. I ran down the hallway, left the house, and threw
 ---
 speaker: Ryu Minseok
 atSeconds: 161
-text: I worked up the courage and crouched back toward the side porch of the house to look through the broken window. (voice trembles) But from the other side of the wall, I heard the heavy, slow footsteps of someone walking unhurriedly on the rotted wood... It was the Bunny Killer coming outside. If six shots had been fired and the Bunny Killer was walking around on his feet... (sobs) there was no way Kwanghee was alive.
+text: I worked up the courage and crouched back toward the side porch of the house to look through the broken window. (voice trembles) But from the other side of the wall, I heard the heavy, slow footsteps of someone walking unhurriedly on the rotted wood... It was the Bunny Killer coming outside. If three shots had been fired and the Bunny Killer was walking around on his feet... (sobs) there was no way Kwanghee was alive.
 
 ---
 speaker: Ryu Minseok
@@ -113,12 +113,12 @@ text: (sniffs, looks up nervously) ...What do you mean? I told you everything th
 ---
 speaker: Investigative Agent
 atSeconds: 198
-text: You ran off alone into pitch black woods, stayed missing all night, and walked back in without a single bullet wound while Kwanghee took six shots. Are you actually sure Kwanghee is dead? You never went back inside to check on him.
+text: You ran off alone into pitch black woods, stayed missing all night, and walked back in without a single bullet wound while Kwanghee took three shots. Are you actually sure Kwanghee is dead? You never went back inside to check on him.
 
 ---
 speaker: Ryu Minseok
 atSeconds: 209
-text: (voice shakes, swallows hard) I... I heard six gunshots right behind me, and when I crept back to the window, only the Bunny Killer was walking around inside... Nobody survives six shots at close range like that... (sobs quietly) If he'd been alive, wouldn't he have screamed for help? I'm sure he's dead...
+text: (voice shakes, swallows hard) I... I heard three gunshots right behind me, and when I crept back to the window, only the Bunny Killer was walking around inside... Nobody survives three shots at close range like that... (sobs quietly) If he'd been alive, wouldn't he have screamed for help? I'm sure he's dead...
 
 ---
 speaker: Investigative Agent
@@ -132,5 +132,25 @@ text: (winces, shakes head) I don't know the address... I was knocked out when h
 
 ---
 speaker: Investigative Agent
-atSeconds: 240
+atSeconds: 238
+text: Did you catch any physical details about the person inside that rabbit costume? Height, build, anything at all?
+
+---
+speaker: Ryu Minseok
+atSeconds: 245
+text: (thinks hard, shakes head) I honestly don't know... the costume is really bulky, with thick padding and gloves covering everything, so I couldn't see his face or his frame clearly. The only thing I'm completely sure of is that whoever it was is taller than me.
+
+---
+speaker: Investigative Agent
+atSeconds: 256
+text: Based on what you saw and felt when you struggled for the gun, do you think it's a man or a woman?
+
+---
+speaker: Ryu Minseok
+atSeconds: 263
+text: (hesitates, swallows hard) I think it's a guy... from the height, the grip when we wrestled over the revolver, and the build, it felt like a man. But with that huge suit and the way the voice sounded, I can't know for sure.
+
+---
+speaker: Investigative Agent
+atSeconds: 273
 text: The paramedics will be here to check on you in a few minutes. If you remember anything else, don't hesitate to tell us. Your life and your friends' lives are on the line, so we hope you aren't hiding anything.

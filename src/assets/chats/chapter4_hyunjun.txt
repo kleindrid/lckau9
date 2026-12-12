@@ -3,7 +3,6 @@ chapter: 4
 order: 1
 trigger: ch4_group_panic
 name: Hyunjoon
-subtitle: Dorm 304 · Private conversation
 number: +82 10-8812-3041
 avatar: hyunjun
 unread: 1
@@ -62,7 +61,7 @@ text: Minhyung's YouTube channel... So if any footage or backup survived outside
 sender: them
 time: 08:50
 delay: 3800
-text: Maybe, hyung. I don't know… We weren't close… I just know he liked to record.
+text: Maybe. I don't know… We weren't close… I just know he liked to record.
 
 ---
 sender: me
@@ -90,7 +89,7 @@ text: You don't have to talk to him, Hyunjoon. Just give me a name so I can look
 sender: them
 time: 08:52
 delay: 3900
-text: Promise you won't tell anyone I told you this. Please, hyung.
+text: Promise you won't tell anyone I told you this. Please.
 
 ---
 sender: me

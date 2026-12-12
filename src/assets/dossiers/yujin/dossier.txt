@@ -1,7 +1,7 @@
 id: yujin
 name: Seo Yujin
 age: 21
-role: Visual Design Junior · Campus Witness
+role: Design Junior · Campus Witness
 residence: Dorm 500 · East Courtyard
 attendedParty: false
 status: alive

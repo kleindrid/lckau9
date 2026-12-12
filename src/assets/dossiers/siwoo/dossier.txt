@@ -1,8 +1,8 @@
 id: siwoo
 name: Son Siwoo
 age: 27
-role: Student (?)
-residence: University Off-Campus Flats
+role: Chemistry Junior · Party Guest 
+residence: Dorm 500
 attendedParty: true
 status: alive
 alibi: Arrived at Dohyeon's villa at 22:30; left abruptly around 00:15 after spotting Jaehyuk near the patio.

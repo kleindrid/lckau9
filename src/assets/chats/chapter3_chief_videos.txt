@@ -3,7 +3,6 @@ chapter: 3
 order: 1
 trigger: living_room_recorded
 name: Chief Lieutenant
-subtitle: Command · Gyeong-gwan Police Dept.
 number: +82 10-4402-0100
 avatar: police
 unread: 2

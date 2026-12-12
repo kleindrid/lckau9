@@ -3,7 +3,6 @@ chapter: 4
 order: 2
 trigger: ch4_chief_news
 name: Dorm 304 (Group)
-subtitle: Lee Sanghyeok, Hyunjoon, Moon
 number: +82 10-3304-0000
 avatar: dorm304
 unread: 4

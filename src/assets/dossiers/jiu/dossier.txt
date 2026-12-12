@@ -1,7 +1,7 @@
 id: jiu
 name: Jeon Jiu
 age: 28
-role: Gallery Curator · Part-Time Lecturer
+role: Arts Senior · Party Guest
 residence: Gyeong-gwan Old District
 attendedParty: false
 status: alive

@@ -1,7 +1,7 @@
 id: minhyung
 name: Lee Minhyung
 age: 24
-role: Student
+role: Media & Film Senior · Party Guest
 residence: Dorm 304 · Seongnam-ro
 attendedParty: true
 status: Dead

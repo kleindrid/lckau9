@@ -9,9 +9,9 @@ heading:
 text:
 GYEONG-GWAN — Police cordoned off a steep wooded hillside near Seongnam Ridge early Saturday morning after a local groundskeeper discovered the lifeless body of a young university student hidden in thick undergrowth roughly two hundred meters from a private villa where dozens of guests had gathered the night before.
 
-Authorities have officially identified the victim as 24-year-old Lee Minhyung, a student residing at Dorm 304 on Seongnam-ro. Paramedics pronounced him dead at the scene just after 08:30 AM.
+Authorities have officially identified the victim as 24-year-old Lee Minhyung, a student residing at College dorms. Paramedics pronounced him dead at the scene just after 03:30 AM.
 
-According to initial precinct statements, the gathering—hosted at the residence of well-connected local resident Dohyeon—ran late past midnight with loud music and heavy foot traffic along the driveway.
+According to initial precinct statements, the gathering—hosted at the residence of well-connected local resident—ran late past midnight with loud music and heavy foot traffic along the driveway.
 
 ---
 heading: NO SIGNS OF ACCIDENTAL FALL
@@ -25,6 +25,9 @@ Though police declined to disclose whether the stolen 2008 rabbit mask or signat
 ---
 heading: PANIC INSIDE DORM 304
 text:
-Word of Minhyung’s murder tore through university circles within an hour, hitting Dorm 304 hardest where the victim lived alongside three housemates.
+Word of Minhyung’s murder tore through university circles within an hour.
 
-Students who left the party before 01:00 told reporters the side gate behind Dohyeon’s patio had been left unlatched all evening despite assurances of private security. Gyeong-gwan Police Headquarters is urging anyone with photos, call logs, or dashcam footage from Seongnam Ridge between 23:00 and 03:00 to report immediately.
+Students who left the party before 01:00 told reporters the side gate behind Dohyeon’s patio had been left unlatched all evening despite assurances of private security. Gyeong-gwan Police Headquarters is urging anyone with photos, call logs, or dashcam footage from Seongnam Ridge between 23:00 and 03:30 to report immediately.
+
+
+

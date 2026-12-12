@@ -81,7 +81,7 @@ const newsTextModules = import.meta.glob(
 ) as Record<string, string>;
 
 const journalTextModules = import.meta.glob(
-  '/src/assets/journals/*.txt',
+  '/src/assets/journals/**/*.txt',
   { eager: true, query: '?raw', import: 'default' }
 ) as Record<string, string>;
 
@@ -833,7 +833,6 @@ export function loadChatsForChapter(
       .replace(/[^a-z0-9_-]/gi, '-');
     const order = parseNumber(header.order ?? header.ordem, 999);
     const name = header.name ?? header.nome ?? id;
-    const subtitle = header.subtitle ?? header.subtitulo ?? '';
     const number = header.number ?? header.numero ?? '';
     const avatarKey = (header.avatar ?? id).trim().toLowerCase();
     const avatarUrl = extraAvatars[avatarKey] ?? profileAvatars[avatarKey];
@@ -924,6 +923,9 @@ export function loadChatsForChapter(
     });
 
     const lastMsg = initialMessages[initialMessages.length - 1];
+    const subtitle = script.some((step) => step.sender === 'them')
+      ? 'Online'
+      : 'Offline';
     entries.push({
       order,
       chat: {
@@ -1535,12 +1537,13 @@ function splitLongNarrationText(rawText: string, maxChars = 145): string[] {
   let closeQuote = '';
   let body = trimmed;
 
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length > 2) ||
-    (trimmed.startsWith('“') && trimmed.endsWith('”') && trimmed.length > 2)
-  ) {
-    openQuote = trimmed[0];
-    closeQuote = trimmed[trimmed.length - 1];
+  const firstChar = trimmed[0];
+  const lastChar = trimmed[trimmed.length - 1];
+  const isOpenQuote = firstChar === '"' || firstChar === '“';
+  const isCloseQuote = lastChar === '"' || lastChar === '”';
+  if (isOpenQuote && isCloseQuote && trimmed.length > 2) {
+    openQuote = firstChar;
+    closeQuote = lastChar;
     body = trimmed.slice(1, -1).trim();
   }
 
@@ -2087,37 +2090,62 @@ const JOURNAL_KNOWN_KEYS = new Set([
   'typedtext',
 ]);
 
-function parseJournalFile(raw: string): Record<string, string> {
+function parseJournalEntries(raw: string): Record<string, string>[] {
   const cleanedLines = raw
     .replace(/\r\n/g, '\n')
     .split('\n')
     .filter((line) => !line.trimStart().startsWith('#'));
 
-  const fields: Record<string, string> = {};
+  const entries: Record<string, string>[] = [];
+  let fields: Record<string, string> = {};
   let currentKey: string | null = null;
   let buffer: string[] = [];
 
-  const flush = () => {
+  const flushField = () => {
     if (!currentKey) return;
     const joined = buffer.join('\n').replace(/^\n+/, '').replace(/\n+$/, '');
     fields[currentKey] = joined;
     buffer = [];
   };
 
+  const flushEntry = () => {
+    flushField();
+    if (Object.keys(fields).length > 0) {
+      entries.push(fields);
+    }
+    fields = {};
+    currentKey = null;
+    buffer = [];
+  };
+
   for (const line of cleanedLines) {
-    const match = line.match(/^([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
+    const listItemMatch = line.match(/^\s*-\s+([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
+    const listKey = listItemMatch ? listItemMatch[1].trim().toLowerCase() : '';
+    if (listItemMatch && listKey === 'id') {
+      flushEntry();
+      currentKey = 'id';
+      buffer = listItemMatch[2].length > 0 ? [listItemMatch[2]] : [];
+      continue;
+    }
+
+    const match = line.match(/^\s*([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
     const candidateKey = match ? match[1].trim().toLowerCase() : '';
     if (match && JOURNAL_KNOWN_KEYS.has(candidateKey)) {
-      flush();
+      flushField();
       currentKey = candidateKey;
       buffer = match[2].length > 0 ? [match[2]] : [];
     } else if (currentKey) {
       buffer.push(line.trimEnd());
     }
   }
-  flush();
+  flushEntry();
 
-  return fields;
+  return entries;
+}
+
+function extractJournalIdNumber(id: string): number {
+  const num = Number.parseInt(id.replace(/\D+/g, ''), 10);
+  return Number.isFinite(num) ? num : 0;
 }
 
 function parseJournalAddendumsMap(): Map<string, string> {
@@ -2184,64 +2212,92 @@ export function loadJournalByChapterList(): { chapter: number; entry: JournalEnt
     )
       continue;
 
-    const fields = parseJournalFile(raw);
-    const chapterMatch =
-      filename.match(/chapter(\d+)/i) ||
-      (fields.chapter ? [null, fields.chapter] : null);
-    const chapterNum = chapterMatch ? Number.parseInt(chapterMatch[1], 10) : 0;
-    if (!chapterNum) continue;
+    const entries = parseJournalEntries(raw);
+    const fileChapterMatch = filename.match(/chapter(\d+)/i);
+    const fileChapterNum = fileChapterMatch
+      ? Number.parseInt(fileChapterMatch[1], 10)
+      : 0;
 
-    const id = fields.id || `j${chapterNum}`;
-    const title =
-      fields.title || fields.titulo || fields['título'] || `Day 0${chapterNum}`;
-    const date = fields.date || fields.data || '';
-    const mood = fields.mood || fields.humor || 'Focused';
-    const body =
-      fields.body || fields.corpo || fields.texto || fields.text || '';
+    for (const fields of entries) {
+      const rawChapter =
+        fields.chapter || fields.capitulo || fields['capítulo'] || '';
+      const parsedChapter = rawChapter
+        ? Number.parseInt(rawChapter, 10)
+        : fileChapterNum;
+      const chapterNum = Number.isFinite(parsedChapter) && parsedChapter > 0
+        ? parsedChapter
+        : fileChapterNum;
+      if (!chapterNum) continue;
 
-    list.push({
-      chapter: chapterNum,
-      entry: {
-        id,
-        title,
-        date,
-        mood,
-        body,
-      },
-    });
+      const id = (fields.id || `j${chapterNum}`).trim();
+      const title = (
+        fields.title ||
+        fields.titulo ||
+        fields['título'] ||
+        `Day ${String(chapterNum).padStart(2, '0')}`
+      ).trim();
+      const date = (fields.date || fields.data || '').trim();
+      const body =
+        fields.body || fields.corpo || fields.texto || fields.text || '';
+
+      list.push({
+        chapter: chapterNum,
+        entry: {
+          id,
+          title,
+          date,
+          body,
+        },
+      });
+    }
   }
 
-  // Descending order so latest chapters appear first (e.g. 6 down to 1)
-  return list.sort((a, b) => b.chapter - a.chapter);
+  // Descending order so latest chapters and latest entry IDs appear first (e.g. j36 down to j1)
+  return list.sort(
+    (a, b) =>
+      b.chapter - a.chapter ||
+      extractJournalIdNumber(b.entry.id) - extractJournalIdNumber(a.entry.id)
+  );
 }
 
 export function loadJournalEntryById(idKey: string): JournalEntry | null {
   const targetId = idKey.trim().toLowerCase();
   for (const [filePath, raw] of Object.entries(journalTextModules)) {
     const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
-    if (!filename || filename === 'readme.txt' || filename === 'addendums.txt')
+    if (
+      !filename ||
+      filename === 'readme.txt' ||
+      filename === 'addendums.txt' ||
+      filename === 'updates.txt'
+    )
       continue;
 
-    const fields = parseJournalFile(raw);
+    const entries = parseJournalEntries(raw);
     const chapterMatch = filename.match(/chapter(\d+)/i);
     const chapterNum = chapterMatch ? Number.parseInt(chapterMatch[1], 10) : 0;
-    const fileId = (
-      fields.id || (chapterNum ? `j${chapterNum}` : '')
-    ).toLowerCase();
 
-    if (fileId === targetId || filename.includes(targetId)) {
-      return {
-        id: fields.id || `j${chapterNum}`,
-        title:
-          fields.title ||
-          fields.titulo ||
-          fields['título'] ||
-          `Day 0${chapterNum}`,
-        date: fields.date || fields.data || '',
-        mood: fields.mood || fields.humor || 'Focused',
-        body:
-          fields.body || fields.corpo || fields.texto || fields.text || '',
-      };
+    for (const fields of entries) {
+      const entryId = (
+        fields.id || (chapterNum ? `j${chapterNum}` : '')
+      )
+        .trim()
+        .toLowerCase();
+      const fileStem = filename.replace(/\.txt$/i, '').toLowerCase();
+
+      if (entryId === targetId || (entries.length === 1 && fileStem === targetId)) {
+        return {
+          id: (fields.id || `j${chapterNum}`).trim(),
+          title: (
+            fields.title ||
+            fields.titulo ||
+            fields['título'] ||
+            `Day ${String(chapterNum).padStart(2, '0')}`
+          ).trim(),
+          date: (fields.date || fields.data || '').trim(),
+          body:
+            fields.body || fields.corpo || fields.texto || fields.text || '',
+        };
+      }
     }
   }
   return null;
@@ -2253,42 +2309,53 @@ export function loadJournalScriptedIntro(
   const targetId = idKey.trim().toLowerCase();
   for (const [filePath, raw] of Object.entries(journalTextModules)) {
     const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
-    if (!filename || filename === 'readme.txt' || filename === 'addendums.txt')
+    if (
+      !filename ||
+      filename === 'readme.txt' ||
+      filename === 'addendums.txt' ||
+      filename === 'updates.txt'
+    )
       continue;
 
-    const fields = parseJournalFile(raw);
+    const entries = parseJournalEntries(raw);
     const chapterMatch = filename.match(/chapter(\d+)/i);
     const chapterNum = chapterMatch ? Number.parseInt(chapterMatch[1], 10) : 0;
-    const fileId = (
-      fields.id || (chapterNum ? `j${chapterNum}` : '')
-    ).toLowerCase();
 
-    if (fileId === targetId || filename.includes(targetId)) {
-      let prefilledText = fields.prefilledtext ?? '';
-      const typedText = fields.typedtext ?? '';
-      if (!prefilledText && !typedText) return null;
-      if (
-        prefilledText &&
-        typedText &&
-        !/[\s\n]$/.test(prefilledText) &&
-        !/^[\s\n]/.test(typedText)
-      ) {
-        prefilledText = prefilledText.includes('\n')
-          ? `${prefilledText}\n\n`
-          : `${prefilledText} `;
+    for (const fields of entries) {
+      const entryId = (
+        fields.id || (chapterNum ? `j${chapterNum}` : '')
+      )
+        .trim()
+        .toLowerCase();
+      const fileStem = filename.replace(/\.txt$/i, '').toLowerCase();
+
+      if (entryId === targetId || (entries.length === 1 && fileStem === targetId)) {
+        let prefilledText = fields.prefilledtext ?? '';
+        const typedText = fields.typedtext ?? '';
+        if (!prefilledText && !typedText) return null;
+        if (
+          prefilledText &&
+          typedText &&
+          !/[\s\n]$/.test(prefilledText) &&
+          !/^[\s\n]/.test(typedText)
+        ) {
+          prefilledText = prefilledText.includes('\n')
+            ? `${prefilledText}\n\n`
+            : `${prefilledText} `;
+        }
+        return {
+          id: (fields.id || `j${chapterNum}`).trim(),
+          title: (
+            fields.title ||
+            fields.titulo ||
+            fields['título'] ||
+            `Day ${String(chapterNum).padStart(2, '0')}`
+          ).trim(),
+          date: (fields.date || fields.data || '').trim(),
+          prefilledText,
+          typedText,
+        };
       }
-      return {
-        id: fields.id || `j${chapterNum}`,
-        title:
-          fields.title ||
-          fields.titulo ||
-          fields['título'] ||
-          `Day 0${chapterNum}`,
-        date: fields.date || fields.data || '',
-        mood: fields.mood || fields.humor || 'Cautious',
-        prefilledText,
-        typedText,
-      };
     }
   }
   return null;

@@ -1,8 +1,8 @@
 id: mingyu
 name: Ju Mingyu
 age: 24
-role: Student 
-residence: University Off-Campus Flats
+role: Engineering Senior · Party Guest
+residence: Dorm 500
 attendedParty: true
 status: alive
 alibi: Spent most of the night by the indoor speakers and patio bar.

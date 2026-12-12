@@ -52,7 +52,12 @@ import {
 } from '../../types/phone';
 import { CHARACTER_ACCOUNTS, NEWS_ARTICLES } from '../../data/initialData';
 import { resolveMessageDateLabel } from '../../utils/chatDates';
-import { getSpeakerColorClass } from '../../utils/speakerColors';
+import {
+  getDialogueCardBorderClass,
+  getDialogueTextColorClass,
+  getSpeakerColorClass,
+} from '../../utils/speakerColors';
+import { playPageTurnSound } from '../../utils/sounds';
 
 const SANGHYEOK_ACCOUNT = CHARACTER_ACCOUNTS.find((a) => a.id === 'sanghyeok');
 const SORTED_CHARACTER_ACCOUNTS = [...CHARACTER_ACCOUNTS].sort((a, b) => {
@@ -1784,14 +1789,16 @@ function getJournalMonthGroup(dateStr: string): string {
 export const JournalApp: React.FC<{
   entries: JournalEntry[];
   readOnly?: boolean;
+  soundMuted?: boolean;
   scriptedIntro?: JournalScriptedIntro | null;
   autoStartScripted?: boolean;
-  onAddEntry: (title: string, body: string, mood: string) => void;
+  onAddEntry: (title: string, body: string) => void;
   onCompleteScriptedIntro?: (entry: JournalEntry) => void;
   onDetailViewChange?: (isDarkDetail: boolean) => void;
 }> = ({
   entries,
   readOnly = false,
+  soundMuted = false,
   scriptedIntro = null,
   autoStartScripted = false,
   onAddEntry,
@@ -1802,15 +1809,13 @@ export const JournalApp: React.FC<{
   const [composing, setComposing] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [moodFilter, setMoodFilter] = useState<string>('all');
-  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
   const [detailMenuOpen, setDetailMenuOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
-  const [mood, setMood] = useState('Calm');
   const [typedIndex, setTypedIndex] = useState(0);
   const completedIntroRef = useRef<string | null>(null);
   const scriptScrollRef = useRef<HTMLDivElement>(null);
+  const detailScrollRef = useRef<HTMLDivElement>(null);
   const prevScrollHeightRef = useRef<number>(0);
   const onCompleteScriptedIntroRef = useRef(onCompleteScriptedIntro);
   onCompleteScriptedIntroRef.current = onCompleteScriptedIntro;
@@ -1819,6 +1824,12 @@ export const JournalApp: React.FC<{
     () => entries.find((e) => e.id === selectedEntryId) ?? null,
     [entries, selectedEntryId]
   );
+
+  useEffect(() => {
+    if (selectedEntryId && detailScrollRef.current) {
+      detailScrollRef.current.scrollTop = 0;
+    }
+  }, [selectedEntryId]);
 
   const isDarkDetail = Boolean(scriptedIntro || composing || selectedEntry);
 
@@ -1870,7 +1881,6 @@ export const JournalApp: React.FC<{
         onCompleteScriptedIntroRef.current?.({
           id: scriptedIntro.id,
           title: scriptedIntro.title,
-          mood: scriptedIntro.mood,
           date: scriptedIntro.date,
           body: scriptedIntro.prefilledText + scriptedIntro.typedText,
         });
@@ -1885,24 +1895,15 @@ export const JournalApp: React.FC<{
     return () => clearTimeout(typeTimer);
   }, [scriptedIntro, autoStartScripted, typedIndex]);
 
-  const availableMoods = useMemo(() => {
-    const seen = new Set<string>();
-    entries.forEach((e) => {
-      if (e.mood) seen.add(e.mood);
-    });
-    return Array.from(seen);
-  }, [entries]);
-
   const filteredEntries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return entries.filter((entry) => {
-      if (moodFilter !== 'all' && entry.mood !== moodFilter) return false;
       if (!q) return true;
-      return `${entry.title} ${entry.body} ${entry.date} ${entry.mood}`
+      return `${entry.title} ${entry.body} ${entry.date}`
         .toLowerCase()
         .includes(q);
     });
-  }, [entries, searchQuery, moodFilter]);
+  }, [entries, searchQuery]);
 
   const groupedEntries = useMemo(() => {
     const groups: { month: string; items: JournalEntry[] }[] = [];
@@ -1942,7 +1943,6 @@ export const JournalApp: React.FC<{
               onCompleteScriptedIntroRef.current?.({
                 id: scriptedIntro.id,
                 title: scriptedIntro.title,
-                mood: scriptedIntro.mood,
                 date: scriptedIntro.date,
                 body: scriptedIntro.prefilledText + scriptedIntro.typedText,
               });
@@ -1956,8 +1956,6 @@ export const JournalApp: React.FC<{
         <div className="flex items-center justify-center gap-1.5 px-4 pt-1 text-[12px] font-medium text-[#9895aa]">
           <Calendar className="h-3.5 w-3.5" />
           <span>{scriptedIntro.date}</span>
-          <span>·</span>
-          <span className="text-[#b8b5ff]">{scriptedIntro.mood}</span>
         </div>
 
         <div
@@ -1998,7 +1996,7 @@ export const JournalApp: React.FC<{
               type="button"
               onClick={() => {
                 if (!body.trim()) return;
-                onAddEntry(title.trim() || 'Untitled Reflection', body.trim(), mood);
+                onAddEntry(title.trim() || 'Untitled Reflection', body.trim());
                 setTitle('');
                 setBody('');
                 setComposing(false);
@@ -2012,26 +2010,10 @@ export const JournalApp: React.FC<{
 
         <div className="flex items-center justify-center gap-1.5 px-4 pt-1 text-[12px] font-medium text-[#9895aa]">
           <Calendar className="h-3.5 w-3.5" />
-          <span>New Entry · {mood}</span>
+          <span>New Entry</span>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-3 px-5 pt-4">
-          <div className="flex flex-wrap gap-1.5">
-            {['Calm', 'Focused', 'Tense'].map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setMood(m)}
-                className={`rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors ${
-                  mood === m
-                    ? 'bg-[#5e5ce6] text-white'
-                    : 'border border-white/10 bg-white/[0.06] text-[#b4b0c7] hover:bg-white/[0.1]'
-                }`}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
 
           <input
             value={title}
@@ -2053,6 +2035,20 @@ export const JournalApp: React.FC<{
   /* 3. Entry Reader View (Dark Apple Journal Detail Surface - matches screenshot 2) */
   if (selectedEntry) {
     const wordCount = selectedEntry.body.trim().split(/\s+/).filter(Boolean).length;
+    const orderedEntries = filteredEntries.some((e) => e.id === selectedEntry.id)
+      ? filteredEntries
+      : entries;
+    const currentIndex = orderedEntries.findIndex((e) => e.id === selectedEntry.id);
+    // entries are sorted newest-first, so index + 1 is chronologically earlier (anterior)
+    // and index - 1 is chronologically later (sucessor)
+    const prevEntry =
+      currentIndex >= 0 && currentIndex < orderedEntries.length - 1
+        ? orderedEntries[currentIndex + 1]
+        : null;
+    const nextEntry = currentIndex > 0 ? orderedEntries[currentIndex - 1] : null;
+    const chronologicalPos =
+      currentIndex >= 0 ? orderedEntries.length - currentIndex : 1;
+
     return (
       <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[#1b1926] pt-[90px] pb-6 text-white select-none">
         <div className="flex shrink-0 items-center justify-between px-4 pb-2">
@@ -2077,15 +2073,11 @@ export const JournalApp: React.FC<{
             >
               <MoreHorizontal className="h-4 w-4" />
             </button>
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-[#d7d4eb]">
-              {selectedEntry.mood}
-            </span>
           </div>
         </div>
 
         {detailMenuOpen && (
-          <div className="mx-4 mb-2 flex items-center justify-between rounded-2xl border border-white/10 bg-[#252234] px-3.5 py-2 text-[11.5px] text-[#c5c1d8]">
-            <span>Mood: {selectedEntry.mood}</span>
+          <div className="mx-4 mb-2 flex items-center justify-end rounded-2xl border border-white/10 bg-[#252234] px-3.5 py-2 text-[11.5px] text-[#c5c1d8]">
             <span className="tabular-nums">{wordCount} words</span>
           </div>
         )}
@@ -2095,7 +2087,10 @@ export const JournalApp: React.FC<{
           <span>{selectedEntry.date}</span>
         </div>
 
-        <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pt-4 pb-10">
+        <div
+          ref={detailScrollRef}
+          className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pt-4 pb-6"
+        >
           <h2 className="text-[20px] font-bold leading-snug text-white">
             {selectedEntry.title}
           </h2>
@@ -2103,6 +2098,46 @@ export const JournalApp: React.FC<{
             {selectedEntry.body}
           </p>
         </div>
+
+        {orderedEntries.length > 1 && (
+          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-white/10 bg-[#1b1926] px-4 pt-2.5 pb-1">
+            <button
+              type="button"
+              disabled={!prevEntry}
+              onClick={() => {
+                if (!prevEntry) return;
+                if (!soundMuted) playPageTurnSound('prev');
+                setDetailMenuOpen(false);
+                setSelectedEntryId(prevEntry.id);
+              }}
+              aria-label="Previous journal entry"
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-white/12 bg-white/[0.08] px-3 text-[12.5px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/[0.16] disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <ChevronLeft className="h-4 w-4 shrink-0" />
+              <span>Previous</span>
+            </button>
+
+            <span className="text-[11.5px] font-medium text-[#9895aa] tabular-nums">
+              {chronologicalPos} / {orderedEntries.length}
+            </span>
+
+            <button
+              type="button"
+              disabled={!nextEntry}
+              onClick={() => {
+                if (!nextEntry) return;
+                if (!soundMuted) playPageTurnSound('next');
+                setDetailMenuOpen(false);
+                setSelectedEntryId(nextEntry.id);
+              }}
+              aria-label="Next journal entry"
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-white/12 bg-white/[0.08] px-3 text-[12.5px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/[0.16] disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <span>Next</span>
+              <ChevronRight className="h-4 w-4 shrink-0" />
+            </button>
+          </div>
+        )}
       </div>
     );
   }
@@ -2110,15 +2145,12 @@ export const JournalApp: React.FC<{
   /* 4. All Entries List View (Light Apple Journal Feed - matches screenshot 1) */
   return (
     <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[#f4f3f7] pt-[48px] pb-6 text-[#111827] select-none">
-      {/* Top Right Pill Controls (Search & Menu) aligned with < Home capsule */}
+      {/* Top Right Pill Control (Search) aligned with < Home capsule */}
       <div className="flex shrink-0 items-center justify-end px-3.5 pb-2">
         <div className="flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/95 p-0.5 shadow-[0_2px_10px_rgba(0,0,0,0.06)] backdrop-blur-xl">
           <button
             type="button"
-            onClick={() => {
-              setSearchOpen((v) => !v);
-              setFilterMenuOpen(false);
-            }}
+            onClick={() => setSearchOpen((v) => !v)}
             aria-label="Search journal entries"
             className={`flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
               searchOpen
@@ -2127,18 +2159,6 @@ export const JournalApp: React.FC<{
             }`}
           >
             <Search className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilterMenuOpen((v) => !v)}
-            aria-label="Filter journal entries"
-            className={`flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
-              filterMenuOpen || moodFilter !== 'all'
-                ? 'bg-[#5e5ce6]/12 text-[#5e5ce6]'
-                : 'text-[#1c1c1e] hover:bg-black/[0.05]'
-            }`}
-          >
-            <MoreHorizontal className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
@@ -2158,7 +2178,6 @@ export const JournalApp: React.FC<{
         </div>
         <p className="mt-1 text-[12.5px] font-medium text-[#7c7c8a] tabular-nums">
           {filteredEntries.length} {filteredEntries.length === 1 ? 'Entry' : 'Entries'}
-          {moodFilter !== 'all' ? ` · ${moodFilter}` : ''}
         </p>
 
         {searchOpen && (
@@ -2180,28 +2199,6 @@ export const JournalApp: React.FC<{
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
-          </div>
-        )}
-
-        {filterMenuOpen && (
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {['all', ...availableMoods].map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setMoodFilter(m);
-                  setFilterMenuOpen(false);
-                }}
-                className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors ${
-                  moodFilter === m
-                    ? 'bg-[#5e5ce6] text-white'
-                    : 'bg-white text-[#4b5563] shadow-2xs hover:bg-zinc-100'
-                }`}
-              >
-                {m === 'all' ? 'All Moods' : m}
-              </button>
-            ))}
           </div>
         )}
       </div>
@@ -2247,7 +2244,7 @@ export const JournalApp: React.FC<{
                         <Sparkles className="h-2.5 w-2.5" />
                       </span>
                       <span className="truncate text-[11.5px] font-medium text-[#7c7c8a]">
-                        {entry.date} · {entry.mood}
+                        {entry.date}
                       </span>
                     </div>
                     <MoreHorizontal className="h-4 w-4 shrink-0 text-[#9ca3af]" />
@@ -4244,7 +4241,9 @@ export const PhoneApp: React.FC<{
                 return (
                   <div
                     key={line.id}
-                    className="rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5"
+                    className={`rounded-2xl border px-3.5 py-2.5 ${getDialogueCardBorderClass(
+                      line.speaker
+                    )}`}
                   >
                     <p
                       className={`text-[11px] font-semibold ${getSpeakerColorClass(
@@ -4253,7 +4252,11 @@ export const PhoneApp: React.FC<{
                     >
                       {line.speaker}
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-zinc-100">
+                    <p
+                      className={`mt-1 text-[13px] leading-relaxed ${getDialogueTextColorClass(
+                        line.speaker
+                      )}`}
+                    >
                       {line.text}
                     </p>
                   </div>
@@ -4467,7 +4470,9 @@ export const PhoneApp: React.FC<{
                       return (
                         <div
                           key={line.id}
-                          className="rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5"
+                          className={`rounded-2xl border px-3.5 py-2.5 ${getDialogueCardBorderClass(
+                            line.speaker
+                          )}`}
                         >
                           <p
                             className={`text-[11px] font-semibold ${getSpeakerColorClass(
@@ -4476,7 +4481,11 @@ export const PhoneApp: React.FC<{
                           >
                             {line.speaker}
                           </p>
-                          <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-100">
+                          <p
+                            className={`mt-1 text-[12.5px] leading-relaxed ${getDialogueTextColorClass(
+                              line.speaker
+                            )}`}
+                          >
                             {line.text}
                           </p>
                         </div>

@@ -6,7 +6,6 @@ chapter: 8
 order: 0
 trigger: ch8_wangho_final
 name: Han Wangho
-subtitle: Verified Contact · Protected Ally
 number: +82 10-0000-0404
 avatar: wangho
 unread: 0
@@ -129,7 +128,7 @@ text: I understand. I promise I’m going to do everything I can so things work 
 sender: them
 time: 22:10
 delay: 2400
-text: awwww <3
+text: ok <3
 
 ---
 sender: me
@@ -168,13 +167,13 @@ text: By the way, I’ve been thinking about Wooje. How did you two meet, and wh
 sender: them
 time: 22:13
 delay: 2800
-text: As I said, I was his senior in college when he joined, he said he wasnt on good terms with his family, so I took him under my wing a bit, he works at the coffeshop now and live alone at the flats.
+text: As I said, we got some mutual friends, we met at Jihoon's birthday, he said he wasnt on good terms with his family, so I took him under my wing a bit, he works at the coffeshop now and live alone at the flats.
 
 ---
 sender: them
 time: 22:13
 delay: 3000
-text: It’s kind of like a little-brother dynamic, he looks out for me sometimes and hangs around, though he’s got this quiet, guarded side I don’t always get a read on. Why do you ask?
+text: It’s kind of like a little-brother dynamic, he looks out for me sometimes and hangs around, he's very sweet and fun to everyone. Why do you ask?
 
 ---
 sender: me

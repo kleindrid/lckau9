@@ -6,7 +6,6 @@ chapter: 8
 order: 1
 trigger: ch8_twinskulls
 name: Hyunjoon
-subtitle: Dorm 304 · Private conversation
 number: +82 10-8812-3041
 avatar: hyunjun
 unread: 2

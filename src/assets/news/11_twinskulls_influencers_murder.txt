@@ -2,7 +2,7 @@ id: twinskulls-influencers-murder
 order: 11
 source: gyeonggwan-herald.kr · Breaking News
 headline: TWINSKULLS INFLUENCERS BRUTALLY MURDERED INSIDE TENT DURING CAMPUS WOODS LIVESTREAM
-byline: By Kiin · Senior Investigative Desk (Wednesday, Oct 28 · 11:48)
+byline: By Kim K. · Investigative Desk (Wednesday, Oct 28 · 11:48)
 
 ---
 heading: ATTACK CAPTURED OFF-CAMERA DURING LIVE BROADCAST
@@ -17,3 +17,6 @@ text:
 Investigators confirmed the audio and static broadcast feed remained live for several minutes after the assault before the streaming platform permanently shut the channel down and scrubbed the broadcast from its servers.
 
 Police officers located the tent this morning and confirmed both victims suffered precise, fatal stab wounds and died at the scene. Authorities say the Bunny Killer is no longer trying to stay hidden and warned all residents and students to stay indoors while forensic teams seal off the campus treeline.
+
+
+

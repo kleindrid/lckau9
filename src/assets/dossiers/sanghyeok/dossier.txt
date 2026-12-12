@@ -1,7 +1,7 @@
 id: sanghyeok
 name: Lee Sanghyeok
 age: 26
-role: Student 
+role: Political Science M.A. · Party Guest
 residence: Dorm 304
 attendedParty: true
 status: alive

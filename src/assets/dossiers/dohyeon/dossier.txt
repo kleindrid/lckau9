@@ -25,8 +25,8 @@ text: Came to the precinct on Oct 24 night to hand over Lee Minhyung's camera—
 chapter: 6
 trigger: ch6_morning_call
 time: Oct 26 · 08:15
-title: Viper Precinct Incident & Unauthorized Access
-text: Stormed the precinct demanding investigative rights. Sanghyeok observed that Dohyeon (Viper) has been using his father's police badge and credentials to probe local police patrols while acting on his own. Claimed another person died last night before any precinct report was filed.
+title: Precinct Incident & Unauthorized Access
+text: Stormed the precinct demanding investigative rights. Sanghyeok observed that Dohyeon has been using his father's police badge and credentials to probe local police patrols while acting on his own. Claimed another person died last night before any precinct report was filed.
 
 ---
 if_dead: dohyeon

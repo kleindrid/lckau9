@@ -6,7 +6,6 @@ chapter: 6
 order: 1
 trigger: ch6_wangho_social_checked
 name: Han Wangho
-subtitle: Verified Contact · Protected Ally
 number: +82 10-0000-0404
 avatar: wangho
 unread: 1

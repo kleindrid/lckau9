@@ -4,7 +4,6 @@ chapter: 8
 order: 2
 trigger: ig_dm_only
 name: Minseok
-subtitle: @rminseokk
 number: +82 10-6821-4900
 avatar: minseok
 unread: 0

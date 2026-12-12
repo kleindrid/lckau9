@@ -295,9 +295,6 @@ export const ChapterSelectScreen: React.FC<ChapterSelectScreenProps> = ({
               <h1 className="font-special-elite text-[20px] leading-snug tracking-tight text-[#171512]">
                 The long shadow over Gyeong-Gwan
               </h1>
-              <span className="font-special-elite shrink-0 text-[11px] tracking-[0.12em] text-[#564B38] uppercase tabular-nums">
-                {chapters.length} {chapters.length === 1 ? 'Day' : 'Days'}
-              </span>
             </div>
 
             <p className="mt-1.5 text-[12px] leading-relaxed text-[#4F4534]">

@@ -1,7 +1,7 @@
 id: geumjae
 name: Shin Geumjae
 age: 20
-job: student
+job: Computer Science Freshman 
 residence: Gyeong-gwan Old District
 attendedParty: false
 status: alive

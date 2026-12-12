@@ -1,7 +1,7 @@
 id: seoyun
 name: Han Seoyun
 age: 22
-role: Photography Senior · Party Guest
+role: Media & Film Senior · Party Guest 
 residence: Dorm 400 · North Wing
 attendedParty: true
 status: alive

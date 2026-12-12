@@ -3,7 +3,6 @@ chapter: 4
 order: 0
 trigger: ch4_x_investigated
 name: Unknown Number
-subtitle: Unknown
 number: +82 10-0000-0404
 avatar: unknown
 unread: 2

@@ -1,6 +1,6 @@
-id: j5
+id: j29
 chapter: 5
-title: Day 05 — Weighing the Offer
+title: Weighing the Offer
 date: Sunday, Oct 25
 mood: Cautious
 prefilledText: The Chief Lieutenant is gone and every local channel at the station has gone dark. Whoever messaged me from that blocked number already knows Inspector Kang Minhyeok by name. 

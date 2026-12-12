@@ -2,7 +2,7 @@ id: kyu
 name: Kim Hyukkyu
 age: 30
 role: Nurse
-residence: Seongnam Side-Street House
+residence: Gyeong-gwan East Apartments
 attendedParty: false
 status: alive
 alibi: Stayed home locking during the party hours.

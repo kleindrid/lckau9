@@ -27,6 +27,8 @@ import {
 } from 'lucide-react';
 import { WhatsAppChat } from '../../types/phone';
 import { resolveMessageDateLabel } from '../../utils/chatDates';
+import { getChatOnlineStatus } from '../../utils/chatStatus';
+import { getGroupSenderColor } from '../../utils/speakerColors';
 
 interface WhatsAppAppProps {
   chats: WhatsAppChat[];
@@ -49,85 +51,6 @@ interface WhatsAppAppProps {
   currentChapter?: number;
 }
 
-const GROUP_SENDER_COLORS: Record<string, string> = {
-  hyunjoon: '#38bdf8',
-  hyunjun: '#38bdf8',
-  moon: '#fbbf24',
-  'lee minhyung': '#f472b6',
-  minhyung: '#f472b6',
-  dohyeon: '#c084fc',
-  siwoo: '#fb7185',
-  jaehyuck: '#34d399',
-  jaehyuk: '#34d399',
-  wangho: '#818cf8',
-  kyu: '#2dd4bf',
-  jihoon: '#a78bfa',
-  minseok: '#facc15',
-  mingyu: '#60a5fa',
-  wooje: '#e879f9',
-  suhwan: '#4ade80',
-  kwanghee: '#fb923c',
-};
-
-const GROUP_COLOR_FALLBACKS = [
-  '#38bdf8',
-  '#fbbf24',
-  '#f472b6',
-  '#c084fc',
-  '#34d399',
-  '#fb923c',
-  '#818cf8',
-  '#2dd4bf',
-  '#fb7185',
-  '#a3e635',
-];
-
-const GROUP_SENDER_COLORS_LIGHT: Record<string, string> = {
-  hyunjoon: '#0284c7',
-  hyunjun: '#0284c7',
-  moon: '#b45309',
-  'lee minhyung': '#db2777',
-  minhyung: '#db2777',
-  dohyeon: '#9333ea',
-  siwoo: '#e11d48',
-  jaehyuck: '#059669',
-  jaehyuk: '#059669',
-  wangho: '#4f46e5',
-  kyu: '#0d9488',
-  jihoon: '#7c3aed',
-  minseok: '#ca8a04',
-  mingyu: '#2563eb',
-  wooje: '#c026d3',
-  suhwan: '#16a34a',
-  kwanghee: '#ea580c',
-};
-
-const GROUP_COLOR_FALLBACKS_LIGHT = [
-  '#0284c7',
-  '#b45309',
-  '#db2777',
-  '#9333ea',
-  '#059669',
-  '#ea580c',
-  '#4f46e5',
-  '#0d9488',
-  '#e11d48',
-  '#16a34a',
-];
-
-function getGroupSenderColor(senderName: string, isLight = false): string {
-  const key = senderName.trim().toLowerCase();
-  if (isLight && GROUP_SENDER_COLORS_LIGHT[key]) {
-    return GROUP_SENDER_COLORS_LIGHT[key];
-  }
-  if (!isLight && GROUP_SENDER_COLORS[key]) return GROUP_SENDER_COLORS[key];
-  let hash = 0;
-  for (let i = 0; i < key.length; i += 1) {
-    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-  }
-  const palette = isLight ? GROUP_COLOR_FALLBACKS_LIGHT : GROUP_COLOR_FALLBACKS;
-  return palette[hash % palette.length];
-}
 
 const VOICE_WAVEFORM_BARS = [
   5, 11, 8, 15, 20, 13, 7, 17, 22, 14, 9, 18, 12, 6, 16, 21, 14, 10, 19, 15, 8,
@@ -399,6 +322,9 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
   );
 
   const isPeerTypingReply = Boolean(activeChat?.isTyping);
+  const activeChatStatus = activeChat
+    ? getChatOnlineStatus(activeChat)
+    : 'Offline';
   const hasRemainingScript = Boolean(
     activeChat &&
       (isPeerTypingReply ||
@@ -691,7 +617,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                               : last.imageUrl
                               ? '📷 Photo'
                               : '')
-                        : chat.subtitle}
+                        : getChatOnlineStatus(chat)}
                     </p>
                     {chat.unread > 0 && (
                       <span
@@ -768,7 +694,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
             </p>
             <p
               className={`truncate text-[11px] ${
-                isPeerTypingReply
+                isPeerTypingReply || activeChatStatus === 'Online'
                   ? isLight
                     ? 'font-medium text-[#00a884]'
                     : 'font-medium text-emerald-400'
@@ -777,7 +703,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                   : 'text-zinc-400'
               }`}
             >
-              {isPeerTypingReply ? 'typing...' : activeChat.subtitle}
+              {isPeerTypingReply ? 'typing...' : activeChatStatus}
             </p>
           </div>
         </div>

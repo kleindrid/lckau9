@@ -32,6 +32,7 @@ import {
   WhatsAppMessage,
 } from './types/phone';
 import { getChapterDayLabel } from './utils/chatDates';
+import { getChatOnlineStatus } from './utils/chatStatus';
 import {
   CH1_MINHYUNG_ALLSTAR_STORY,
   CH3_MINSEOK_4EVER_STORY,
@@ -221,7 +222,6 @@ import {
   CH13_MINSEOK_SUHWAN_WOODS_SCRIPT,
   CH14_HYUNJUN_OPENING,
   CH14_HYUNJUN_SCRIPT,
-  CH14_JOURNAL_AFTER_KANG_MAIL_ADDENDUM,
   CH14_KANG_THANKING_MAIL,
   CH14_MINSEOK_HOSPITAL_SCRIPT,
   CH14_PARK_BACKGROUND_IMAGE,
@@ -323,10 +323,10 @@ import { FilesApp } from './components/apps/FilesApp';
 import {
   isBlurredSceneBackdrop,
   NarrationBackdropImage,
+  NarrationBeatMotion,
   NarrationsApp,
 } from './components/apps/NarrationsApp';
 import { resolveAssetUrl } from './utils/assets';
-import { getSpeakerColorClass } from './utils/speakerColors';
 import {
   AmbienceHandle,
   ForestAmbienceHandle,
@@ -2850,7 +2850,7 @@ export default function App() {
         : {
             id: 'minhyung',
             name: 'Lee Minhyung',
-            subtitle: 'Dorm 304 · Room 304-C',
+            subtitle: 'Online',
             number: '+82 10-5590-3043',
             lastTime: triggerTime,
             unread: isViewingMinhyung ? 0 : 1,
@@ -3675,7 +3675,7 @@ export default function App() {
           ? {
               ...c,
               name: 'Han Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               avatarUrl: wanghoAvatar ?? c.avatarUrl,
             }
           : c
@@ -3779,7 +3779,7 @@ export default function App() {
             const created: WhatsAppChat = {
               id: 'unknown',
               name: 'Han Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               number: '+82 10-0000-0404',
               avatarUrl: wanghoAvatar,
               lastTime: '23:00',
@@ -3792,7 +3792,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar ?? existing.avatarUrl,
             lastTime: '23:00',
             unread: 0,
@@ -3920,7 +3920,7 @@ export default function App() {
             {
               id: 'unknown',
               name: 'Han Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               number: '+82 10-0000-0404',
               avatarUrl: wanghoAvatar,
               lastTime: triggerTime,
@@ -3942,7 +3942,7 @@ export default function App() {
         const updated: WhatsAppChat = {
           ...existing,
           name: 'Han Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar ?? existing.avatarUrl,
           lastTime: triggerTime,
           unread: isViewingWangho ? 0 : existing.unread + appended.length,
@@ -4143,7 +4143,7 @@ export default function App() {
             {
               id: 'hyunjun',
               name: hyunjunMorning?.name ?? 'Hyunjoon',
-              subtitle: hyunjunMorning?.subtitle ?? 'Dorm 304 · Private conversation',
+              subtitle: hyunjunMorning?.subtitle ?? 'Online',
               number: hyunjunMorning?.number ?? '+82 10-8812-3041',
               avatarUrl: hyunjunAvatar,
               lastTime: triggerTime,
@@ -4336,7 +4336,7 @@ export default function App() {
               {
                 id: 'unknown',
                 name: 'Han Wangho',
-                subtitle: 'Verified Contact · Protected Ally',
+                subtitle: 'Online',
                 number: '+82 10-0000-0404',
                 avatarUrl: wanghoAvatar,
                 lastTime: triggerTime,
@@ -4353,7 +4353,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar ?? existing.avatarUrl,
             lastTime: triggerTime,
             unread: existing.unread + (appended.length || wanghoGeumjae?.unread || 1),
@@ -4418,7 +4418,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j6' &&
+          entry.id === 'j30' &&
           !entry.body.includes(CH6_JOURNAL_AFTER_WANGHO_ADDENDUM)
             ? {
                 ...entry,
@@ -4485,7 +4485,7 @@ export default function App() {
     if (selectedChapter === 6 && ch6SearchedMissingBaby) {
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j6' &&
+          entry.id === 'j30' &&
           !entry.body.includes(CH6_JOURNAL_AFTER_SAFARI_ADDENDUM)
             ? {
                 ...entry,
@@ -4905,7 +4905,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j6' &&
+          entry.id === 'j30' &&
           !entry.body.includes(CH6_JOURNAL_AFTER_KANG_HYUNJUN_ADDENDUM)
             ? {
                 ...entry,
@@ -5038,7 +5038,7 @@ export default function App() {
     );
     setJournalEntries((prev) =>
       prev.map((entry) =>
-        entry.id === 'j6' &&
+        entry.id === 'j30' &&
         !entry.body.includes(CH6_JOURNAL_AFTER_KYU_ADDENDUM)
           ? {
               ...entry,
@@ -5131,7 +5131,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j6' &&
+          entry.id === 'j30' &&
           !entry.body.includes(CH6_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM)
             ? {
                 ...entry,
@@ -5437,7 +5437,7 @@ export default function App() {
             {
               id: 'hyunjun',
               name: hyunjunLunch?.name ?? 'Hyunjoon',
-              subtitle: hyunjunLunch?.subtitle ?? 'Dorm 304 · Private conversation',
+              subtitle: hyunjunLunch?.subtitle ?? 'Online',
               number: hyunjunLunch?.number ?? '+82 10-8812-3041',
               avatarUrl: hyunjunAvatar,
               lastTime: triggerTime,
@@ -5665,7 +5665,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j7' &&
+          entry.id === CH7_JOURNAL_ENTRY.id &&
           !entry.body.includes(CH7_JOURNAL_AFTER_MINSEOK_DM_ADDENDUM)
             ? {
                 ...entry,
@@ -5741,7 +5741,7 @@ export default function App() {
     if (selectedChapter === 7 && ch7KangReportMailSent) {
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j7' &&
+          entry.id === CH7_JOURNAL_ENTRY.id &&
           !entry.body.includes(CH7_JOURNAL_AFTER_KANG_REPORT_ADDENDUM)
             ? {
                 ...entry,
@@ -5781,7 +5781,7 @@ export default function App() {
             {
               id: 'unknown',
               name: 'Han Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               number: '+82 10-0000-0404',
               avatarUrl: wanghoAvatar,
               lastTime: '16:14',
@@ -5800,7 +5800,7 @@ export default function App() {
         const updated: WhatsAppChat = {
           ...existing,
           name: 'Han Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar ?? existing.avatarUrl,
           lastTime: '16:14',
           unread: isViewingWangho
@@ -5867,7 +5867,7 @@ export default function App() {
     if (selectedChapter === 7 && ch7WanghoUrgentCompleted) {
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j7' &&
+          entry.id === CH7_JOURNAL_ENTRY.id &&
           !entry.body.includes(CH7_JOURNAL_AFTER_WANGHO_URGENT_ADDENDUM)
             ? {
                 ...entry,
@@ -5989,7 +5989,7 @@ export default function App() {
     );
     setJournalEntries((prev) =>
       prev.map((entry) =>
-        entry.id === 'j7' &&
+        entry.id === CH7_JOURNAL_ENTRY.id &&
         !entry.body.includes(CH7_JOURNAL_AFTER_HOSPITAL_ADDENDUM)
           ? {
               ...entry,
@@ -6038,7 +6038,7 @@ export default function App() {
               {
                 id: 'unknown',
                 name: 'Han Wangho',
-                subtitle: 'Verified Contact · Protected Ally',
+                subtitle: 'Online',
                 number: '+82 10-0000-0404',
                 avatarUrl: wanghoAvatar,
                 lastTime: '19:45',
@@ -6057,7 +6057,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar ?? existing.avatarUrl,
             lastTime: '19:45',
             unread: isViewingWangho
@@ -6134,7 +6134,7 @@ export default function App() {
     if (selectedChapter === 7 && ch7WanghoNightCompleted) {
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j7' &&
+          entry.id === CH7_JOURNAL_ENTRY.id &&
           !entry.body.includes(CH7_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM)
             ? {
                 ...entry,
@@ -6392,7 +6392,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j8' &&
+          entry.id === CH8_JOURNAL_SCRIPT.id &&
           !entry.body.includes(CH8_JOURNAL_AFTER_MINSEOK_ADDENDUM)
             ? {
                 ...entry,
@@ -6464,7 +6464,7 @@ export default function App() {
               {
                 id: 'hyunjun',
                 name: 'Hyunjoon',
-                subtitle: 'Dorm 304 · Private conversation',
+                subtitle: 'Online',
                 number: '+82 10-8812-3041',
                 avatarUrl: hyunjunAvatar,
                 lastTime: '12:00',
@@ -6560,7 +6560,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j8' &&
+          entry.id === CH8_JOURNAL_SCRIPT.id &&
           !entry.body.includes(CH8_JOURNAL_AFTER_TWINSKULLS_ADDENDUM)
             ? {
                 ...entry,
@@ -6731,7 +6731,7 @@ export default function App() {
     );
     setJournalEntries((prev) =>
       prev.map((entry) =>
-        entry.id === 'j8' &&
+        entry.id === CH8_JOURNAL_SCRIPT.id &&
         !entry.body.includes(CH8_JOURNAL_AFTER_MOON_ADDENDUM)
           ? {
               ...entry,
@@ -6874,7 +6874,7 @@ export default function App() {
           {
             id: 'unknown',
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             lastTime: '22:04',
@@ -6890,7 +6890,7 @@ export default function App() {
       const updated: WhatsAppChat = {
         ...existing,
         name: 'Han Wangho',
-        subtitle: 'Verified Contact · Protected Ally',
+        subtitle: 'Online',
         avatarUrl: wanghoAvatar ?? existing.avatarUrl,
         lastTime: '22:04',
         unread: 0,
@@ -6908,7 +6908,7 @@ export default function App() {
     if (selectedChapter === 8 && ch8KangKeysMailSent) {
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j8' &&
+          entry.id === CH8_JOURNAL_SCRIPT.id &&
           !entry.body.includes(CH8_JOURNAL_AFTER_KANG_KEYS_MAIL_ADDENDUM)
             ? {
                 ...entry,
@@ -7020,7 +7020,7 @@ export default function App() {
     );
     setJournalEntries((prev) =>
       prev.map((entry) =>
-        entry.id === 'j8' &&
+        entry.id === CH8_JOURNAL_SCRIPT.id &&
         !entry.body.includes(CH8_JOURNAL_AFTER_WANGHO_FINAL_ADDENDUM)
           ? {
               ...entry,
@@ -7160,7 +7160,7 @@ export default function App() {
               id: 'hyunjun',
               name: loadedHyunjun?.name ?? 'Hyunjoon',
               subtitle:
-                loadedHyunjun?.subtitle ?? 'Dorm 304 · Private conversation',
+                loadedHyunjun?.subtitle ?? 'Online',
               number: loadedHyunjun?.number ?? '+82 10-8812-3041',
               avatarUrl: hyunjunAvatar,
               lastTime: triggerTime,
@@ -7270,7 +7270,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j9' &&
+          entry.id === CH9_JOURNAL_ENTRY.id &&
           !entry.body.includes(CH9_JOURNAL_AFTER_HYUNJUN_GUARDS_ADDENDUM)
             ? {
                 ...entry,
@@ -7401,7 +7401,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j9' &&
+          entry.id === CH9_JOURNAL_ENTRY.id &&
           !entry.body.includes(CH9_JOURNAL_AFTER_MINSEOK_DM_ADDENDUM)
             ? {
                 ...entry,
@@ -7528,7 +7528,7 @@ export default function App() {
     );
     setJournalEntries((prev) =>
       prev.map((entry) =>
-        entry.id === 'j9' &&
+        entry.id === CH9_JOURNAL_ENTRY.id &&
         !entry.body.includes(CH9_JOURNAL_AFTER_LIBRARY_RIDE_ADDENDUM)
           ? {
               ...entry,
@@ -7608,7 +7608,7 @@ export default function App() {
     );
     setJournalEntries((prev) =>
       prev.map((entry) =>
-        entry.id === 'j9' &&
+        entry.id === CH9_JOURNAL_ENTRY.id &&
         !entry.body.includes(CH9_JOURNAL_AFTER_MINSEOK_RETURN_ADDENDUM)
           ? {
               ...entry,
@@ -7656,7 +7656,7 @@ export default function App() {
               {
                 id: 'unknown',
                 name: 'Wangho',
-                subtitle: 'Verified Contact · Protected Ally',
+                subtitle: 'Online',
                 number: '+82 10-0000-0404',
                 avatarUrl: wanghoAvatar,
                 lastTime: '14:02',
@@ -7675,7 +7675,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar ?? existing.avatarUrl,
             lastTime: '14:02',
             unread: isViewingWangho
@@ -7756,7 +7756,7 @@ export default function App() {
       );
       setJournalEntries((prev) =>
         prev.map((entry) =>
-          entry.id === 'j9' &&
+          entry.id === CH9_JOURNAL_ENTRY.id &&
           !entry.body.includes(CH9_JOURNAL_AFTER_WANGHO_DNA_ADDENDUM)
             ? {
                 ...entry,
@@ -7831,7 +7831,6 @@ export default function App() {
       id: 'j9-night-update',
       title: existingJ9?.title ?? CH9_JOURNAL_ENTRY.title,
       date: existingJ9?.date ?? CH9_JOURNAL_ENTRY.date,
-      mood: 'Analytical · Guarded',
       prefilledText: baseBody ? `${baseBody}\n\n` : '',
       typedText: CH9_NIGHT_JOURNAL_UPDATE_TEXT,
     };
@@ -7857,7 +7856,6 @@ export default function App() {
           e.id === CH9_JOURNAL_ENTRY.id
             ? {
                 ...e,
-                mood: entry.mood,
                 body: entry.body,
               }
             : e
@@ -8944,7 +8942,7 @@ export default function App() {
               {
                 id: 'unknown',
                 name: 'Wangho',
-                subtitle: 'Verified Contact · Protected Ally',
+                subtitle: 'Online',
                 number: '+82 10-0000-0404',
                 avatarUrl: wanghoAvatar,
                 lastTime: 'Friday, 20:14',
@@ -8963,7 +8961,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar ?? existing.avatarUrl,
             lastTime: 'Friday, 20:14',
             unread: isViewingWangho
@@ -9914,7 +9912,7 @@ export default function App() {
               {
                 id: 'unknown',
                 name: 'Wangho',
-                subtitle: 'Verified Contact · Protected Ally',
+                subtitle: 'Online',
                 number: '+82 10-0000-0404',
                 avatarUrl: wanghoAvatar,
                 lastTime: 'Saturday, 16:15',
@@ -9930,7 +9928,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar ?? existing.avatarUrl,
             isTyping: false,
             script: CH11_WANGHO_AFTERNOON_SCRIPT,
@@ -11053,7 +11051,7 @@ export default function App() {
             {
               id: 'unknown',
               name: 'Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               number: '+82 10-0000-0404',
               avatarUrl: wanghoAvatar,
               lastTime: 'Saturday, 23:25',
@@ -11072,7 +11070,7 @@ export default function App() {
         const updated: WhatsAppChat = {
           ...existing,
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar ?? existing.avatarUrl,
           lastTime: 'Saturday, 23:25',
           unread: isViewingWangho
@@ -12729,7 +12727,7 @@ export default function App() {
             {
               id: 'unknown',
               name: 'Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               number: '+82 10-0000-0404',
               avatarUrl: wanghoAvatar,
               lastTime: 'Sunday, 21:28',
@@ -12748,7 +12746,7 @@ export default function App() {
         const updated: WhatsAppChat = {
           ...existing,
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar ?? existing.avatarUrl,
           lastTime: 'Sunday, 21:28',
           unread: isViewingWangho
@@ -13108,7 +13106,7 @@ export default function App() {
                           ...m,
                           media: {
                             ...m.media,
-                            locationLabel: "Seongnam Flats · Siwoo's Residence",
+                            locationLabel: "Dorm 500 · Siwoo's Residence",
                             statusLabel: 'Live · Stationary at 22:10',
                           },
                         }
@@ -13281,7 +13279,7 @@ export default function App() {
                       media: {
                         ...m.media,
                         locationLabel:
-                          "Last known: Seongnam Flats · Siwoo's Residence",
+                          "Last known: Dorm 500 · Siwoo's Residence",
                         durationLabel: 'Live location · Signal severed',
                         statusLabel: 'Device crushed · Connection lost at 22:14',
                       },
@@ -16165,7 +16163,7 @@ export default function App() {
             const created: WhatsAppChat = {
               id: 'suhwan',
               name: 'Unknown Number',
-              subtitle: 'Unknown',
+              subtitle: 'Online',
               number: '+82 10-4489-1120',
               lastTime: '18:00',
               unread: isViewingSuhwan ? 0 : 1,
@@ -16183,7 +16181,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Unknown Number',
-            subtitle: 'Unknown',
+            subtitle: 'Online',
             number: '+82 10-4489-1120',
             avatarUrl: undefined,
             lastTime: '18:00',
@@ -16585,7 +16583,7 @@ export default function App() {
             const created: WhatsAppChat = {
               id: 'unknown',
               name: 'Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               number: '+82 10-0000-0404',
               avatarUrl: wanghoAvatar,
               lastTime: 'Tuesday, 19:30',
@@ -16600,7 +16598,7 @@ export default function App() {
           const updated: WhatsAppChat = {
             ...existing,
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar ?? existing.avatarUrl,
             isTyping: false,
             script: CH14_WANGHO_SCRIPT,
@@ -16773,7 +16771,7 @@ export default function App() {
           const created: WhatsAppChat = {
             id: 'unknown',
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             lastTime: 'Saturday, 10:15',
@@ -16788,7 +16786,7 @@ export default function App() {
         const updated: WhatsAppChat = {
           ...existing,
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar ?? existing.avatarUrl,
           isTyping: false,
           script: CH15_WANGHO_SCRIPT,
@@ -17720,7 +17718,7 @@ export default function App() {
           const created: WhatsAppChat = {
             id: 'unknown',
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             lastTime: 'Wednesday, 14:16',
@@ -17739,7 +17737,7 @@ export default function App() {
         const updated: WhatsAppChat = {
           ...existing,
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           number: '+82 10-0000-0404',
           avatarUrl: wanghoAvatar ?? existing.avatarUrl,
           lastTime: 'Wednesday, 14:16',
@@ -18088,7 +18086,7 @@ export default function App() {
           },
           {
             id: 't-notes',
-            label: 'Read Lee S.’s Dorm 304 routine logs in Notes',
+            label: 'Read Notes',
             completed: exploredApps.has('notes'),
           },
           {
@@ -18115,14 +18113,9 @@ export default function App() {
             completed: repliedToHyunjun,
           },
           {
-            id: 't2-archive',
-            label: 'Explore the 2008 Archive Report tab in Safari (12:00)',
-            completed: viewedArchive2008,
-          },
-          {
             id: 't2-social',
-            label: "Check tonight's party posts on Instagram & X (17:00)",
-            completed: exploredApps.has('instagram') && exploredApps.has('x'),
+            label: "Check tonight's party posts on X (17:00)",
+            completed: exploredApps.has('x'),
           },
           {
             id: 't2-group',
@@ -18201,7 +18194,7 @@ export default function App() {
       ? [
           {
             id: 't5-journal',
-            label: "Watch Sanghyeok finish writing his Day 05 Journal entry",
+            label: "Finish writing Day 05 Journal entry",
             completed: ch5JournalCompleted,
           },
           {
@@ -18211,7 +18204,7 @@ export default function App() {
           },
           {
             id: 't5-unknown-bistro',
-            label: "Ask Wangho's name & arrange to meet later at the bistro in WhatsApp",
+            label: "Ask Wangho to meet later at the bistro in WhatsApp",
             completed: ch5BistroConfirmed,
           },
           {
@@ -18221,12 +18214,12 @@ export default function App() {
           },
           {
             id: 't5-check-x',
-            label: "Check Hyukkyu's indirect posts on X (23:00)",
+            label: "Check X (23:00)",
             completed: ch5CheckedX,
           },
           {
             id: 't5-check-ig-story',
-            label: "Watch Jihoon's Instagram Story tagging Suhwan (23:00)",
+            label: "Watch Instagram Stories (23:00)",
             completed: ch5ViewedJihoonStory,
           },
           {
@@ -18239,12 +18232,12 @@ export default function App() {
       ? [
           {
             id: 't6-morning-call',
-            label: "Answer Inspector Kang's morning call about Viper (08:15)",
+            label: "Answer Inspector Kang's morning call about Dohyeon (08:15)",
             completed: ch6MorningCallCompleted,
           },
           {
             id: 't6-hyunjun-morning',
-            label: "Talk with Hyunjoon about Moon & his travel ban (08:22)",
+            label: "Talk with Hyunjoon. (08:22)",
             completed: ch6HyunjunMorningCompleted,
           },
           {
@@ -18325,7 +18318,7 @@ export default function App() {
           },
           {
             id: 't7-check-x',
-            label: "Check Kyu's & Jihoon's X pages and Instagram stories (Jihoon & Siwoo)",
+            label: "Check Kyu, Jihoon and Siwoo X pages and Instagram stories",
             completed: ch7CheckedX,
           },
           {
@@ -18389,7 +18382,7 @@ export default function App() {
           },
           {
             id: 't8-dorm-moon',
-            label: "Confront Moon's outburst back at Dorm 304 (15:00)",
+            label: "Confront outburst back at Dorm 304 (15:00)",
             completed: ch8DormMoonSceneCompleted,
           },
           {
@@ -18422,7 +18415,7 @@ export default function App() {
           {
             id: 't9-minseok-dm',
             label:
-              "Reply to Minseok's Instagram DM about Minhyung's clothes & meet at the Technology Center library (08:41)",
+              "Reply to Minseok's Instagram DM about Minhyung's clothes. (08:41)",
             completed: ch9MinseokDmCompleted,
           },
           {
@@ -18512,7 +18505,7 @@ export default function App() {
           {
             id: 't10-minseok-wa-pdf',
             label:
-              "Open Minseok's WhatsApp and read his friends PDF file (18:43)",
+              "Open Minseok's WhatsApp and read his PDF file (18:43)",
             completed: ch10MinseokWaDmCompleted && ch10ReadMinseokPdf,
           },
           {
@@ -18539,7 +18532,7 @@ export default function App() {
           {
             id: 't11-suhwan-x-profile',
             label:
-              "Open Suhwan's profile on X and scroll down to find his birth certificate post",
+              "Open Suhwan's profile on X",
             completed: ch11SuhwanTweetCaptured,
           },
           {
@@ -18631,13 +18624,13 @@ export default function App() {
           {
             id: 't12-nov1-news',
             label:
-              'Read the November 1st breaking news report on Park Dohyeon & Park Jinseong in Safari (07:30)',
+              'Read the November 1st breaking news report in Safari (07:30)',
             completed: ch12ReadNov1News,
           },
           {
             id: 't12-check-x',
             label:
-              "Check X to see Wangho, Minseok, Hyunjoon, Jihoon, and Wooje's reactions to Dohyeon's death",
+              "Check X to see reactions to Dohyeon's death",
             completed: ch12CheckedX,
           },
           {
@@ -18649,7 +18642,7 @@ export default function App() {
           {
             id: 't12-wooje-house',
             label:
-              "Go to Wooje's house after Minseok's call and talk to Wangho (10:15)",
+              "Go to Wooje's house. (10:15)",
             completed: ch12WoojeHouseSceneCompleted,
           },
           {
@@ -18691,7 +18684,7 @@ export default function App() {
           {
             id: 't12-wangho-call',
             label:
-              "Answer Wangho's 22:10 secret call and check his live location at Seongnam Flats",
+              "Answer Wangho's 22:10 secret call and check his live location at Dorm 500",
             completed: ch12WanghoCallCompleted,
           },
           {
@@ -18724,37 +18717,37 @@ export default function App() {
           {
             id: 't13-minseok-dorm',
             label:
-              'Guide Minseok to retrieve the concealed gun at Dorm 304 and share your 3 km woods live location (01:10–01:34)',
+              'Guide Minseok to retrieve the concealed gun at Dorm 304 and share your live location (01:10–01:34)',
             completed: ch13DormGunCompleted,
           },
           {
             id: 't13-woods-killer',
             label:
-              'Follow the tire tracks to the empty car deep in the woods and track the boot prints by moonlight until you see the Bunny Killer (01:36)',
+              'Follow the tire tracks (01:36)',
             completed: ch13WoodsKillerSceneCompleted,
           },
           {
             id: 't13-spy-suhwan-woods',
             label:
-              'Open Spy and monitor Suhwan and Minseok as Suhwan hears voices fighting in the woods (01:41–01:44)',
+              'Open Spy and monitor Suhwan and Minseok. (01:41–01:44)',
             completed: ch13SpySuhwanWoodsCompleted,
           },
           {
             id: 't13-woods-standoff',
             label:
-              'Confront the masked killer in the moonlit clearing and reveal the truth about Shin Eunhee before Mingyu arrives (01:46)',
+              'Confront the masked killer in the moonlit clearing. (01:46)',
             completed: ch13WoodsStandoffSceneCompleted,
           },
           {
             id: 't13-spy-suhwan-crowd',
             label:
-              'Open Spy as Suhwan warns Minseok that a crowd has gathered around the killer near the woods (01:53–01:54)',
+              'Open Spy as Suhwan warns Minseok. (01:53–01:54)',
             completed: ch13SpySuhwanCrowdCompleted,
           },
           {
             id: 't13-woods-unmask',
             label:
-              'Watch Siwoo burst into the clearing and expose the killer as Jaehyuk pulls off the mask and breaks down crying (01:55)',
+              'Clearing. (01:55)',
             completed: ch13WoodsUnmaskSceneCompleted,
           },
           {
@@ -18766,43 +18759,43 @@ export default function App() {
           {
             id: 't13-woods-confession',
             label:
-              'Hear Jaehyuk admit the killings, reveal the switched DNA tests, and confess why his mother took Suhwan (02:02)',
+              'Hear (02:02)',
             completed: ch13WoodsConfessionSceneCompleted,
           },
           {
             id: 't13-woods-backstory',
             label:
-              "Return to the Home Screen and hear Jaehyuk's full confession about his grandmother, the garage fire, and Suhwan's real identity (02:08)",
+              "Understand (02:08)",
             completed: ch13WoodsBackstorySceneCompleted,
           },
           {
             id: 't13-woods-backstory-part2',
             label:
-              "Hear the second half of Jaehyuk's confession covering every crime from Minhyung to Dohyeon until his grandmother calls (02:15)",
+              "Realize (02:15)",
             completed: ch13WoodsBackstoryPart2SceneCompleted,
           },
           {
             id: 't13-woods-backstory-part3',
             label:
-              "Listen as Jaehyuk answers his grandmother's call, Minseok confronts him at gunpoint, and Wangho insists on going in with him to save Kyu (02:22)",
+              "Save (02:22)",
             completed: ch13WoodsBackstoryPart3SceneCompleted,
           },
           {
             id: 't13-spy-jihoon-explain',
             label:
-              'Open Spy as Minseok finally replies to Jihoon, explains they are going after Kyu, and tells him the truth about Jaehyuk (02:30–02:32)',
+              'Open Spy as Minseok finally replies to Jihoon. (02:30–02:32)',
             completed: ch13SpyJihoonExplainCompleted,
           },
           {
             id: 't13-woods-split',
             label:
-              'Catch up to Suhwan in the woods as Wangho calms him down toward the road, then steady Minseok and chart the ridge path north to the brick factory (02:33)',
+              'Comfort (02:33)',
             completed: ch13WoodsSplitSceneCompleted,
           },
           {
             id: 't13-nov2-news',
             label:
-              'Read the morning breaking news about the killer’s capture, Kim Hyukkyu’s rescue, and the closure of the Gyeong-gwan murder mystery (08:30)',
+              'Read the morning breaking news (08:30)',
             completed: ch13ReadNov2News,
           },
         ]
@@ -18823,7 +18816,7 @@ export default function App() {
           {
             id: 't14-suhwan-evening',
             label:
-              'Answer the unknown number that turns out to be Suhwan in WhatsApp (18:00)',
+              'Answer the unknown number (18:00)',
             completed: ch14SuhwanCompleted,
           },
           {
@@ -18975,7 +18968,7 @@ export default function App() {
         ? {
             ...existing,
             ...(options?.name ? { name: options.name } : {}),
-            ...(options?.subtitle ? { subtitle: options.subtitle } : {}),
+            subtitle: 'Offline',
             ...(options?.avatarUrl ? { avatarUrl: options.avatarUrl } : {}),
             unread: 0,
             isTyping: false,
@@ -18987,7 +18980,7 @@ export default function App() {
         : {
             id: chatId,
             name: options?.name ?? chatId,
-            subtitle: options?.subtitle ?? 'Online',
+            subtitle: 'Offline',
             number: options?.number ?? '+82 10-0000-0000',
             avatarUrl: options?.avatarUrl,
             lastTime,
@@ -19572,7 +19565,6 @@ export default function App() {
             id: CH5_JOURNAL_SCRIPT.id,
             title: CH5_JOURNAL_SCRIPT.title,
             date: CH5_JOURNAL_SCRIPT.date,
-            mood: CH5_JOURNAL_SCRIPT.mood,
             body: `${CH5_JOURNAL_SCRIPT.prefilledText}${CH5_JOURNAL_SCRIPT.typedText}`.trim(),
           },
           { deferMail: true }
@@ -19613,7 +19605,7 @@ export default function App() {
         if (bistroChat?.script) {
           completeScriptedChatNow('unknown', bistroChat.script, bistroChat.messages, {
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: bistroChat.lastTime || '16:42',
           });
@@ -19652,7 +19644,7 @@ export default function App() {
         if (woojeReply?.script) {
           completeScriptedChatNow('unknown', woojeReply.script, woojeReply.messages, {
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: woojeReply.lastTime || '23:14',
           });
@@ -19707,7 +19699,7 @@ export default function App() {
         if (wg6?.script) {
           completeScriptedChatNow('unknown', wg6.script, wg6.messages, {
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: wg6.lastTime || '10:45',
           });
@@ -19787,7 +19779,7 @@ export default function App() {
         setCh6NightWanghoDispatched(true);
         completeScriptedChatNow('unknown', CH6_WANGHO_NIGHT_SCRIPT, [], {
           name: 'Han Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar,
           fallbackTime: '22:04',
         });
@@ -19857,7 +19849,7 @@ export default function App() {
           CH7_WANGHO_URGENT_OPENING,
           {
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: '16:17',
           }
@@ -19877,7 +19869,7 @@ export default function App() {
           CH7_WANGHO_NIGHT_OPENING,
           {
             name: 'Han Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: '19:49',
           }
@@ -19907,7 +19899,6 @@ export default function App() {
           id: CH8_JOURNAL_SCRIPT.id,
           title: CH8_JOURNAL_SCRIPT.title,
           date: CH8_JOURNAL_SCRIPT.date,
-          mood: CH8_JOURNAL_SCRIPT.mood,
           body: `${CH8_JOURNAL_SCRIPT.prefilledText}${CH8_JOURNAL_SCRIPT.typedText}`.trim(),
         });
         setActiveApp(null);
@@ -19976,7 +19967,7 @@ export default function App() {
         setCh8WanghoFinalDispatched(true);
         completeScriptedChatNow('unknown', CH8_WANGHO_FINAL_SCRIPT, [], {
           name: 'Han Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar,
           fallbackTime: '22:08',
         });
@@ -20050,7 +20041,7 @@ export default function App() {
           CH9_WANGHO_DNA_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: '14:04',
           }
@@ -20061,7 +20052,6 @@ export default function App() {
         setCh9NightJournalStarted(true);
         handleCompleteCh9NightJournal({
           ...CH9_JOURNAL_ENTRY,
-          mood: 'Analytical · Guarded',
           body: `${CH9_JOURNAL_ENTRY.body}\n\n${CH9_NIGHT_JOURNAL_UPDATE_TEXT}`,
         });
         setActiveApp(null);
@@ -20093,7 +20083,7 @@ export default function App() {
         );
         completeScriptedChatNow('unknown', CH10_WANGHO_UNANSWERED_SCRIPT, [], {
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar,
           fallbackTime: '09:46',
         });
@@ -20168,7 +20158,7 @@ export default function App() {
           CH10_WANGHO_NIGHT_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: '20:42',
           }
@@ -20240,7 +20230,7 @@ export default function App() {
         setCh11WanghoAfternoonDispatched(true);
         completeScriptedChatNow('unknown', CH11_WANGHO_AFTERNOON_SCRIPT, [], {
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           avatarUrl: wanghoAvatar,
           fallbackTime: '16:40',
         });
@@ -20336,7 +20326,7 @@ export default function App() {
           CH11_WANGHO_NIGHT_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: wanghoAvatar,
             fallbackTime: '23:39',
           }
@@ -21189,7 +21179,7 @@ export default function App() {
           CH12_WANGHO_NIGHT_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')
               ?.avatarUrl,
             fallbackTime: '21:40',
@@ -21323,7 +21313,7 @@ export default function App() {
           CH12_WANGHO_NIGHT_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')
               ?.avatarUrl,
             fallbackTime: '21:40',
@@ -21476,7 +21466,7 @@ export default function App() {
           CH12_WANGHO_NIGHT_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')
               ?.avatarUrl,
             fallbackTime: '21:40',
@@ -21493,7 +21483,7 @@ export default function App() {
                           ...m,
                           media: {
                             ...m.media,
-                            locationLabel: "Seongnam Flats · Siwoo's Residence",
+                            locationLabel: "Dorm 500 · Siwoo's Residence",
                             statusLabel: 'Live · Stationary at 22:10',
                           },
                         }
@@ -21651,7 +21641,7 @@ export default function App() {
           CH12_WANGHO_NIGHT_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             avatarUrl: CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')
               ?.avatarUrl,
             fallbackTime: '21:40',
@@ -21668,7 +21658,7 @@ export default function App() {
                           ...m,
                           media: {
                             ...m.media,
-                            locationLabel: "Seongnam Flats · Siwoo's Residence",
+                            locationLabel: "Dorm 500 · Siwoo's Residence",
                             statusLabel: 'Live · Stationary at 22:10',
                           },
                         }
@@ -24481,7 +24471,7 @@ export default function App() {
         ]);
         completeScriptedChatNow('unknown', CH14_WANGHO_SCRIPT, [], {
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           number: '+82 10-0000-0404',
           avatarUrl: wanghoAvatar,
           fallbackTime: '19:48',
@@ -24639,7 +24629,7 @@ export default function App() {
         setCh15EndOverlayOpen(false);
         completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
           name: 'Wangho',
-          subtitle: 'Verified Contact · Protected Ally',
+          subtitle: 'Online',
           number: '+82 10-0000-0404',
           avatarUrl: wanghoAvatar,
           fallbackTime: 'Saturday, 10:31',
@@ -24708,7 +24698,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -24794,7 +24784,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -24915,7 +24905,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -25038,7 +25028,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -25163,7 +25153,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -25303,7 +25293,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -25452,7 +25442,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -25605,7 +25595,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -25663,7 +25653,7 @@ export default function App() {
           CH15_WANGHO_DEC23_OPENING,
           {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Wednesday, 14:25',
@@ -25769,7 +25759,7 @@ export default function App() {
         if (!ch15WanghoCompleted) {
           completeScriptedChatNow('unknown', CH15_WANGHO_SCRIPT, [], {
             name: 'Wangho',
-            subtitle: 'Verified Contact · Protected Ally',
+            subtitle: 'Online',
             number: '+82 10-0000-0404',
             avatarUrl: wanghoAvatar,
             fallbackTime: 'Saturday, 10:31',
@@ -25828,7 +25818,7 @@ export default function App() {
             CH15_WANGHO_DEC23_OPENING,
             {
               name: 'Wangho',
-              subtitle: 'Verified Contact · Protected Ally',
+              subtitle: 'Online',
               number: '+82 10-0000-0404',
               avatarUrl: wanghoAvatar,
               fallbackTime: 'Wednesday, 14:25',
@@ -26294,12 +26284,18 @@ export default function App() {
     setChats((prev) =>
       prev.map((c) => {
         if (c.id !== chatId) return c;
+        const nextIsTyping = peerSteps.length > 0 ? true : c.isTyping;
         return {
           ...c,
           unread: 0,
           lastTime: nowTime,
           scriptIndex: nextScriptIndex,
-          isTyping: peerSteps.length > 0 ? true : c.isTyping,
+          isTyping: nextIsTyping,
+          subtitle: getChatOnlineStatus({
+            isTyping: nextIsTyping,
+            script: c.script,
+            scriptIndex: nextScriptIndex,
+          }),
           messages: [
             ...c.messages,
             {
@@ -26484,12 +26480,19 @@ export default function App() {
         setChats((prev) =>
           prev.map((c) => {
             if (c.id !== chatId) return c;
+            const nextIsTyping = !isLastInBurst;
+            const nextIdx = nextScriptIndex + idx + 1;
             return {
               ...c,
               unread: isViewingChat ? 0 : c.unread + 1,
-              isTyping: !isLastInBurst,
+              isTyping: nextIsTyping,
               lastTime: msgTime,
-              scriptIndex: nextScriptIndex + idx + 1,
+              scriptIndex: nextIdx,
+              subtitle: getChatOnlineStatus({
+                isTyping: nextIsTyping,
+                script: c.script,
+                scriptIndex: nextIdx,
+              }),
               messages: [
                 ...c.messages,
                 {
@@ -26568,6 +26571,7 @@ export default function App() {
           ...c,
           unread: 0,
           isTyping: false,
+          subtitle: 'Offline',
           lastTime: appendedMessages.length > 0 ? lastTime : c.lastTime,
           scriptIndex: c.script?.length ?? c.scriptIndex ?? 0,
           messages: [...c.messages, ...appendedMessages],
@@ -28633,7 +28637,7 @@ export default function App() {
                     media: {
                       ...m.media,
                       locationLabel:
-                        "Last known: Seongnam Flats · Siwoo's Residence",
+                        "Last known: Dorm 500 · Siwoo's Residence",
                       durationLabel: 'Live location · Signal severed',
                       statusLabel: 'Device crushed · Connection lost at 22:14',
                     },
@@ -28757,7 +28761,8 @@ export default function App() {
               {
                 id: 'minseok',
                 name: 'Minseok',
-                subtitle: 'Online',
+                subtitle:
+                  chapterId === 13 || chapterId === 14 ? 'Online' : 'Offline',
                 number: '+82 10-6821-4900',
                 avatarUrl: minseokAvatar,
                 lastTime:
@@ -28782,7 +28787,7 @@ export default function App() {
         {
           id: 'unknown',
           name: 'Wangho',
-          subtitle: ch8WanghoChat?.subtitle ?? 'Verified Contact · Protected Ally',
+          subtitle: 'Offline',
           number: ch8WanghoChat?.number ?? '+82 10-0000-0404',
           avatarUrl: ch8WanghoChat?.avatarUrl ?? wanghoAvatar,
           lastTime: wanghoMessages[wanghoMessages.length - 1]?.time ?? '22:14',
@@ -28792,7 +28797,7 @@ export default function App() {
         {
           id: 'hyunjun',
           name: ch8HyunjunChat?.name ?? 'Hyunjoon',
-          subtitle: ch8HyunjunChat?.subtitle ?? 'Dorm 304 · Private conversation',
+          subtitle: 'Offline',
           number: ch8HyunjunChat?.number ?? '+82 10-8812-3041',
           avatarUrl: ch8HyunjunChat?.avatarUrl ?? hyunjunAvatar,
           lastTime: hyunjunMessages[hyunjunMessages.length - 1]?.time ?? '12:04',
@@ -28804,7 +28809,7 @@ export default function App() {
               {
                 id: 'suhwan',
                 name: 'Suhwan',
-                subtitle: 'Online',
+                subtitle: 'Offline',
                 number: '+82 10-4489-1120',
                 avatarUrl: suhwanAvatar,
                 lastTime:
@@ -30031,7 +30036,7 @@ export default function App() {
                             );
                             setJournalEntries((prev) =>
                               prev.map((entry) =>
-                                entry.id === 'j7' &&
+                                entry.id === CH7_JOURNAL_ENTRY.id &&
                                 !entry.body.includes(CH7_JOURNAL_AFTER_KANG_NIGHT_ADDENDUM)
                                   ? {
                                       ...entry,
@@ -30112,19 +30117,6 @@ export default function App() {
                                 ? prev
                                 : [...prev, 'ch14_kang_thanking']
                             );
-                            setJournalEntries((prev) =>
-                              prev.map((entry) =>
-                                entry.id === 'j14' &&
-                                !entry.body.includes(
-                                  CH14_JOURNAL_AFTER_KANG_MAIL_ADDENDUM
-                                )
-                                  ? {
-                                      ...entry,
-                                      body: `${entry.body}\n\n${CH14_JOURNAL_AFTER_KANG_MAIL_ADDENDUM}`,
-                                    }
-                                  : entry
-                              )
-                            );
                           }
                         }}
                         onCloseMail={(id) => {
@@ -30203,6 +30195,7 @@ export default function App() {
                             : notes
                         }
                         readOnly={activePhoneOwner === 'minseok'}
+                        soundMuted={soundMuted}
                         onSaveNote={(updated) => {
                           if (activePhoneOwner === 'minseok') return;
                           setNotes((prev) =>
@@ -30589,6 +30582,7 @@ export default function App() {
                       <JournalApp
                         entries={journalEntries}
                         readOnly={selectedChapter >= 5}
+                        soundMuted={soundMuted}
                         scriptedIntro={
                           selectedChapter === 5 && !ch5JournalCompleted
                             ? CH5_JOURNAL_SCRIPT
@@ -30619,13 +30613,12 @@ export default function App() {
                             : handleCompleteCh5JournalIntro
                         }
                         onDetailViewChange={setJournalIsDarkView}
-                        onAddEntry={(title, body, mood) =>
+                        onAddEntry={(title, body) =>
                           setJournalEntries((prev) => [
                             {
                               id: `j-${Date.now()}`,
                               title,
                               body,
-                              mood,
                               date:
                                 selectedChapter === 15
                                   ? ch15Dec23Dispatched
@@ -32371,33 +32364,7 @@ export default function App() {
                           CH6_KYU_DOORSTEP_SUBTITLES[ch6KyuDoorstepStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[295px] text-[15px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -32543,33 +32510,7 @@ export default function App() {
                           CH7_HOSPITAL_SUBTITLES[ch7HospitalSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -32916,33 +32857,7 @@ export default function App() {
                           CH12_WOOJE_HOUSE_SUBTITLES[ch12WoojeHouseSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -33355,33 +33270,7 @@ export default function App() {
                         const beat = CH15_GRAD_SUBTITLES[ch15GradSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -33511,33 +33400,7 @@ export default function App() {
                           CH15_DEC23_CAR_SUBTITLES[ch15Dec23CarSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -33651,33 +33514,7 @@ export default function App() {
                           CH15_VISITATION_SUBTITLES[ch15VisitationSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} hasBlurredBackdrop={false} />
                         );
                       })()}
                     </AnimatePresence>
@@ -33850,33 +33687,7 @@ export default function App() {
                         const beat = CH14_PARK_SUBTITLES[ch14ParkSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -33996,33 +33807,7 @@ export default function App() {
                           CH13_WOODS_SPLIT_SUBTITLES[ch13WoodsSplitSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -34146,33 +33931,7 @@ export default function App() {
                           ];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -34299,39 +34058,10 @@ export default function App() {
                           beat.image
                         );
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className={`relative z-10 my-auto flex flex-col items-center ${
-                              hasBlurredBackdrop
-                                ? 'rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]'
-                                : 'px-1'
-                            }`}
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? hasBlurredBackdrop
-                                    ? 'font-normal text-zinc-100 italic'
-                                    : 'font-normal text-zinc-300 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion
+                            beat={beat}
+                            hasBlurredBackdrop={hasBlurredBackdrop}
+                          />
                         );
                       })()}
                     </AnimatePresence>
@@ -34458,39 +34188,10 @@ export default function App() {
                           beat.image
                         );
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className={`relative z-10 my-auto flex flex-col items-center ${
-                              hasBlurredBackdrop
-                                ? 'rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]'
-                                : 'px-1'
-                            }`}
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? hasBlurredBackdrop
-                                    ? 'font-normal text-zinc-100 italic'
-                                    : 'font-normal text-zinc-300 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion
+                            beat={beat}
+                            hasBlurredBackdrop={hasBlurredBackdrop}
+                          />
                         );
                       })()}
                     </AnimatePresence>
@@ -34614,33 +34315,7 @@ export default function App() {
                           ];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -34763,33 +34438,7 @@ export default function App() {
                           ];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -34913,33 +34562,7 @@ export default function App() {
                           ];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -35062,33 +34685,7 @@ export default function App() {
                           ];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -35150,7 +34747,7 @@ export default function App() {
                 {ch12WanghoFlatScenePhase === 'intro' ? (
                   <>
                     <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
-                      Sunday Night · Seongnam Flats
+                      Sunday Night · Dorm 500
                     </span>
                     <AnimatedTransitionClock
                       targetTime="22:10"
@@ -35209,33 +34806,7 @@ export default function App() {
                           CH12_WANGHO_FLAT_SUBTITLES[ch12WanghoFlatSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -35409,33 +34980,7 @@ export default function App() {
                           CH8_DORM_MOON_SUBTITLES[ch8DormMoonSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -35808,33 +35353,10 @@ export default function App() {
                           CH9_LIBRARY_RIDE_SUBTITLES[ch9LibrarySceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {renderCh9BeatText(beat.text)}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion
+                            beat={beat}
+                            renderText={renderCh9BeatText}
+                          />
                         );
                       })()}
                     </AnimatePresence>
@@ -35992,33 +35514,7 @@ export default function App() {
                       CH9_MINSEOK_RETURN_SUBTITLES[ch9MinseokReturnSceneStep];
                     if (!beat) return null;
                     return (
-                      <motion.div
-                        key={beat.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.35, ease: 'easeOut' }}
-                        className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                      >
-                        {beat.kind === 'dialogue' && beat.speaker && (
-                          <span
-                            className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                              beat.speaker
-                            )}`}
-                          >
-                            {beat.speaker}
-                          </span>
-                        )}
-                        <p
-                          className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                            beat.kind === 'narration'
-                              ? 'font-normal text-zinc-100 italic'
-                              : 'font-medium text-white'
-                          }`}
-                        >
-                          {beat.text}
-                        </p>
-                      </motion.div>
+                      <NarrationBeatMotion beat={beat} />
                     );
                   })()}
                 </AnimatePresence>
@@ -36130,33 +35626,7 @@ export default function App() {
                           CH9_DORM_BODY_SUBTITLES[ch9DormBodySceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="my-auto flex flex-col items-center px-1"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-300 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} hasBlurredBackdrop={false} />
                         );
                       })()}
                     </AnimatePresence>
@@ -37148,33 +36618,7 @@ export default function App() {
                           CH10_SUHWAN_ARREST_SUBTITLES[ch10SearchSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -37529,33 +36973,7 @@ export default function App() {
                           CH11_PRECINCT_EUNHEE_SUBTITLES[ch11PrecinctSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -37676,33 +37094,7 @@ export default function App() {
                           CH11_AFTER_EUNHEE_SUBTITLES[ch11AfterEunheeSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>
@@ -38114,33 +37506,7 @@ export default function App() {
                           CH11_KYU_RESCUE_SUBTITLES[ch11KyuRescueSceneStep];
                         if (!beat) return null;
                         return (
-                          <motion.div
-                            key={beat.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                            className="relative z-10 my-auto flex flex-col items-center rounded-2xl border border-white/10 bg-black/45 px-4 py-4 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-[2px]"
-                          >
-                            {beat.kind === 'dialogue' && beat.speaker && (
-                              <span
-                                className={`font-special-elite mb-2.5 text-[12px] tracking-[0.16em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${getSpeakerColorClass(
-                                  beat.speaker
-                                )}`}
-                              >
-                                {beat.speaker}
-                              </span>
-                            )}
-                            <p
-                              className={`max-w-[300px] text-[14.5px] leading-[1.7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] ${
-                                beat.kind === 'narration'
-                                  ? 'font-normal text-zinc-100 italic'
-                                  : 'font-medium text-white'
-                              }`}
-                            >
-                              {beat.text}
-                            </p>
-                          </motion.div>
+                          <NarrationBeatMotion beat={beat} />
                         );
                       })()}
                     </AnimatePresence>

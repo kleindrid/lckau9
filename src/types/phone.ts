@@ -231,13 +231,11 @@ export interface JournalEntry {
   title: string;
   body: string;
   date: string;
-  mood: string;
 }
 
 export interface JournalScriptedIntro {
   id: string;
   title: string;
-  mood: string;
   date: string;
   prefilledText: string;
   typedText: string;

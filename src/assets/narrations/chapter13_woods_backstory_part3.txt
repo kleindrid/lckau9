@@ -216,7 +216,7 @@ text: "That place has been abandoned for over a decade. It's completely isolated
 ---
 kind: dialogue
 speaker: Minseok
-text: "And she wired it with explosives,"
+text: "...with explosives,"
 
 ---
 kind: narration
